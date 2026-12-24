@@ -3,10 +3,16 @@
 [ext_resource type="Script" path="res://scenes/main/StoreMain.gd" id="main"]
 [ext_resource type="Resource" path="res://data/shifts/shift_01.tres" id="shift"]
 [ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/main/AutoDoor.tscn" id="door"]
+[ext_resource type="Script" path="res://scenes/main/StoreLights.gd" id="lights"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/CounterDrawer.tscn" id="drawer"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/CounterBell.tscn" id="bell"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/Breaker.tscn" id="breaker"]
+[ext_resource type="Script" path="res://scripts/states/EncounterDirector.gd" id="director"]
+[ext_resource type="Script" path="res://scenes/npcs/NavGrid.gd" id="nav"]
+[ext_resource type="PackedScene" path="res://scenes/ui/BookUI.tscn" id="book"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/RuleNote.tscn" id="note"]
-[ext_resource type="Resource" path="res://data/notes/note_backroom.tres" id="n1"]
-[ext_resource type="Resource" path="res://data/notes/note_door.tres" id="n2"]
 [ext_resource type="PackedScene" path="res://scenes/cctv/CCTVCamera.tscn" id="cam"]
 [ext_resource type="PackedScene" path="res://scenes/cctv/CCTVMonitor.tscn" id="mon"]
 [ext_resource type="Shader" path="res://assets/shaders/psx_surface.gdshader" id="psx"]
@@ -44,6 +50,12 @@ shader_parameter/albedo = Color(0.36, 0.22, 0.14, 1)
 shader = ExtResource("psx")
 shader_parameter/albedo = Color(0.45, 0.33, 0.2, 1)
 
+[sub_resource type="BoxShape3D" id="counter_zone"]
+size = Vector3(5, 2, 2.6)
+
+[sub_resource type="BoxShape3D" id="backroom_zone"]
+size = Vector3(7.8, 2, 4.9)
+
 [sub_resource type="ShaderMaterial" id="post_mat"]
 shader = ExtResource("post")
 
@@ -71,6 +83,7 @@ environment = SubResource("env")
 [node name="Backroom" type="Node3D" parent="."]
 
 [node name="Lights" type="Node3D" parent="."]
+script = ExtResource("lights")
 
 [node name="CCTV" type="Node3D" parent="."]
 
@@ -137,22 +150,23 @@ size = Vector3(16, 0.7, 0.2)
 material = SubResource("wall")
 
 [node name="GlassLeft" type="CSGBox3D" parent="Building"]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1.65, 6.1)
 use_collision = true
+collision_layer = 8
 size = Vector3(9, 1.7, 0.05)
 material = SubResource("glass")
 
 [node name="GlassRight" type="CSGBox3D" parent="Building"]
+cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.65, 6.1)
 use_collision = true
+collision_layer = 8
 size = Vector3(5, 1.7, 0.05)
 material = SubResource("glass")
 
-[node name="FrontDoor" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.25, 6.1)
-use_collision = true
-size = Vector3(2, 2.5, 0.05)
-material = SubResource("glass")
+[node name="FrontDoor" parent="Building" instance=ExtResource("door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 6.1)
 
 [node name="ParkingLot" type="CSGBox3D" parent="Building"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 12.2)
@@ -323,6 +337,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 5, 11)
 light_color = Color(1, 0.65, 0.3, 1)
 light_energy = 5.0
 omni_range = 13
+shadow_enabled = true
 
 [node name="Cam1" parent="CCTV" instance=ExtResource("cam")]
 transform = Transform3D(0.707107, -0.160197, 0.688721, 0, 0.973999, 0.226553, -0.707107, -0.160197, 0.688721, 7.6, 2.9, 5.6)
@@ -349,14 +364,94 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1, 2.95)
 
 [node name="BackroomNote" parent="Notes" instance=ExtResource("note")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 1.45, -11.19)
-note = ExtResource("n1")
 
 [node name="DoorNote" parent="Notes" instance=ExtResource("note")]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 2, 0.01, 5.6)
-note = ExtResource("n2")
 
 [node name="Player" parent="." instance=ExtResource("player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.05, 4.6)
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Drawer" parent="Props" instance=ExtResource("drawer")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 0.78, 3.4)
+
+[node name="Bell" parent="Props" instance=ExtResource("bell")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 1, 3.1)
+
+[node name="Breaker" parent="Props" instance=ExtResource("breaker")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 1.4, -5.98)
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="CounterZone" type="Area3D" parent="Zones" groups=["counter_zone"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 1, 4.7)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zones/CounterZone"]
+shape = SubResource("counter_zone")
+
+[node name="BackroomZone" type="Area3D" parent="Zones" groups=["backroom_zone"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, -8.75)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zones/BackroomZone"]
+shape = SubResource("backroom_zone")
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+
+[node name="spawn_customer_1" type="Marker3D" parent="SpawnPoints" groups=["spawn_customer"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 12)
+
+[node name="customer_spot_1" type="Marker3D" parent="SpawnPoints" groups=["customer_spot"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, 1.9)
+
+[node name="spawn_aisle_1" type="Marker3D" parent="SpawnPoints" groups=["spawn_aisle"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0, -5)
+
+[node name="spawn_aisle_2" type="Marker3D" parent="SpawnPoints" groups=["spawn_aisle"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0, -5)
+
+[node name="spawn_aisle_3" type="Marker3D" parent="SpawnPoints" groups=["spawn_aisle"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, -5)
+
+[node name="spawn_aisle_4" type="Marker3D" parent="SpawnPoints" groups=["spawn_aisle"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, -3.5)
+
+[node name="spawn_aisle_5" type="Marker3D" parent="SpawnPoints" groups=["spawn_aisle"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0, 3)
+
+[node name="spawn_backroom_1" type="Marker3D" parent="SpawnPoints" groups=["spawn_backroom"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -9)
+
+[node name="spawn_backroom_2" type="Marker3D" parent="SpawnPoints" groups=["spawn_backroom"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -8.4)
+
+[node name="spawn_window_1" type="Marker3D" parent="SpawnPoints" groups=["spawn_window"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 7.1)
+
+[node name="spawn_window_2" type="Marker3D" parent="SpawnPoints" groups=["spawn_window"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 7.1)
+
+[node name="spawn_haunt_1" type="Marker3D" parent="SpawnPoints" groups=["spawn_haunt"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0, -3.2)
+
+[node name="spawn_haunt_2" type="Marker3D" parent="SpawnPoints" groups=["spawn_haunt"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0, -1)
+
+[node name="spawn_haunt_3" type="Marker3D" parent="SpawnPoints" groups=["spawn_haunt"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0, 1.8)
+
+[node name="spawn_haunt_4" type="Marker3D" parent="SpawnPoints" groups=["spawn_haunt"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, -3.4)
+
+[node name="NavGrid" type="Node3D" parent="."]
+script = ExtResource("nav")
+
+[node name="EncounterDirector" type="Node3D" parent="."]
+script = ExtResource("director")
 
 [node name="PostProcess" type="CanvasLayer" parent="."]
 
@@ -367,3 +462,5 @@ anchor_bottom = 1.0
 mouse_filter = 2
 
 [node name="HUD" parent="." instance=ExtResource("hud")]
+
+[node name="BookUI" parent="." instance=ExtResource("book")]

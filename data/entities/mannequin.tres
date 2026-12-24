@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="EntityData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/EntityData.gd" id="d"]
+[ext_resource type="Script" path="res://data/schema/EntityAppearance.gd" id="a"]
+[ext_resource type="Script" path="res://data/schema/EntityFact.gd" id="f"]
+[ext_resource type="Script" path="res://data/schema/EntityVariant.gd" id="v"]
+[ext_resource type="Script" path="res://scripts/states/behaviours/StalkerBehaviour.gd" id="b"]
+[ext_resource type="Script" path="res://data/schema/EntityAbility.gd" id="base"]
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("a")
+height = 1.85
+body_color = Color(0.7, 0.68, 0.62, 1)
+skin_color = Color(0.8, 0.78, 0.72, 1)
+features = Array[StringName]([&"no_face"])
+
+[sub_resource type="Resource" id="beh"]
+script = ExtResource("b")
+spawn_group = &"spawn_haunt"
+speed = 1.5
+
+[sub_resource type="Resource" id="f0"]
+script = ExtResource("f")
+field = 0
+learned_by = &"seen"
+text = "Pale, jointed, no face. We don't sell clothes."
+
+[sub_resource type="Resource" id="f1"]
+script = ExtResource("f")
+field = 1
+learned_by = &"dangerous"
+text = "It is never seen to move. It is only ever closer."
+
+[sub_resource type="Resource" id="f2"]
+script = ExtResource("f")
+field = 2
+learned_by = &"close"
+text = "There is dust on its shoulders and none on its feet."
+
+[sub_resource type="Resource" id="f3"]
+script = ExtResource("f")
+field = 4
+learned_by = &"handled"
+text = "It cannot stand being on record, or being stared at."
+
+[sub_resource type="Resource" id="v0"]
+script = ExtResource("v")
+correct = &"report"
+hold_seconds = 0.0
+forbidden = Array[StringName]([&"shine"])
+do_text = "Report it at the monitor. Do it quickly."
+avoid_text = "Never put your light on it."
+
+[sub_resource type="Resource" id="v1"]
+script = ExtResource("v")
+correct = &"watch"
+hold_seconds = 7.0
+forbidden = Array[StringName]([&"ring_bell"])
+do_text = "Keep your eyes on it until it gives up."
+avoid_text = "Do not ring the bell. It knows what that means."
+
+[resource]
+script = ExtResource("d")
+id = &"mannequin"
+display_name = "The Display Model"
+unidentified_name = "A shop dummy"
+category = 1
+appearance = SubResource("look")
+behaviour = SubResource("beh")
+abilities = Array[ExtResource("base")]([])
+facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResource("f2"), SubResource("f3")])
+variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
+lines = Array[String]([])
+identify_text = "This store does not own a mannequin. If you see one, it moves when you are not looking."
+consequence_text = "If it reaches you, it will need your place in the window."
+danger_delay = 5.0
+patience = 60.0

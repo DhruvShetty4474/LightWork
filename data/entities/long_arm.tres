@@ -1,0 +1,90 @@
+[gd_resource type="Resource" script_class="EntityData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/EntityData.gd" id="d"]
+[ext_resource type="Script" path="res://data/schema/EntityAppearance.gd" id="a"]
+[ext_resource type="Script" path="res://data/schema/EntityFact.gd" id="f"]
+[ext_resource type="Script" path="res://data/schema/EntityVariant.gd" id="v"]
+[ext_resource type="Script" path="res://scripts/states/behaviours/StalkerBehaviour.gd" id="b"]
+[ext_resource type="Script" path="res://data/schema/EntityAbility.gd" id="base"]
+[ext_resource type="Script" path="res://scripts/components/abilities/TeleportAbility.gd" id="ab_tele"]
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("a")
+height = 2.7
+body_color = Color(0.1, 0.1, 0.11, 1)
+skin_color = Color(0.55, 0.5, 0.48, 1)
+eye_color = Color(0.95, 0.95, 0.9, 1)
+eyes_glow = true
+features = Array[StringName]([&"long_arms", &"wide_smile"])
+
+[sub_resource type="Resource" id="beh"]
+script = ExtResource("b")
+spawn_group = &"spawn_aisle"
+speed = 2.1
+
+[sub_resource type="Resource" id="ab0"]
+script = ExtResource("ab_tele")
+interval = 9.0
+
+[sub_resource type="Resource" id="f0"]
+script = ExtResource("f")
+field = 0
+learned_by = &"seen"
+text = "Its head is almost at the ceiling. Its hands are almost at the floor."
+
+[sub_resource type="Resource" id="f1"]
+script = ExtResource("f")
+field = 1
+learned_by = &"dangerous"
+text = "Perfectly still while you watch. Much closer when you look back."
+
+[sub_resource type="Resource" id="f2"]
+script = ExtResource("f")
+field = 2
+learned_by = &"close"
+text = "It is smiling. It was not smiling before."
+
+[sub_resource type="Resource" id="f3"]
+script = ExtResource("f")
+field = 3
+learned_by = &"dangerous"
+text = "It covers the room in the time it takes to blink."
+
+[sub_resource type="Resource" id="f4"]
+script = ExtResource("f")
+field = 4
+learned_by = &"handled"
+text = "It cannot move while observed, and it startles easily."
+
+[sub_resource type="Resource" id="v0"]
+script = ExtResource("v")
+correct = &"watch"
+hold_seconds = 7.0
+forbidden = Array[StringName]([&"ring_bell"])
+do_text = "Do not look away until it leaves."
+avoid_text = "Do not ring the bell. It will come to be served."
+
+[sub_resource type="Resource" id="v1"]
+script = ExtResource("v")
+correct = &"ring_bell"
+hold_seconds = 0.0
+forbidden = Array[StringName]([&"shine"])
+do_text = "Ring the counter bell. The sound hurts it."
+avoid_text = "Do not light up its face."
+
+[resource]
+script = ExtResource("d")
+id = &"long_arm"
+display_name = "The Reacher"
+unidentified_name = "Something too tall"
+category = 3
+appearance = SubResource("look")
+behaviour = SubResource("beh")
+abilities = Array[ExtResource("base")]([SubResource("ab0")])
+facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResource("f2"), SubResource("f3"), SubResource("f4")])
+variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
+lines = Array[String]([])
+identify_text = "If something stands taller than the shelves, it is not a customer."
+consequence_text = "It only needs to reach you once."
+danger_delay = 4.0
+patience = 60.0

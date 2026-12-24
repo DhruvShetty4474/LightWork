@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="EntityData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/EntityData.gd" id="d"]
+[ext_resource type="Script" path="res://data/schema/EntityAppearance.gd" id="a"]
+[ext_resource type="Script" path="res://data/schema/EntityFact.gd" id="f"]
+[ext_resource type="Script" path="res://data/schema/EntityVariant.gd" id="v"]
+[ext_resource type="Script" path="res://scripts/states/behaviours/StaticBehaviour.gd" id="b"]
+[ext_resource type="Script" path="res://data/schema/EntityAbility.gd" id="base"]
+[ext_resource type="Script" path="res://scripts/components/abilities/DisturbanceAbility.gd" id="ab_dist"]
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("a")
+shape = 0
+
+[sub_resource type="Resource" id="beh"]
+script = ExtResource("b")
+spawn_group = &"spawn_haunt"
+
+[sub_resource type="Resource" id="ab0"]
+script = ExtResource("ab_dist")
+kind = &"lights"
+
+[sub_resource type="Resource" id="f0"]
+script = ExtResource("f")
+field = 1
+learned_by = &"seen"
+text = "It has no body. The lights stutter and then keep stuttering."
+
+[sub_resource type="Resource" id="f1"]
+script = ExtResource("f")
+field = 2
+learned_by = &"seen"
+text = "The flicker has a rhythm, like breathing."
+
+[sub_resource type="Resource" id="f2"]
+script = ExtResource("f")
+field = 3
+learned_by = &"seen"
+text = "It lives in the wiring and starves the lights."
+
+[sub_resource type="Resource" id="f3"]
+script = ExtResource("f")
+field = 4
+learned_by = &"handled"
+text = "It loses interest if the building stops feeding it, or if you do."
+
+[sub_resource type="Resource" id="v0"]
+script = ExtResource("v")
+correct = &"breaker"
+hold_seconds = 0.0
+forbidden = Array[StringName]([&"ring_bell"])
+do_text = "Throw the breaker by the backroom door."
+avoid_text = "Do not ring the bell while it is listening."
+
+[sub_resource type="Resource" id="v1"]
+script = ExtResource("v")
+correct = &"at_counter"
+hold_seconds = 8.0
+forbidden = Array[StringName]([&"breaker"])
+do_text = "Stay behind the counter until it settles."
+avoid_text = "Leave the breaker alone. It is waiting for you to touch it."
+
+[resource]
+script = ExtResource("d")
+id = &"the_hum"
+display_name = "The Hum"
+unidentified_name = "Something in the lights"
+category = 1
+appearance = SubResource("look")
+behaviour = SubResource("beh")
+abilities = Array[ExtResource("base")]([SubResource("ab0")])
+facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResource("f2"), SubResource("f3")])
+variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
+lines = Array[String]([])
+identify_text = "If the lights begin to flicker, it is not the wiring."
+consequence_text = "If it finishes counting, it takes something from you."
+noticed_at_once = true
+patience = 35.0

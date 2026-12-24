@@ -1,0 +1,86 @@
+[gd_resource type="Resource" script_class="EntityData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/EntityData.gd" id="d"]
+[ext_resource type="Script" path="res://data/schema/EntityAppearance.gd" id="a"]
+[ext_resource type="Script" path="res://data/schema/EntityFact.gd" id="f"]
+[ext_resource type="Script" path="res://data/schema/EntityVariant.gd" id="v"]
+[ext_resource type="Script" path="res://scripts/states/behaviours/CustomerBehaviour.gd" id="b"]
+[ext_resource type="Script" path="res://data/schema/EntityAbility.gd" id="base"]
+[ext_resource type="Script" path="res://scripts/components/abilities/VisibilityAbility.gd" id="ab_vis"]
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("a")
+random_clothes = true
+features = Array[StringName]([])
+
+[sub_resource type="Resource" id="beh"]
+script = ExtResource("b")
+spawn_group = &"spawn_customer"
+speed = 1.7
+
+[sub_resource type="Resource" id="ab0"]
+script = ExtResource("ab_vis")
+visible_to_camera = false
+
+[sub_resource type="Resource" id="f0"]
+script = ExtResource("f")
+field = 0
+learned_by = &"handled"
+text = "Ordinary to look at. There is nothing to notice."
+
+[sub_resource type="Resource" id="f1"]
+script = ExtResource("f")
+field = 1
+learned_by = &"handled"
+text = "Stands a little too still at the counter."
+
+[sub_resource type="Resource" id="f2"]
+script = ExtResource("f")
+field = 2
+learned_by = &"camera"
+text = "It does not appear on the monitor, even standing right in front of a camera."
+
+[sub_resource type="Resource" id="f3"]
+script = ExtResource("f")
+field = 3
+learned_by = &"camera"
+text = "Cameras cannot record it."
+
+[sub_resource type="Resource" id="f4"]
+script = ExtResource("f")
+field = 4
+learned_by = &"handled"
+text = "It depends on being acknowledged."
+
+[sub_resource type="Resource" id="v0"]
+script = ExtResource("v")
+correct = &"ignore"
+hold_seconds = 0.0
+forbidden = Array[StringName]([&"serve", &"refuse"])
+do_text = "Say nothing and do nothing. It will leave when it is bored."
+avoid_text = "Do not serve it. Do not turn it away. It is not there."
+
+[sub_resource type="Resource" id="v1"]
+script = ExtResource("v")
+correct = &"refuse"
+hold_seconds = 0.0
+forbidden = Array[StringName]([&"serve"])
+do_text = "Turn it away."
+avoid_text = "Do not serve it. There would be no record of the sale, or of you."
+
+[resource]
+script = ExtResource("d")
+id = &"no_signal"
+display_name = "The Unrecorded"
+unidentified_name = "A customer the cameras miss"
+category = 4
+appearance = SubResource("look")
+behaviour = SubResource("beh")
+abilities = Array[ExtResource("base")]([SubResource("ab0")])
+facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResource("f2"), SubResource("f3"), SubResource("f4")])
+variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
+lines = Array[String](["Pack of the menthols.", "You can see me, right?", "Long shift?", "Just these, thanks."])
+identify_text = "Check the ENTRANCE and AISLES cameras while a customer waits. If the monitor shows nobody, believe the monitor."
+consequence_text = "You will stop showing up on the cameras too."
+patience = 25.0
+max_encounters = 3

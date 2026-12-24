@@ -1,6 +1,6 @@
 class_name RuleNote
 extends StaticBody3D
-## A handwritten note in the world. Assign a RuleNoteData to give it content.
+## A handwritten note in the world. StoreMain fills in the note each session.
 
 @export var note: RuleNoteData
 

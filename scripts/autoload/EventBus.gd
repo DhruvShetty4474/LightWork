@@ -6,6 +6,7 @@ extends Node
 # Shift
 signal shift_started
 signal shift_ended(survived: bool)
+signal restart_requested
 signal clock_changed(hour: int, minute: int)
 signal hour_changed(hour: int)
 
@@ -16,15 +17,29 @@ signal strikes_changed(strikes: int, max_strikes: int)
 signal money_changed(paycheck: int, debt: int)
 signal anomaly_started(anomaly_id: StringName)
 signal anomaly_reported(anomaly_id: StringName, was_correct: bool)
+## An instant response (see Responses). target is null for store-wide actions.
+signal player_action(action: StringName, target: Node)
+## The action achieved nothing: no entity was asking for it.
+signal action_wasted(action: StringName)
+signal player_hurt
+signal disturbance_changed(kind: StringName, is_active: bool)
 
-# Notes: discovered fires once per note, opened fires on every read
+# Entities
+signal entity_observed(entity: EntityData, trigger: StringName)
+signal encounter_ended(encounter: Encounter)
+signal diary_updated
+
+# Reading: any of the opened signals locks the player until reading_closed
 signal note_discovered(note: RuleNoteData)
 signal note_opened(note: RuleNoteData)
-signal note_closed
+signal rule_book_opened
+signal diary_opened
+signal reading_closed
 
 # UI and CCTV
 signal prompt_changed(text: String)
-signal clipboard_toggled(is_open: bool)
+signal message_shown(text: String)
+signal subtitle_shown(text: String)
 signal camera_switched(camera_label: String)
 
 @warning_ignore_restore("unused_signal")

@@ -9,8 +9,10 @@ extends CharacterBody3D
 @export var bob_amplitude: float = 0.04
 
 var _bob_time: float = 0.0
-var _clipboard_open: bool = false
-var _reading_note: bool = false
+var _is_reading: bool = false
+var _speed_scale: float = 1.0
+var _flashlight_energy: float = 0.0
+var _flashlight_failing: bool = false
 var _prompt: String = ""
 
 @onready var head: Node3D = $Head
@@ -21,13 +23,18 @@ var _prompt: String = ""
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	EventBus.note_opened.connect(_on_note_opened)
-	EventBus.note_closed.connect(_on_note_closed)
+	_flashlight_energy = flashlight.light_energy
+	camera.cull_mask &= ~EntityVisual.LAYER_CAMERA_ONLY
+	EventBus.note_opened.connect(func(_note: RuleNoteData) -> void: _is_reading = true)
+	EventBus.rule_book_opened.connect(func() -> void: _is_reading = true)
+	EventBus.diary_opened.connect(func() -> void: _is_reading = true)
+	EventBus.reading_closed.connect(func() -> void: _is_reading = false)
+	EventBus.disturbance_changed.connect(_on_disturbance_changed)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not _reading_note:
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not _is_reading:
 			_look((event as InputEventMouseMotion).relative)
 	elif event is InputEventMouseButton and event.is_pressed():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -37,16 +44,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		_try_interact()
 	elif event.is_action_pressed("flashlight"):
 		flashlight.visible = not flashlight.visible
-	elif event.is_action_pressed("clipboard") and not _reading_note:
-		_clipboard_open = not _clipboard_open
-		EventBus.clipboard_toggled.emit(_clipboard_open)
+	elif event.is_action_pressed("alt_interact"):
+		_try_alt_interact()
+	elif event.is_action_pressed("diary"):
+		(EventBus.reading_closed if _is_reading else EventBus.diary_opened).emit()
 
 
 func _physics_process(delta: float) -> void:
 	var input: Vector2 = Vector2.ZERO
-	if not _reading_note:
+	if not _is_reading:
 		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	var target: Vector3 = global_basis * Vector3(input.x, 0.0, input.y) * speed
+	var target: Vector3 = global_basis * Vector3(input.x, 0.0, input.y) * speed * _speed_scale
 	velocity.x = move_toward(velocity.x, target.x, acceleration * delta)
 	velocity.z = move_toward(velocity.z, target.z, acceleration * delta)
 	if not is_on_floor():
@@ -54,6 +62,39 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_update_headbob(delta)
 	_update_prompt()
+	if _flashlight_failing:
+		flashlight.light_energy = _flashlight_energy * randf_range(0.0, 0.5)
+
+
+func is_moving() -> bool:
+	return Vector2(velocity.x, velocity.z).length() > 0.3
+
+
+## True when the entity is in view. min_dot is how central it must be, up to 1.0.
+func sees(entity: Entity, min_dot: float) -> bool:
+	return entity.visible_to_eye and sees_point(entity.get_eye_point(), min_dot)
+
+
+func sees_point(point: Vector3, min_dot: float) -> bool:
+	if _is_reading:
+		return false
+	var eye: Vector3 = camera.global_position
+	if (-camera.global_basis.z).dot(eye.direction_to(point)) < min_dot:
+		return false
+	return has_clear_line(eye, point)
+
+
+func is_shining_on(entity: Entity) -> bool:
+	return (
+		flashlight.visible
+		and entity.global_position.distance_to(global_position) < flashlight.spot_range
+		and sees(entity, cos(deg_to_rad(flashlight.spot_angle)))
+	)
+
+
+func has_clear_line(from: Vector3, to: Vector3) -> bool:
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, to, 1)
+	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
 
 func _look(relative: Vector2) -> void:
@@ -79,28 +120,34 @@ func _get_target() -> Interactable:
 
 
 func _try_interact() -> void:
-	if _reading_note:
-		EventBus.note_closed.emit()
+	if _is_reading:
+		EventBus.reading_closed.emit()
+		return
+	if not ShiftManager.is_running:
+		EventBus.restart_requested.emit()
 		return
 	var target: Interactable = _get_target()
 	if target != null:
 		target.interact(self)
 
 
+func _try_alt_interact() -> void:
+	var target: Interactable = null if _is_reading else _get_target()
+	if target != null:
+		target.alt_interact(self)
+
+
 func _update_prompt() -> void:
-	var target: Interactable = null if _reading_note else _get_target()
-	var text: String = "[E] " + target.prompt_text if target != null else ""
+	var target: Interactable = null if _is_reading else _get_target()
+	var text: String = target.get_prompt() if target != null else ""
 	if text != _prompt:
 		_prompt = text
 		EventBus.prompt_changed.emit(text)
 
 
-func _on_note_opened(_note: RuleNoteData) -> void:
-	_reading_note = true
-	if _clipboard_open:
-		_clipboard_open = false
-		EventBus.clipboard_toggled.emit(false)
-
-
-func _on_note_closed() -> void:
-	_reading_note = false
+func _on_disturbance_changed(kind: StringName, is_active: bool) -> void:
+	if kind == &"slow":
+		_speed_scale = 0.5 if is_active else 1.0
+	elif kind == &"flashlight":
+		_flashlight_failing = is_active
+		flashlight.light_energy = _flashlight_energy

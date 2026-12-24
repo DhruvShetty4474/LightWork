@@ -4,6 +4,7 @@ extends Node
 const MINUTES_PER_HOUR: int = 60
 
 var shift: ShiftData
+var plan: SessionPlan
 var is_running: bool = false
 var hour: int = 0
 var minute: int = 0
@@ -13,6 +14,7 @@ var strikes: int = 0
 var active_anomalies: Array[StringName] = []
 var discovered_notes: Array[RuleNoteData] = []
 
+var _disturbances: Dictionary[StringName, int] = {}
 var _elapsed_seconds: float = 0.0
 
 
@@ -26,8 +28,9 @@ func _process(delta: float) -> void:
 		advance_clock(delta)
 
 
-func start_shift(data: ShiftData) -> void:
+func start_shift(data: ShiftData, session_plan: SessionPlan) -> void:
 	shift = data
+	plan = session_plan
 	hour = 0
 	minute = 0
 	paycheck = 0
@@ -35,6 +38,7 @@ func start_shift(data: ShiftData) -> void:
 	strikes = 0
 	active_anomalies.clear()
 	discovered_notes.clear()
+	_disturbances.clear()
 	_elapsed_seconds = 0.0
 	is_running = true
 	EventBus.shift_started.emit()
@@ -56,7 +60,7 @@ func advance_clock(seconds: float) -> void:
 	minute = total % MINUTES_PER_HOUR
 	while hour < new_hour and is_running:
 		hour += 1
-		_add_pay(shift.hourly_wage)
+		add_pay(shift.hourly_wage)
 		EventBus.hour_changed.emit(hour)
 	EventBus.clock_changed.emit(hour, minute)
 	if is_running and hour >= shift.end_hour:
@@ -87,6 +91,20 @@ func report_anomaly(anomaly_id: StringName) -> bool:
 	return was_correct
 
 
+## Ends an anomaly that was dealt with in some other way than a report.
+func end_anomaly(anomaly_id: StringName) -> void:
+	active_anomalies.erase(anomaly_id)
+
+
+## Counts overlapping causes, so one ending doesn't cancel another.
+func set_disturbance(kind: StringName, is_active: bool) -> void:
+	var before: int = _disturbances.get(kind, 0)
+	var after: int = maxi(before + (1 if is_active else -1), 0)
+	_disturbances[kind] = after
+	if (before > 0) != (after > 0):
+		EventBus.disturbance_changed.emit(kind, after > 0)
+
+
 func read_note(note: RuleNoteData) -> void:
 	if not discovered_notes.has(note):
 		discovered_notes.append(note)
@@ -94,14 +112,14 @@ func read_note(note: RuleNoteData) -> void:
 	EventBus.note_opened.emit(note)
 
 
-func _add_pay(amount: int) -> void:
+func add_pay(amount: int) -> void:
 	paycheck += amount
 	EventBus.money_changed.emit(paycheck, debt)
 
 
 func _on_chore_completed(_chore_id: StringName, pay: int) -> void:
 	if is_running:
-		_add_pay(pay)
+		add_pay(pay)
 
 
 func _on_rule_violated(_rule_id: StringName) -> void:

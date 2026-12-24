@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="EntityData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/EntityData.gd" id="d"]
+[ext_resource type="Script" path="res://data/schema/EntityAppearance.gd" id="a"]
+[ext_resource type="Script" path="res://data/schema/EntityFact.gd" id="f"]
+[ext_resource type="Script" path="res://data/schema/EntityVariant.gd" id="v"]
+[ext_resource type="Script" path="res://scripts/states/behaviours/HunterBehaviour.gd" id="b"]
+[ext_resource type="Script" path="res://data/schema/EntityAbility.gd" id="base"]
+[ext_resource type="Script" path="res://scripts/components/abilities/DisturbanceAbility.gd" id="ab_dist"]
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("a")
+height = 1.1
+body_color = Color(0.35, 0.45, 0.5, 1)
+skin_color = Color(0.6, 0.7, 0.72, 1)
+alpha = 0.7
+features = Array[StringName]([&"long_hair"])
+
+[sub_resource type="Resource" id="beh"]
+script = ExtResource("b")
+spawn_group = &"spawn_aisle"
+speed = 1.0
+hunt_speed = 2.0
+
+[sub_resource type="Resource" id="ab0"]
+script = ExtResource("ab_dist")
+kind = &"slow"
+
+[sub_resource type="Resource" id="f0"]
+script = ExtResource("f")
+field = 0
+learned_by = &"seen"
+text = "Child-sized. Black hair, hanging as if soaked."
+
+[sub_resource type="Resource" id="f1"]
+script = ExtResource("f")
+field = 1
+learned_by = &"seen"
+text = "Wanders the aisles as if looking for a parent."
+
+[sub_resource type="Resource" id="f2"]
+script = ExtResource("f")
+field = 2
+learned_by = &"close"
+text = "It drips, but the floor stays dry."
+
+[sub_resource type="Resource" id="f3"]
+script = ExtResource("f")
+field = 3
+learned_by = &"dangerous"
+text = "Your legs feel like they're moving through water."
+
+[sub_resource type="Resource" id="f4"]
+script = ExtResource("f")
+field = 4
+learned_by = &"handled"
+text = "It follows movement and it hates the light."
+
+[sub_resource type="Resource" id="v0"]
+script = ExtResource("v")
+correct = &"stand_still"
+hold_seconds = 5.0
+forbidden = Array[StringName]([&"ring_bell"])
+do_text = "Stand perfectly still until it stops looking for you."
+avoid_text = "Do not ring the bell. It thinks you are calling it."
+
+[sub_resource type="Resource" id="v1"]
+script = ExtResource("v")
+correct = &"shine"
+hold_seconds = 3.0
+forbidden = Array[StringName]([&"report"])
+do_text = "Hold your light on it until it dries up."
+avoid_text = "Do not report it. Nobody is coming for it."
+
+[resource]
+script = ExtResource("d")
+id = &"wet_child"
+display_name = "The Wet Child"
+unidentified_name = "A small figure"
+category = 2
+appearance = SubResource("look")
+behaviour = SubResource("beh")
+abilities = Array[ExtResource("base")]([SubResource("ab0")])
+facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResource("f2"), SubResource("f3"), SubResource("f4")])
+variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
+lines = Array[String]([])
+identify_text = "There are no children here after midnight, whatever you see."
+consequence_text = "It will hold your hand, and it will not let go."
+danger_delay = 8.0

@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="EntityData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/EntityData.gd" id="d"]
+[ext_resource type="Script" path="res://data/schema/EntityAppearance.gd" id="a"]
+[ext_resource type="Script" path="res://data/schema/EntityFact.gd" id="f"]
+[ext_resource type="Script" path="res://data/schema/EntityVariant.gd" id="v"]
+[ext_resource type="Script" path="res://scripts/states/behaviours/CustomerBehaviour.gd" id="b"]
+[ext_resource type="Script" path="res://data/schema/EntityAbility.gd" id="base"]
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("a")
+random_clothes = true
+features = Array[StringName]([])
+eyes_glow_when_lit = true
+
+[sub_resource type="Resource" id="beh"]
+script = ExtResource("b")
+spawn_group = &"spawn_customer"
+speed = 1.7
+
+[sub_resource type="Resource" id="f0"]
+script = ExtResource("f")
+field = 0
+learned_by = &"handled"
+text = "Looks like anyone. Different clothes every time."
+
+[sub_resource type="Resource" id="f1"]
+script = ExtResource("f")
+field = 1
+learned_by = &"handled"
+text = "Orders like anyone and waits like anyone."
+
+[sub_resource type="Resource" id="f2"]
+script = ExtResource("f")
+field = 2
+learned_by = &"lit"
+text = "Its eyes shine back white under a flashlight."
+
+[sub_resource type="Resource" id="f3"]
+script = ExtResource("f")
+field = 3
+learned_by = &"failed"
+text = "It sees perfectly well in the dark, and remembers."
+
+[sub_resource type="Resource" id="f4"]
+script = ExtResource("f")
+field = 4
+learned_by = &"handled"
+text = "It obeys the customs of the store."
+
+[sub_resource type="Resource" id="v0"]
+script = ExtResource("v")
+correct = &"refuse"
+hold_seconds = 0.0
+forbidden = Array[StringName]([&"serve"])
+do_text = "Turn it away."
+avoid_text = "Do not serve it, however politely it asks."
+
+[sub_resource type="Resource" id="v1"]
+script = ExtResource("v")
+correct = &"ring_bell"
+hold_seconds = 0.0
+forbidden = Array[StringName]([&"serve", &"refuse"])
+do_text = "Ring the counter bell once and it will go."
+avoid_text = "Do not serve it and do not turn it away."
+
+[resource]
+script = ExtResource("d")
+id = &"mirror_eyes"
+display_name = "The Mirror-Eyed"
+unidentified_name = "A customer with strange eyes"
+category = 4
+appearance = SubResource("look")
+behaviour = SubResource("beh")
+abilities = Array[ExtResource("base")]([])
+facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResource("f2"), SubResource("f3"), SubResource("f4")])
+variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
+lines = Array[String](["Just these, thanks.", "Is it always this dark in here?", "Could you lower the light?", "Quiet tonight, huh?"])
+identify_text = "Some customers' eyes shine back when you put a light on them. People's do not."
+consequence_text = "It will come back with your address."
+patience = 40.0
+max_encounters = 3

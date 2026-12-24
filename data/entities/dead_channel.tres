@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="EntityData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/EntityData.gd" id="d"]
+[ext_resource type="Script" path="res://data/schema/EntityAppearance.gd" id="a"]
+[ext_resource type="Script" path="res://data/schema/EntityFact.gd" id="f"]
+[ext_resource type="Script" path="res://data/schema/EntityVariant.gd" id="v"]
+[ext_resource type="Script" path="res://scripts/states/behaviours/StaticBehaviour.gd" id="b"]
+[ext_resource type="Script" path="res://data/schema/EntityAbility.gd" id="base"]
+[ext_resource type="Script" path="res://scripts/components/abilities/DisturbanceAbility.gd" id="ab_dist"]
+[ext_resource type="Script" path="res://scripts/components/abilities/VisibilityAbility.gd" id="ab_vis"]
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("a")
+height = 1.9
+body_color = Color(0.75, 0.75, 0.78, 1)
+skin_color = Color(0.9, 0.9, 0.9, 1)
+eye_color = Color(1, 1, 1, 1)
+eyes_glow = true
+
+[sub_resource type="Resource" id="beh"]
+script = ExtResource("b")
+spawn_group = &"spawn_haunt"
+
+[sub_resource type="Resource" id="ab0"]
+script = ExtResource("ab_dist")
+kind = &"cameras"
+
+[sub_resource type="Resource" id="ab1"]
+script = ExtResource("ab_vis")
+visible_to_eye = false
+
+[sub_resource type="Resource" id="f0"]
+script = ExtResource("f")
+field = 0
+learned_by = &"camera"
+text = "White, upright, standing in an empty part of the store."
+
+[sub_resource type="Resource" id="f1"]
+script = ExtResource("f")
+field = 1
+learned_by = &"camera"
+text = "It does not move. It faces whichever camera is on."
+
+[sub_resource type="Resource" id="f2"]
+script = ExtResource("f")
+field = 2
+learned_by = &"camera"
+text = "You can see it on the monitor and nowhere else."
+
+[sub_resource type="Resource" id="f3"]
+script = ExtResource("f")
+field = 3
+learned_by = &"camera"
+text = "It fills the cameras with static."
+
+[sub_resource type="Resource" id="f4"]
+script = ExtResource("f")
+field = 4
+learned_by = &"handled"
+text = "It only exists while the signal does."
+
+[sub_resource type="Resource" id="v0"]
+script = ExtResource("v")
+correct = &"breaker"
+hold_seconds = 0.0
+forbidden = Array[StringName]([&"report"])
+do_text = "Throw the breaker by the backroom door and cut its signal."
+avoid_text = "Do not report it. Reports go both ways."
+
+[sub_resource type="Resource" id="v1"]
+script = ExtResource("v")
+correct = &"report"
+hold_seconds = 0.0
+forbidden = Array[StringName]([&"breaker"])
+do_text = "Report it at the monitor."
+avoid_text = "Do not touch the breaker. It will not come back on alone."
+
+[resource]
+script = ExtResource("d")
+id = &"dead_channel"
+display_name = "Dead Channel"
+unidentified_name = "A figure in the static"
+category = 1
+appearance = SubResource("look")
+behaviour = SubResource("beh")
+abilities = Array[ExtResource("base")]([SubResource("ab0"), SubResource("ab1")])
+facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResource("f2"), SubResource("f3"), SubResource("f4")])
+variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
+lines = Array[String]([])
+identify_text = "If the cameras fill with static, look for the one who stands inside it."
+consequence_text = "If you let it broadcast, everyone will have seen your face."
+patience = 45.0

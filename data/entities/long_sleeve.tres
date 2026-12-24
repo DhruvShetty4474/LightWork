@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="EntityData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/EntityData.gd" id="d"]
+[ext_resource type="Script" path="res://data/schema/EntityAppearance.gd" id="a"]
+[ext_resource type="Script" path="res://data/schema/EntityFact.gd" id="f"]
+[ext_resource type="Script" path="res://data/schema/EntityVariant.gd" id="v"]
+[ext_resource type="Script" path="res://scripts/states/behaviours/CustomerBehaviour.gd" id="b"]
+[ext_resource type="Script" path="res://data/schema/EntityAbility.gd" id="base"]
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("a")
+random_clothes = true
+features = Array[StringName]([&"long_arms"])
+
+[sub_resource type="Resource" id="beh"]
+script = ExtResource("b")
+spawn_group = &"spawn_customer"
+speed = 1.7
+
+[sub_resource type="Resource" id="f0"]
+script = ExtResource("f")
+field = 0
+learned_by = &"close"
+text = "Its hands hang down past its knees."
+
+[sub_resource type="Resource" id="f1"]
+script = ExtResource("f")
+field = 1
+learned_by = &"handled"
+text = "Keeps its arms pressed to its sides, hoping you won't look down."
+
+[sub_resource type="Resource" id="f2"]
+script = ExtResource("f")
+field = 2
+learned_by = &"close"
+text = "The arms bend in one place too many."
+
+[sub_resource type="Resource" id="f3"]
+script = ExtResource("f")
+field = 3
+learned_by = &"failed"
+text = "It can reach you over the counter."
+
+[sub_resource type="Resource" id="f4"]
+script = ExtResource("f")
+field = 4
+learned_by = &"handled"
+text = "It is afraid of making a scene."
+
+[sub_resource type="Resource" id="v0"]
+script = ExtResource("v")
+correct = &"serve"
+hold_seconds = 0.0
+forbidden = Array[StringName]([&"refuse"])
+do_text = "Serve it at once and do not mention the arms."
+avoid_text = "Do not turn it away. It can reach you from there."
+
+[sub_resource type="Resource" id="v1"]
+script = ExtResource("v")
+correct = &"report"
+hold_seconds = 0.0
+forbidden = Array[StringName]([&"serve", &"refuse"])
+do_text = "Report it at the monitor while it waits."
+avoid_text = "Do not serve it and do not turn it away."
+
+[resource]
+script = ExtResource("d")
+id = &"long_sleeve"
+display_name = "The Long-Sleeved"
+unidentified_name = "A customer with long arms"
+category = 4
+appearance = SubResource("look")
+behaviour = SubResource("beh")
+abilities = Array[ExtResource("base")]([])
+facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResource("f2"), SubResource("f3"), SubResource("f4")])
+variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
+lines = Array[String](["Just these, thanks.", "Don't get up.", "Could you pass me that? Never mind.", "Cold tonight."])
+identify_text = "Look at every customer's hands as they walk in, before the counter hides them. They should not hang below the knee."
+consequence_text = "It can reach over the counter. It can reach a long way over the counter."
+patience = 40.0
+max_encounters = 3

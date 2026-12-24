@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="EntityData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/EntityData.gd" id="d"]
+[ext_resource type="Script" path="res://data/schema/EntityAppearance.gd" id="a"]
+[ext_resource type="Script" path="res://data/schema/EntityFact.gd" id="f"]
+[ext_resource type="Script" path="res://data/schema/EntityVariant.gd" id="v"]
+[ext_resource type="Script" path="res://scripts/states/behaviours/CustomerBehaviour.gd" id="b"]
+[ext_resource type="Script" path="res://data/schema/EntityAbility.gd" id="base"]
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("a")
+random_clothes = true
+features = Array[StringName]([&"tilted_head"])
+glides = true
+
+[sub_resource type="Resource" id="beh"]
+script = ExtResource("b")
+spawn_group = &"spawn_customer"
+speed = 1.7
+
+[sub_resource type="Resource" id="f0"]
+script = ExtResource("f")
+field = 0
+learned_by = &"close"
+text = "Its head leans to one side and never straightens."
+
+[sub_resource type="Resource" id="f1"]
+script = ExtResource("f")
+field = 1
+learned_by = &"close"
+text = "It slides rather than walks. No step, no sway."
+
+[sub_resource type="Resource" id="f2"]
+script = ExtResource("f")
+field = 2
+learned_by = &"close"
+text = "It speaks like it is repeating something it heard."
+
+[sub_resource type="Resource" id="f3"]
+script = ExtResource("f")
+field = 3
+learned_by = &"failed"
+text = "It borrows voices. It has yours now."
+
+[sub_resource type="Resource" id="f4"]
+script = ExtResource("f")
+field = 4
+learned_by = &"handled"
+text = "Give it a sound or a refusal and it has nothing to copy."
+
+[sub_resource type="Resource" id="v0"]
+script = ExtResource("v")
+correct = &"ring_bell"
+hold_seconds = 0.0
+forbidden = Array[StringName]([&"serve", &"refuse"])
+do_text = "Ring the counter bell. Let it copy that."
+avoid_text = "Do not serve it and do not turn it away."
+
+[sub_resource type="Resource" id="v1"]
+script = ExtResource("v")
+correct = &"refuse"
+hold_seconds = 0.0
+forbidden = Array[StringName]([&"serve"])
+do_text = "Turn it away."
+avoid_text = "Do not serve it. It is learning how that is done."
+
+[resource]
+script = ExtResource("d")
+id = &"the_echo"
+display_name = "The Echo"
+unidentified_name = "A customer with a tilted head"
+category = 4
+appearance = SubResource("look")
+behaviour = SubResource("beh")
+abilities = Array[ExtResource("base")]([])
+facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResource("f2"), SubResource("f3"), SubResource("f4")])
+variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
+lines = Array[String](["Just. These. Thanks.", "Quiet tonight huh. Quiet tonight huh.", "Do you ever get. In here. Alone?", "Keep the. Keep the. Keep the."])
+identify_text = "People bob when they walk. If a customer glides in with its head on one side, listen to how it talks."
+consequence_text = "It will go home and speak to your family in your voice."
+patience = 40.0
+max_encounters = 3

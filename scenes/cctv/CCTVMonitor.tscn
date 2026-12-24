@@ -21,7 +21,7 @@ size = Vector2(0.7, 0.525)
 resource_local_to_scene = true
 shader = ExtResource("3")
 
-[node name="CCTVMonitor" type="StaticBody3D"]
+[node name="CCTVMonitor" type="StaticBody3D" groups=["cctv_monitor"]]
 collision_layer = 5
 collision_mask = 0
 script = ExtResource("1")
@@ -51,3 +51,4 @@ shape = SubResource("shape")
 [node name="Interactable" type="Node" parent="."]
 script = ExtResource("2")
 prompt_text = "Switch camera"
+alt_prompt_text = "Report something"

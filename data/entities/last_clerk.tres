@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="EntityData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/EntityData.gd" id="d"]
+[ext_resource type="Script" path="res://data/schema/EntityAppearance.gd" id="a"]
+[ext_resource type="Script" path="res://data/schema/EntityFact.gd" id="f"]
+[ext_resource type="Script" path="res://data/schema/EntityVariant.gd" id="v"]
+[ext_resource type="Script" path="res://scripts/states/behaviours/HunterBehaviour.gd" id="b"]
+[ext_resource type="Script" path="res://data/schema/EntityAbility.gd" id="base"]
+[ext_resource type="Script" path="res://scripts/components/abilities/TeleportAbility.gd" id="ab_tele"]
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("a")
+body_color = Color(0.45, 0.55, 0.6, 1)
+skin_color = Color(0.65, 0.75, 0.78, 1)
+alpha = 0.5
+glides = true
+features = Array[StringName]([&"apron", &"tilted_head"])
+
+[sub_resource type="Resource" id="beh"]
+script = ExtResource("b")
+spawn_group = &"spawn_aisle"
+speed = 0.8
+hunt_speed = 1.7
+
+[sub_resource type="Resource" id="ab0"]
+script = ExtResource("ab_tele")
+
+
+[sub_resource type="Resource" id="f0"]
+script = ExtResource("f")
+field = 0
+learned_by = &"seen"
+text = "You can see the shelves through them. They wear our apron."
+
+[sub_resource type="Resource" id="f1"]
+script = ExtResource("f")
+field = 1
+learned_by = &"seen"
+text = "Drifts along the aisles, straightening things that aren't there."
+
+[sub_resource type="Resource" id="f2"]
+script = ExtResource("f")
+field = 2
+learned_by = &"close"
+text = "The name on the badge is scratched out."
+
+[sub_resource type="Resource" id="f3"]
+script = ExtResource("f")
+field = 3
+learned_by = &"dangerous"
+text = "Is somewhere else whenever you lose track of it."
+
+[sub_resource type="Resource" id="f4"]
+script = ExtResource("f")
+field = 4
+learned_by = &"handled"
+text = "It is still on shift. It only wants to be left to it, or relieved."
+
+[sub_resource type="Resource" id="v0"]
+script = ExtResource("v")
+correct = &"look_away"
+hold_seconds = 5.0
+forbidden = Array[StringName]([&"shine"])
+do_text = "Turn your back and let them finish their rounds."
+avoid_text = "Do not shine your light at them."
+
+[sub_resource type="Resource" id="v1"]
+script = ExtResource("v")
+correct = &"ring_bell"
+hold_seconds = 0.0
+forbidden = Array[StringName]([&"shine"])
+do_text = "Ring the counter bell. It tells them their shift is over."
+avoid_text = "Do not shine your light at them."
+
+[resource]
+script = ExtResource("d")
+id = &"last_clerk"
+display_name = "The Last Clerk"
+unidentified_name = "Someone in our uniform"
+category = 2
+appearance = SubResource("look")
+behaviour = SubResource("beh")
+abilities = Array[ExtResource("base")]([SubResource("ab0")])
+facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResource("f2"), SubResource("f3"), SubResource("f4")])
+variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
+lines = Array[String]([])
+identify_text = "If you see someone in our uniform, remember that you work alone."
+consequence_text = "They have been waiting a long time for a replacement."
+danger_delay = 9.0

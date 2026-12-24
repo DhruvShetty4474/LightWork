@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WastedActionRule" format=3]
+
+[ext_resource type="Script" path="res://data/schema/house_rules/WastedActionRule.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"false_report"
+action = &"report"
+text = "Do not send a report unless something is truly wrong. False reports are deducted."
+broken_message = "False report. It comes out of your pay."

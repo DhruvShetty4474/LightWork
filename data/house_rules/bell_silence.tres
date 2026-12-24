@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WastedActionRule" format=3]
+
+[ext_resource type="Script" path="res://data/schema/house_rules/WastedActionRule.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"bell_silence"
+action = &"ring_bell"
+text = "Do not ring the counter bell unless another rule tells you to. We dock you for every ring."
+broken_message = "Nothing needed the bell. It comes out of your pay."

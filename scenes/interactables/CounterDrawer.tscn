@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/interactables/CounterDrawer.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/components/Interactable.gd" id="2"]
+[ext_resource type="FontFile" path="res://assets/fonts/ReenieBeanie.ttf" id="3"]
+
+[sub_resource type="StandardMaterial3D" id="mFront"]
+albedo_color = Color(0.3, 0.18, 0.11, 1)
+
+[sub_resource type="BoxMesh" id="bFront"]
+material = SubResource("mFront")
+size = Vector3(0.72, 0.22, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="mHandle"]
+albedo_color = Color(0.6, 0.55, 0.4, 1)
+
+[sub_resource type="BoxMesh" id="bHandle"]
+material = SubResource("mHandle")
+size = Vector3(0.2, 0.03, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="mBottom"]
+albedo_color = Color(0.22, 0.14, 0.09, 1)
+
+[sub_resource type="BoxMesh" id="bBottom"]
+material = SubResource("mBottom")
+size = Vector3(0.66, 0.02, 0.42)
+
+[sub_resource type="StandardMaterial3D" id="mSideL"]
+albedo_color = Color(0.22, 0.14, 0.09, 1)
+
+[sub_resource type="BoxMesh" id="bSideL"]
+material = SubResource("mSideL")
+size = Vector3(0.02, 0.16, 0.42)
+
+[sub_resource type="StandardMaterial3D" id="mSideR"]
+albedo_color = Color(0.22, 0.14, 0.09, 1)
+
+[sub_resource type="BoxMesh" id="bSideR"]
+material = SubResource("mSideR")
+size = Vector3(0.02, 0.16, 0.42)
+
+[sub_resource type="StandardMaterial3D" id="mBook"]
+albedo_color = Color(0.16, 0.04, 0.04, 1)
+
+[sub_resource type="BoxMesh" id="bBook"]
+material = SubResource("mBook")
+size = Vector3(0.25, 0.05, 0.33)
+
+[sub_resource type="StandardMaterial3D" id="mPages"]
+albedo_color = Color(0.7, 0.62, 0.45, 1)
+
+[sub_resource type="BoxMesh" id="bPages"]
+material = SubResource("mPages")
+size = Vector3(0.23, 0.035, 0.335)
+
+[sub_resource type="BoxShape3D" id="sFront"]
+size = Vector3(0.72, 0.24, 0.08)
+
+[sub_resource type="BoxShape3D" id="sBook"]
+size = Vector3(0.34, 0.08, 0.38)
+
+[node name="CounterDrawer" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Tray" type="Node3D" parent="."]
+
+[node name="Front" type="MeshInstance3D" parent="Tray"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.02)
+mesh = SubResource("bFront")
+
+[node name="Handle" type="MeshInstance3D" parent="Tray"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.055)
+mesh = SubResource("bHandle")
+
+[node name="Bottom" type="MeshInstance3D" parent="Tray"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09, -0.21)
+mesh = SubResource("bBottom")
+
+[node name="SideL" type="MeshInstance3D" parent="Tray"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, -0.02, -0.21)
+mesh = SubResource("bSideL")
+
+[node name="SideR" type="MeshInstance3D" parent="Tray"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, -0.02, -0.21)
+mesh = SubResource("bSideR")
+
+[node name="FrontBody" type="StaticBody3D" parent="Tray"]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tray/FrontBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+shape = SubResource("sFront")
+
+[node name="Interactable" type="Node" parent="Tray/FrontBody"]
+script = ExtResource("2")
+prompt_text = "Open drawer"
+
+[node name="RuleBook" type="StaticBody3D" parent="Tray"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, -0.21)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Cover" type="MeshInstance3D" parent="Tray/RuleBook"]
+mesh = SubResource("bBook")
+
+[node name="Pages" type="MeshInstance3D" parent="Tray/RuleBook"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012, 0, 0)
+mesh = SubResource("bPages")
+
+[node name="Title" type="Label3D" parent="Tray/RuleBook"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.027, -0.04)
+pixel_size = 0.001
+text = "RULES"
+font = ExtResource("3")
+font_size = 90
+modulate = Color(0.8, 0.7, 0.5, 1)
+outline_size = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tray/RuleBook"]
+shape = SubResource("sBook")
+
+[node name="Interactable" type="Node" parent="Tray/RuleBook"]
+script = ExtResource("2")
+can_interact = false
+prompt_text = "Read the Rule Book"

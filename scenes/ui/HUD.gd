@@ -1,14 +1,18 @@
 class_name HUD
 extends CanvasLayer
-## Displays shift state, prompts, the rule clipboard and the note reader.
+## Displays shift state, prompts, messages and loose notes. Books live in BookUI.
+
+var _fades: Dictionary[Label, Tween] = {}
 
 @onready var clock_label: Label = $Root/Clock
 @onready var status_label: Label = $Root/Status
 @onready var prompt_label: Label = $Root/Prompt
-@onready var clipboard: Panel = $Root/Clipboard
-@onready var clipboard_text: Label = $Root/Clipboard/Text
 @onready var note_panel: Panel = $Root/Note
 @onready var note_text: Label = $Root/Note/Text
+@onready var subtitle_label: Label = $Root/Subtitle
+@onready var message_label: Label = $Root/Message
+@onready var diary_label: Label = $Root/DiaryToast
+@onready var hurt_flash: ColorRect = $Root/Hurt
 @onready var ending_label: Label = $Root/Ending
 
 
@@ -19,10 +23,22 @@ func _ready() -> void:
 	EventBus.money_changed.connect(func(_pay: int, _debt: int) -> void: _refresh_status())
 	EventBus.strikes_changed.connect(func(_count: int, _max: int) -> void: _refresh_status())
 	EventBus.prompt_changed.connect(func(text: String) -> void: prompt_label.text = text)
-	EventBus.clipboard_toggled.connect(func(is_open: bool) -> void: clipboard.visible = is_open)
-	EventBus.note_discovered.connect(func(_note: RuleNoteData) -> void: _refresh_clipboard())
+	EventBus.subtitle_shown.connect(func(text: String) -> void: _show(subtitle_label, '"%s"' % text))
+	EventBus.message_shown.connect(func(text: String) -> void: _show(message_label, text))
+	EventBus.diary_updated.connect(func() -> void: _show(diary_label, "Diary updated  [Tab]"))
+	EventBus.player_hurt.connect(_on_player_hurt)
 	EventBus.note_opened.connect(_on_note_opened)
-	EventBus.note_closed.connect(note_panel.hide)
+	EventBus.reading_closed.connect(note_panel.hide)
+
+
+func _show(label: Label, text: String) -> void:
+	if _fades.has(label):
+		_fades[label].kill()
+	label.text = text
+	label.modulate.a = 1.0
+	_fades[label] = create_tween()
+	_fades[label].tween_interval(4.0)
+	_fades[label].tween_property(label, "modulate:a", 0.0, 1.0)
 
 
 func _refresh_status() -> void:
@@ -31,30 +47,26 @@ func _refresh_status() -> void:
 	]
 
 
-func _refresh_clipboard() -> void:
-	var lines: PackedStringArray = ["MANAGER'S RULES", ""]
-	for i: int in ShiftManager.shift.rules.size():
-		lines.append("%d. %s" % [i + 1, ShiftManager.shift.rules[i].text])
-	if not ShiftManager.discovered_notes.is_empty():
-		lines.append("\nNOTES FOUND\n")
-		for note: RuleNoteData in ShiftManager.discovered_notes:
-			lines.append("- %s" % note.title)
-	clipboard_text.text = "\n".join(lines)
-
-
 func _on_shift_started() -> void:
 	ending_label.hide()
 	_refresh_status()
-	_refresh_clipboard()
+	_show(message_label, "Read the Rule Book. It's in the counter drawer.")
 
 
 func _on_shift_ended(survived: bool) -> void:
-	ending_label.text = "6:00 AM\nSHIFT COMPLETE" if survived else "YOU'RE FIRED"
+	ending_label.text = (
+		("6:00 AM\nSHIFT COMPLETE" if survived else "YOU'RE FIRED") + "\n\n[E] Work another night"
+	)
 	ending_label.show()
 
 
 func _on_clock_changed(hour: int, minute: int) -> void:
 	clock_label.text = "%d:%02d AM" % [12 if hour == 0 else hour, minute]
+
+
+func _on_player_hurt() -> void:
+	hurt_flash.color.a = 0.75
+	create_tween().tween_property(hurt_flash, "color:a", 0.0, 1.2)
 
 
 func _on_note_opened(note: RuleNoteData) -> void:

@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="EntityData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/EntityData.gd" id="d"]
+[ext_resource type="Script" path="res://data/schema/EntityAppearance.gd" id="a"]
+[ext_resource type="Script" path="res://data/schema/EntityFact.gd" id="f"]
+[ext_resource type="Script" path="res://data/schema/EntityVariant.gd" id="v"]
+[ext_resource type="Script" path="res://scripts/states/behaviours/HunterBehaviour.gd" id="b"]
+[ext_resource type="Script" path="res://data/schema/EntityAbility.gd" id="base"]
+
+[sub_resource type="Resource" id="look"]
+script = ExtResource("a")
+shape = 2
+height = 0.75
+body_color = Color(0.22, 0.13, 0.12, 1)
+skin_color = Color(0.35, 0.2, 0.18, 1)
+eye_color = Color(1, 0.7, 0.2, 1)
+eyes_glow = true
+
+[sub_resource type="Resource" id="beh"]
+script = ExtResource("b")
+spawn_group = &"spawn_aisle"
+speed = 1.8
+hunt_speed = 2.6
+
+[sub_resource type="Resource" id="f0"]
+script = ExtResource("f")
+field = 0
+learned_by = &"seen"
+text = "Long, low, with too many legs. Two amber eyes."
+
+[sub_resource type="Resource" id="f1"]
+script = ExtResource("f")
+field = 1
+learned_by = &"seen"
+text = "Runs the bottom shelves, then comes straight at you."
+
+[sub_resource type="Resource" id="f2"]
+script = ExtResource("f")
+field = 2
+learned_by = &"close"
+text = "It clicks before it charges."
+
+[sub_resource type="Resource" id="f3"]
+script = ExtResource("f")
+field = 3
+learned_by = &"dangerous"
+text = "Faster than you over short distances."
+
+[sub_resource type="Resource" id="f4"]
+script = ExtResource("f")
+field = 4
+learned_by = &"handled"
+text = "It hunts by light and by movement."
+
+[sub_resource type="Resource" id="v0"]
+script = ExtResource("v")
+correct = &"shine"
+hold_seconds = 3.0
+forbidden = Array[StringName]([&"moving"])
+do_text = "Hold your light on it until it burns."
+avoid_text = "Do not run. Do not even walk."
+
+[sub_resource type="Resource" id="v1"]
+script = ExtResource("v")
+correct = &"stand_still"
+hold_seconds = 5.0
+forbidden = Array[StringName]([&"shine"])
+do_text = "Stand still. It cannot see what does not move."
+avoid_text = "Keep your light off it. It will follow the beam home."
+
+[resource]
+script = ExtResource("d")
+id = &"shelf_crawler"
+display_name = "The Shelf Crawler"
+unidentified_name = "Something low to the floor"
+category = 3
+appearance = SubResource("look")
+behaviour = SubResource("beh")
+abilities = Array[ExtResource("base")]([])
+facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResource("f2"), SubResource("f3"), SubResource("f4")])
+variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
+lines = Array[String]([])
+identify_text = "Something lives under the bottom shelves. You will see its eyes first."
+consequence_text = "It eats from the feet up."
+danger_delay = 6.0

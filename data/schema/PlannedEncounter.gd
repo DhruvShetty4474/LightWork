@@ -1,0 +1,15 @@
+class_name PlannedEncounter
+extends RefCounted
+## One scheduled appearance.
+
+var minute: int
+var entity: EntityData
+var variant: EntityVariant
+## Scales speed and shortens warning time, so repeats differ in danger.
+var intensity: float = 1.0
+
+
+func _init(p_entity: EntityData, p_variant: EntityVariant, p_minute: int = 0) -> void:
+	entity = p_entity
+	variant = p_variant
+	minute = p_minute

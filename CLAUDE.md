@@ -8,7 +8,8 @@
   1. **Customer Service:** Scan items at the register, bag goods, and check for forbidden/anomalous items.
   2. **Store Chores:** Restock shelves from backroom boxes and mop spills (forces player away from the counter/cameras).
   3. **CCTV & Anomalies:** Monitor multiple `SubViewport` security cameras for environmental shifts, blind-spot figures, and outside threats, then log/report them.
-  4. **Contradictory Rule Notes:** Cross-reference the official Manager Clipboard (`Tab`) against hidden handwritten notes slipped under doors or left by previous clerks.
+  4. **Contradictory Rule Notes:** Cross-reference the session's **Rule Book** (in the counter drawer) and the player's **Diary** (`Tab`) against handwritten notes left by previous clerks, some of them out of date.
+  5. **Randomized Sessions:** Every night `SessionGenerator` picks a new lineup of abnormalities, ghosts, monsters and aliens, plus the rules, schedule and notes to match.
 
 ---
 
@@ -35,7 +36,7 @@ res://
 │   ├── interactables/   # Register, scanner, mop, stock boxes, rule notes
 │   ├── cctv/            # SubViewport cameras & security monitor mesh
 │   ├── npcs/            # Late-night customers & anomaly entities
-│   └── ui/              # Rule Clipboard, HUD prompt, CCTV switcher, Pause/Endings
+│   └── ui/              # Rule Book & Diary (BookUI), HUD prompt, CCTV switcher, Pause/Endings
 ├── scripts/
 │   ├── autoload/        # ShiftManager.gd, EventBus.gd, AudioManager.gd
 │   ├── components/      # Reusable Interactable.gd, AnomalyTrigger.gd
@@ -50,7 +51,7 @@ res://
    - Never hardcode deep node paths (`get_node("../../../../Register")`). Use `EventBus` signals (e.g., `chore_completed`, `rule_violated`, `anomaly_reported`, `hour_changed`, `note_discovered`).
    - `ShiftManager` owns the shift clock (`00:00` to `06:00`), debt/paycheck counter, rule strike counter, and active anomaly states.
 2. **Unified Interaction Component:**
-   - Every interactive object (mop, stock box, barcode scanner, CCTV terminal, clipboard, rule note) must inherit from or attach a standardized `Interactable` component (`can_interact`, `prompt_text`, `interact(player)`).
+   - Every interactive object (mop, stock box, barcode scanner, CCTV terminal, Rule Book, rule note) must inherit from or attach a standardized `Interactable` component (`can_interact`, `prompt_text`, `interact(player)`).
 3. **Data-Driven Rules & Anomalies:**
    - Store official rules, contradictory hidden notes, and timed shift events in clean Godot `Resource` (`.tres`) scripts or structured dictionaries so new shifts and endings can be added without rewriting core logic.
 4. **Graybox-First Prototyping:**
@@ -64,6 +65,6 @@ res://
 When I ask you to begin:
 1. Create the folder structure above inside the project directory.
 2. Generate the core autoload scripts (`EventBus.gd` and `ShiftManager.gd`) and register them in `project.godot`.
-3. Create the base `Interactable.gd` component and a working `Player.tscn` + `Player.gd` (WASD movement, mouse look, headbob, flashlight toggle `F`, `RayCast3D` interaction `E`, and Clipboard toggle `Tab`).
+3. Create the base `Interactable.gd` component and a working `Player.tscn` + `Player.gd` (WASD movement, mouse look, headbob, flashlight toggle `F`, `RayCast3D` interaction `E`, and Diary toggle `Tab`).
 4. Build a graybox `StoreMain.tscn` with a counter, 3 aisles, backroom, interactive rule note, and a working `SubViewport` CCTV monitor setup.
 5. Keep explanations concise and provide exact step-by-step instructions for wiring any nodes in the Godot editor.

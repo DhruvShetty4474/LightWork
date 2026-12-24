@@ -24,6 +24,7 @@ signal note_closed
 
 # UI and CCTV
 signal prompt_changed(text: String)
+signal stamina_changed(ratio: float)
 signal clipboard_toggled(is_open: bool)
 signal camera_switched(camera_label: String)
 

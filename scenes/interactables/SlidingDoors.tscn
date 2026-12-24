@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/interactables/SlidingDoors.gd" id="slide_gd"]
+[ext_resource type="AudioStream" path="res://assets/audio/door_chime.wav" id="chime"]
+[ext_resource type="AudioStream" path="res://assets/audio/door_slide.wav" id="snd_slide"]
+
+[sub_resource type="BoxMesh" id="unit_box"]
+
+[sub_resource type="StandardMaterial3D" id="steel"]
+albedo_color = Color(0.3, 0.31, 0.33, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="teal"]
+albedo_color = Color(0.04, 0.3, 0.29, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+albedo_color = Color(0.11, 0.12, 0.13, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="glass"]
+transparency = 1
+albedo_color = Color(0.35, 0.5, 0.55, 0.14)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="hot"]
+albedo_color = Color(0.95, 0.45, 0.15, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.95, 0.45, 0.15, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="BoxShape3D" id="leaf_shape"]
+size = Vector3(1.1, 2.3, 0.06)
+
+[sub_resource type="BoxShape3D" id="sensor_shape"]
+size = Vector3(2.6, 2.4, 3.6)
+
+[node name="SlidingDoors" type="Node3D"]
+script = ExtResource("slide_gd")
+
+[node name="Left" type="AnimatableBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 1.15, 0)
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Glass" type="MeshInstance3D" parent="Left"]
+transform = Transform3D(1, 0, 0, 0, 2.16, 0, 0, 0, 0.02, 0, 0, 0)
+material_override = SubResource("glass")
+mesh = SubResource("unit_box")
+
+[node name="FrameL" type="MeshInstance3D" parent="Left"]
+transform = Transform3D(0.06, 0, 0, 0, 2.3, 0, 0, 0, 0.06, -0.52, 0, 0)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="FrameR" type="MeshInstance3D" parent="Left"]
+transform = Transform3D(0.06, 0, 0, 0, 2.3, 0, 0, 0, 0.06, 0.52, 0, 0)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="FrameTop" type="MeshInstance3D" parent="Left"]
+transform = Transform3D(0.98, 0, 0, 0, 0.08, 0, 0, 0, 0.06, 0, 1.11, 0)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="FrameBottom" type="MeshInstance3D" parent="Left"]
+transform = Transform3D(0.98, 0, 0, 0, 0.12, 0, 0, 0, 0.06, 0, -1.09, 0)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="Band" type="MeshInstance3D" parent="Left"]
+transform = Transform3D(0.98, 0, 0, 0, 0.12, 0, 0, 0, 0.026, 0, -0.04, 0)
+material_override = SubResource("teal")
+mesh = SubResource("unit_box")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Left"]
+shape = SubResource("leaf_shape")
+
+[node name="Right" type="AnimatableBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.15, 0)
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Glass" type="MeshInstance3D" parent="Right"]
+transform = Transform3D(1, 0, 0, 0, 2.16, 0, 0, 0, 0.02, 0, 0, 0)
+material_override = SubResource("glass")
+mesh = SubResource("unit_box")
+
+[node name="FrameL" type="MeshInstance3D" parent="Right"]
+transform = Transform3D(0.06, 0, 0, 0, 2.3, 0, 0, 0, 0.06, -0.52, 0, 0)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="FrameR" type="MeshInstance3D" parent="Right"]
+transform = Transform3D(0.06, 0, 0, 0, 2.3, 0, 0, 0, 0.06, 0.52, 0, 0)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="FrameTop" type="MeshInstance3D" parent="Right"]
+transform = Transform3D(0.98, 0, 0, 0, 0.08, 0, 0, 0, 0.06, 0, 1.11, 0)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="FrameBottom" type="MeshInstance3D" parent="Right"]
+transform = Transform3D(0.98, 0, 0, 0, 0.12, 0, 0, 0, 0.06, 0, -1.09, 0)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="Band" type="MeshInstance3D" parent="Right"]
+transform = Transform3D(0.98, 0, 0, 0, 0.12, 0, 0, 0, 0.026, 0, -0.04, 0)
+material_override = SubResource("teal")
+mesh = SubResource("unit_box")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Right"]
+shape = SubResource("leaf_shape")
+
+[node name="Track" type="MeshInstance3D" parent="."]
+transform = Transform3D(4.4, 0, 0, 0, 0.12, 0, 0, 0, 0.12, 0, 2.36, 0)
+material_override = SubResource("dark")
+mesh = SubResource("unit_box")
+
+[node name="SensorEye" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 0.05, 0, 0, 0, 0.02, 0, 2.355, 0.07)
+material_override = SubResource("hot")
+mesh = SubResource("unit_box")
+
+[node name="Sensor" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sensor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("sensor_shape")
+
+[node name="Chime" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+stream = ExtResource("chime")
+volume_db = -10.0
+max_distance = 25.0
+
+[node name="SlideSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("snd_slide")
+volume_db = -18.0
+max_distance = 12.0

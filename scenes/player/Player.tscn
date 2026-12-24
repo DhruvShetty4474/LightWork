@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/player/Player.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/footstep.wav" id="2"]
 
 [sub_resource type="CapsuleShape3D" id="body"]
 radius = 0.3
@@ -27,7 +28,7 @@ far = 60.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.15, 0)
 visible = false
 light_color = Color(1, 0.95, 0.8, 1)
-light_energy = 4.0
+light_energy = 7.0
 shadow_enabled = true
 spot_range = 14.0
 spot_angle = 28.0
@@ -35,3 +36,7 @@ spot_angle = 28.0
 [node name="InteractRay" type="RayCast3D" parent="Head/Camera3D"]
 target_position = Vector3(0, 0, -2.2)
 collision_mask = 5
+
+[node name="Footstep" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2")
+volume_db = -14.0

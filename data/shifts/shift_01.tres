@@ -21,7 +21,7 @@ text = "If the lights flicker, stay at the counter until they stop."
 [sub_resource type="Resource" id="backroom_door"]
 script = ExtResource("2")
 id = &"backroom_door"
-text = "Never enter the backroom between 3:00 and 3:15 AM."
+text = "Never enter the storage room between 3:00 and 3:15 AM."
 
 [sub_resource type="Resource" id="report"]
 script = ExtResource("2")

@@ -1,22 +1,32 @@
 class_name Player
 extends CharacterBody3D
-## First-person clerk: movement, look, headbob, flashlight and interaction.
+## First-person clerk: movement, sprint, jump, look, headbob, flashlight and interaction.
 
 @export var speed: float = 3.2
+@export var sprint_speed: float = 5.6
+@export var sprint_seconds: float = 5.0
+@export var recover_seconds: float = 6.0
+## After running out, stamina must refill to this share before sprinting again.
+@export_range(0.0, 1.0) var exhausted_until: float = 0.4
+@export var jump_velocity: float = 3.6
 @export var acceleration: float = 12.0
 @export var mouse_sensitivity: float = 0.0022
 @export var bob_frequency: float = 2.4
 @export var bob_amplitude: float = 0.04
 
 var _bob_time: float = 0.0
+var _last_step: int = 0
 var _clipboard_open: bool = false
 var _reading_note: bool = false
 var _prompt: String = ""
+var _stamina: float = 1.0
+var _exhausted: bool = false
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
 @onready var flashlight: SpotLight3D = $Head/Camera3D/Flashlight
 @onready var ray: RayCast3D = $Head/Camera3D/InteractRay
+@onready var footstep: AudioStreamPlayer = $Footstep
 
 
 func _ready() -> void:
@@ -46,14 +56,33 @@ func _physics_process(delta: float) -> void:
 	var input: Vector2 = Vector2.ZERO
 	if not _reading_note:
 		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	var target: Vector3 = global_basis * Vector3(input.x, 0.0, input.y) * speed
+	var current_speed: float = _update_sprint(input, delta)
+	var target: Vector3 = global_basis * Vector3(input.x, 0.0, input.y) * current_speed
 	velocity.x = move_toward(velocity.x, target.x, acceleration * delta)
 	velocity.z = move_toward(velocity.z, target.z, acceleration * delta)
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+	elif Input.is_action_just_pressed("jump") and not _reading_note:
+		velocity.y = jump_velocity
 	move_and_slide()
 	_update_headbob(delta)
 	_update_prompt()
+
+
+## Drains or refills stamina and returns the speed to move at.
+func _update_sprint(input: Vector2, delta: float) -> float:
+	var sprinting: bool = Input.is_action_pressed("sprint") and input.y < 0.0 and not _exhausted
+	var before: float = _stamina
+	if sprinting:
+		_stamina = maxf(_stamina - delta / sprint_seconds, 0.0)
+		_exhausted = _stamina == 0.0
+	else:
+		_stamina = minf(_stamina + delta / recover_seconds, 1.0)
+		if _stamina >= exhausted_until:
+			_exhausted = false
+	if _stamina != before:
+		EventBus.stamina_changed.emit(_stamina)
+	return sprint_speed if sprinting else speed
 
 
 func _look(relative: Vector2) -> void:
@@ -68,6 +97,11 @@ func _update_headbob(delta: float) -> void:
 	var target: Vector3 = Vector3.ZERO
 	if is_on_floor() and ground_speed > 0.1:
 		_bob_time += delta * ground_speed
+		var step: int = int(_bob_time * bob_frequency / TAU)
+		if step != _last_step:
+			_last_step = step
+			footstep.pitch_scale = randf_range(0.85, 1.1)
+			footstep.play()
 		target.y = sin(_bob_time * bob_frequency) * bob_amplitude
 		target.x = cos(_bob_time * bob_frequency * 0.5) * bob_amplitude * 0.5
 	camera.position = camera.position.lerp(target, minf(delta * 12.0, 1.0))

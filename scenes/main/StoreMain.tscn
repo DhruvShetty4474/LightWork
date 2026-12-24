@@ -5,18 +5,39 @@
 [ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/RuleNote.tscn" id="note"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/Door.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/SlidingDoors.tscn" id="slide"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/Fridge.tscn" id="fridge"]
+[ext_resource type="PackedScene" path="res://scenes/props/FuelPump.tscn" id="pump"]
+[ext_resource type="PackedScene" path="res://scenes/props/ParkedCar.tscn" id="car"]
+[ext_resource type="PackedScene" path="res://scenes/props/PhoneBooth.tscn" id="booth"]
+[ext_resource type="PackedScene" path="res://scenes/props/AirPump.tscn" id="air"]
 [ext_resource type="Resource" path="res://data/notes/note_backroom.tres" id="n1"]
 [ext_resource type="Resource" path="res://data/notes/note_door.tres" id="n2"]
 [ext_resource type="PackedScene" path="res://scenes/cctv/CCTVCamera.tscn" id="cam"]
 [ext_resource type="PackedScene" path="res://scenes/cctv/CCTVMonitor.tscn" id="mon"]
+[ext_resource type="Script" path="res://scenes/main/Forest.gd" id="forest"]
+[ext_resource type="Script" path="res://scenes/main/ShelfStock.gd" id="stock"]
+[ext_resource type="AudioStream" path="res://assets/audio/night_wind.wav" id="wind"]
+[ext_resource type="AudioStream" path="res://assets/audio/crickets.wav" id="crickets"]
+[ext_resource type="AudioStream" path="res://assets/audio/fluorescent_hum.wav" id="hum"]
+[ext_resource type="Shader" path="res://assets/shaders/night_sky.gdshader" id="sky"]
+[ext_resource type="Shader" path="res://assets/shaders/tile_grid.gdshader" id="tile"]
 [ext_resource type="Shader" path="res://assets/shaders/psx_surface.gdshader" id="psx"]
 [ext_resource type="Shader" path="res://assets/shaders/psx_post.gdshader" id="post"]
 
-[sub_resource type="StandardMaterial3D" id="floor"]
-albedo_color = Color(0.36, 0.37, 0.34, 1)
-roughness = 1.0
+[sub_resource type="BoxMesh" id="unit_box"]
+
+[sub_resource type="CylinderMesh" id="unit_cyl"]
+height = 1.0
+radial_segments = 8
+rings = 1
 
 [sub_resource type="StandardMaterial3D" id="wall"]
+albedo_color = Color(0.68, 0.69, 0.66, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="back_wall"]
 albedo_color = Color(0.5, 0.5, 0.44, 1)
 roughness = 1.0
 
@@ -24,38 +45,211 @@ roughness = 1.0
 albedo_color = Color(0.28, 0.28, 0.27, 1)
 roughness = 1.0
 
+[sub_resource type="StandardMaterial3D" id="concrete"]
+albedo_color = Color(0.36, 0.36, 0.35, 1)
+roughness = 1.0
+
 [sub_resource type="StandardMaterial3D" id="asphalt"]
-albedo_color = Color(0.3, 0.3, 0.31, 1)
+albedo_color = Color(0.13, 0.13, 0.14, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="dirt"]
+albedo_color = Color(0.27, 0.28, 0.19, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="line"]
+albedo_color = Color(0.6, 0.52, 0.2, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="paint"]
+albedo_color = Color(0.62, 0.62, 0.6, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="steel"]
+albedo_color = Color(0.3, 0.31, 0.33, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="chrome"]
+albedo_color = Color(0.62, 0.64, 0.66, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="white"]
+albedo_color = Color(0.74, 0.75, 0.73, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="teal"]
+albedo_color = Color(0.04, 0.3, 0.29, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="orange"]
+albedo_color = Color(0.9, 0.38, 0.08, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="black"]
+albedo_color = Color(0.05, 0.05, 0.055, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+albedo_color = Color(0.11, 0.12, 0.13, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="wood"]
+albedo_color = Color(0.42, 0.3, 0.19, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="door"]
+albedo_color = Color(0.3, 0.2, 0.13, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="porcelain"]
+albedo_color = Color(0.75, 0.76, 0.72, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="paper"]
+albedo_color = Color(0.85, 0.82, 0.7, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="red"]
+albedo_color = Color(0.6, 0.1, 0.08, 1)
 roughness = 1.0
 
 [sub_resource type="StandardMaterial3D" id="glass"]
 transparency = 1
-albedo_color = Color(0.35, 0.5, 0.55, 0.18)
+albedo_color = Color(0.35, 0.5, 0.55, 0.14)
+roughness = 1.0
 
-[sub_resource type="ShaderMaterial" id="shelf"]
-shader = ExtResource("psx")
-shader_parameter/albedo = Color(0.42, 0.44, 0.46, 1)
+[sub_resource type="StandardMaterial3D" id="tube"]
+albedo_color = Color(0.9, 1, 0.96, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.9, 1, 0.96, 1)
+emission_energy_multiplier = 1.5
 
-[sub_resource type="ShaderMaterial" id="counter"]
-shader = ExtResource("psx")
-shader_parameter/albedo = Color(0.36, 0.22, 0.14, 1)
+[sub_resource type="StandardMaterial3D" id="cooler_back"]
+albedo_color = Color(0.72, 0.86, 0.9, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.72, 0.86, 0.9, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="StandardMaterial3D" id="teal_lit"]
+albedo_color = Color(0.05, 0.42, 0.4, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.05, 0.42, 0.4, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="StandardMaterial3D" id="orange_lit"]
+albedo_color = Color(0.9, 0.38, 0.08, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.9, 0.38, 0.08, 1)
+emission_energy_multiplier = 0.9
+
+[sub_resource type="StandardMaterial3D" id="screen"]
+albedo_color = Color(0.03, 0.09, 0.13, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.03, 0.09, 0.13, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="StandardMaterial3D" id="warm_lit"]
+albedo_color = Color(0.95, 0.8, 0.5, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.95, 0.8, 0.5, 1)
+emission_energy_multiplier = 0.9
+
+[sub_resource type="StandardMaterial3D" id="hot"]
+albedo_color = Color(0.95, 0.45, 0.15, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.95, 0.45, 0.15, 1)
+emission_energy_multiplier = 0.5
 
 [sub_resource type="ShaderMaterial" id="box"]
 shader = ExtResource("psx")
 shader_parameter/albedo = Color(0.45, 0.33, 0.2, 1)
 
+[sub_resource type="ShaderMaterial" id="dumpster"]
+shader = ExtResource("psx")
+shader_parameter/albedo = Color(0.12, 0.24, 0.17, 1)
+
+[sub_resource type="ShaderMaterial" id="trunk"]
+shader = ExtResource("psx")
+shader_parameter/albedo = Color(0.32, 0.24, 0.19, 1)
+
+[sub_resource type="ShaderMaterial" id="leaf"]
+shader = ExtResource("psx")
+shader_parameter/albedo = Color(0.2, 0.33, 0.23, 1)
+
+[sub_resource type="ShaderMaterial" id="tiles"]
+shader = ExtResource("tile")
+
+[sub_resource type="ShaderMaterial" id="ceil_tiles"]
+shader = ExtResource("tile")
+shader_parameter/tile_color = Color(0.6, 0.62, 0.6, 1)
+shader_parameter/grout_color = Color(0.42, 0.44, 0.43, 1)
+shader_parameter/tile_size = 0.6
+
+[sub_resource type="ShaderMaterial" id="cold_floor"]
+shader = ExtResource("tile")
+shader_parameter/tile_color = Color(0.4, 0.45, 0.48, 1)
+shader_parameter/grout_color = Color(0.26, 0.3, 0.33, 1)
+shader_parameter/tile_size = 1.0
+shader_parameter/grout = 0.02
+
+[sub_resource type="StandardMaterial3D" id="cold_wall"]
+albedo_color = Color(0.55, 0.61, 0.64, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="strip"]
+transparency = 1
+albedo_color = Color(0.6, 0.75, 0.8, 0.22)
+roughness = 1.0
+
+[sub_resource type="ShaderMaterial" id="bath_tiles"]
+shader = ExtResource("tile")
+shader_parameter/tile_color = Color(0.5, 0.56, 0.54, 1)
+shader_parameter/grout_color = Color(0.25, 0.28, 0.27, 1)
+shader_parameter/tile_size = 0.2
+shader_parameter/grout = 0.08
+
+[sub_resource type="ShaderMaterial" id="sky_mat"]
+shader = ExtResource("sky")
+
 [sub_resource type="ShaderMaterial" id="post_mat"]
 shader = ExtResource("post")
 
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+radiance_size = 0
+
 [sub_resource type="Environment" id="env"]
-background_mode = 1
-background_color = Color(0.01, 0.012, 0.018, 1)
+background_mode = 2
+sky = SubResource("sky")
 ambient_light_source = 2
-ambient_light_color = Color(0.3, 0.36, 0.42, 1)
-ambient_light_energy = 0.35
+ambient_light_color = Color(0.3, 0.36, 0.46, 1)
+ambient_light_energy = 0.3
 fog_enabled = true
-fog_light_color = Color(0.02, 0.025, 0.035, 1)
-fog_density = 0.045
+fog_light_color = Color(0.04, 0.056, 0.09, 1)
+fog_density = 0.03
+fog_sky_affect = 0.0
+
+[sub_resource type="BoxShape3D" id="bollard_shape"]
+size = Vector3(0.18, 1, 0.98)
+
+[sub_resource type="BoxShape3D" id="bound_West"]
+size = Vector3(1, 8, 40)
+
+[sub_resource type="BoxShape3D" id="bound_East"]
+size = Vector3(1, 8, 40)
+
+[sub_resource type="BoxShape3D" id="bound_North"]
+size = Vector3(36, 8, 1)
+
+[sub_resource type="BoxShape3D" id="bound_South"]
+size = Vector3(36, 8, 1)
 
 [node name="StoreMain" type="Node3D"]
 script = ExtResource("main")
@@ -66,297 +260,3176 @@ environment = SubResource("env")
 
 [node name="Building" type="Node3D" parent="."]
 
-[node name="Aisles" type="Node3D" parent="."]
+[node name="Shop" type="Node3D" parent="."]
 
-[node name="Backroom" type="Node3D" parent="."]
+[node name="ColdRoom" type="Node3D" parent="."]
+
+[node name="Storage" type="Node3D" parent="."]
+
+[node name="Toilet" type="Node3D" parent="."]
+
+[node name="Office" type="Node3D" parent="."]
+
+[node name="Forecourt" type="Node3D" parent="."]
+
+[node name="Surroundings" type="Node3D" parent="."]
 
 [node name="Lights" type="Node3D" parent="."]
+
+[node name="Audio" type="Node3D" parent="."]
 
 [node name="CCTV" type="Node3D" parent="."]
 
 [node name="Notes" type="Node3D" parent="."]
 
-[node name="Floor" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+[node name="ShopFloor" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.1, -3.45)
 use_collision = true
-size = Vector3(16, 0.2, 12)
-material = SubResource("floor")
+size = Vector3(13.2, 0.2, 7.1)
+material = SubResource("tiles")
 
-[node name="Ceiling" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
+[node name="BackFloor" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.1, -10.05)
 use_collision = true
-size = Vector3(16, 0.2, 12)
+size = Vector3(13.2, 0.2, 6.1)
+material = SubResource("concrete")
+
+[node name="Roof" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3.125, -6.4)
+use_collision = true
+size = Vector3(13.8, 0.25, 14)
 material = SubResource("ceil")
 
-[node name="WallLeft" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 1.6, 0)
+[node name="DropCeiling" type="MeshInstance3D" parent="Building"]
+transform = Transform3D(12.8, 0, 0, 0, 0.05, 0, 0, 0, 6.8, 1.5, 2.975, -3.5)
+material_override = SubResource("ceil_tiles")
+mesh = SubResource("unit_box")
+
+[node name="Fascia" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3.35, 0.69)
 use_collision = true
-size = Vector3(0.2, 3.2, 12.4)
+size = Vector3(14, 0.8, 0.18)
+material = SubResource("white")
+
+[node name="FasciaGlow" type="MeshInstance3D" parent="Building"]
+transform = Transform3D(14, 0, 0, 0, 0.08, 0, 0, 0, 0.02, 1.5, 2.99, 0.79)
+material_override = SubResource("orange_lit")
+mesh = SubResource("unit_box")
+
+[node name="BrandPanel" type="MeshInstance3D" parent="Building"]
+transform = Transform3D(4.4, 0, 0, 0, 0.58, 0, 0, 0, 0.04, 1.5, 3.39, 0.8)
+material_override = SubResource("teal_lit")
+mesh = SubResource("unit_box")
+
+[node name="BrandText" type="Label3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3.39, 0.83)
+pixel_size = 0.0078261
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "PINELINE"
+font_size = 64
+outline_size = 0
+
+[node name="ShopLeft" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.5, -3.45)
+use_collision = true
+size = Vector3(0.2, 3, 7.1)
 material = SubResource("wall")
 
-[node name="WallRight" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 1.6, 0)
+[node name="BackLeft" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.5, -10.05)
 use_collision = true
-size = Vector3(0.2, 3.2, 12.4)
+size = Vector3(0.2, 3, 6.1)
+material = SubResource("back_wall")
+
+[node name="ShopRight" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.5, -3.45)
+use_collision = true
+size = Vector3(0.2, 3, 7.1)
 material = SubResource("wall")
 
-[node name="WallBackLeft" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3, 1.6, -6.1)
+[node name="BackRight" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.5, -10.05)
 use_collision = true
-size = Vector3(1.4, 3.2, 0.2)
+size = Vector3(0.2, 3, 6.1)
+material = SubResource("back_wall")
+
+[node name="DividerA" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.775, 1.5, -7)
+use_collision = true
+size = Vector3(0.25, 3, 0.2)
 material = SubResource("wall")
 
-[node name="WallBackRight" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.6, -6.1)
+[node name="DividerToiletLintel" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 2.6, -7)
 use_collision = true
-size = Vector3(13.4, 3.2, 0.2)
+size = Vector3(1.1, 0.8, 0.2)
 material = SubResource("wall")
 
-[node name="WallBackLintel" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.7, -6.1)
+[node name="DividerB" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 1.5, -7)
 use_collision = true
-size = Vector3(1.2, 1, 0.2)
+size = Vector3(0.5, 3, 0.2)
 material = SubResource("wall")
+
+[node name="DividerHallLintel" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.6, -7)
+use_collision = true
+size = Vector3(1.1, 0.8, 0.2)
+material = SubResource("wall")
+
+[node name="DividerC" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025, 1.5, -7)
+use_collision = true
+size = Vector3(3.85, 3, 0.2)
+material = SubResource("wall")
+
+[node name="DividerFridgeBase" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 0.1, -7)
+use_collision = true
+size = Vector3(5.6, 0.2, 0.2)
+material = SubResource("wall")
+
+[node name="DividerFridgeTop" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 2.56, -7)
+use_collision = true
+size = Vector3(5.6, 0.88, 0.2)
+material = SubResource("wall")
+
+[node name="DividerD" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, 1.5, -7)
+use_collision = true
+size = Vector3(0.4, 3, 0.2)
+material = SubResource("wall")
+
+[node name="RearLeft" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.975, 1.5, -13)
+use_collision = true
+size = Vector3(1.85, 3, 0.2)
+material = SubResource("back_wall")
+
+[node name="RearRight" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.975, 1.5, -13)
+use_collision = true
+size = Vector3(9.85, 3, 0.2)
+material = SubResource("back_wall")
+
+[node name="RearLintel" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.6, -13)
+use_collision = true
+size = Vector3(1.1, 0.8, 0.2)
+material = SubResource("back_wall")
+
+[node name="HallLeft" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.25, 1.5, -10)
+use_collision = true
+size = Vector3(0.1, 3, 5.8)
+material = SubResource("back_wall")
+
+[node name="HallRightA" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 1.5, -7.55)
+use_collision = true
+size = Vector3(0.1, 3, 0.9)
+material = SubResource("back_wall")
+
+[node name="HallRightB" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 1.5, -10.05)
+use_collision = true
+size = Vector3(0.1, 3, 1.9)
+material = SubResource("back_wall")
+
+[node name="HallRightC" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 1.5, -12.5)
+use_collision = true
+size = Vector3(0.1, 3, 0.8)
+material = SubResource("back_wall")
+
+[node name="OfficeLintel" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 2.6, -8.55)
+use_collision = true
+size = Vector3(0.1, 0.8, 1.1)
+material = SubResource("back_wall")
+
+[node name="StorageLintel" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 2.6, -11.55)
+use_collision = true
+size = Vector3(0.1, 0.8, 1.1)
+material = SubResource("back_wall")
+
+[node name="OfficeRear" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -9.95)
+use_collision = true
+size = Vector3(3.4, 3, 0.1)
+material = SubResource("back_wall")
+
+[node name="OfficeSide" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 1.5, -8.5)
+use_collision = true
+size = Vector3(0.1, 3, 2.8)
+material = SubResource("back_wall")
+
+[node name="ColdRearA" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 1.5, -9.95)
+use_collision = true
+size = Vector3(0.5, 3, 0.1)
+material = SubResource("back_wall")
+
+[node name="ColdRearB" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 1.5, -9.95)
+use_collision = true
+size = Vector3(4.6, 3, 0.1)
+material = SubResource("back_wall")
+
+[node name="ColdLintel" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 2.6, -9.95)
+use_collision = true
+size = Vector3(1.1, 0.8, 0.1)
+material = SubResource("back_wall")
 
 [node name="SillLeft" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.4, 6.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0.15, 0)
 use_collision = true
-size = Vector3(9, 0.8, 0.2)
-material = SubResource("wall")
-
-[node name="SillRight" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.4, 6.1)
-use_collision = true
-size = Vector3(5, 0.8, 0.2)
-material = SubResource("wall")
-
-[node name="Header" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, 6.1)
-use_collision = true
-size = Vector3(16, 0.7, 0.2)
-material = SubResource("wall")
+size = Vector3(5.3, 0.3, 0.2)
+material = SubResource("white")
 
 [node name="GlassLeft" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1.65, 6.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 1.45, 0)
 use_collision = true
-size = Vector3(9, 1.7, 0.05)
+size = Vector3(5.3, 2.3, 0.05)
 material = SubResource("glass")
+
+[node name="SillRight" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 0.15, 0)
+use_collision = true
+size = Vector3(5.3, 0.3, 0.2)
+material = SubResource("white")
 
 [node name="GlassRight" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.65, 6.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 1.45, 0)
 use_collision = true
-size = Vector3(5, 1.7, 0.05)
+size = Vector3(5.3, 2.3, 0.05)
 material = SubResource("glass")
 
-[node name="FrontDoor" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.25, 6.1)
+[node name="Header" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 2.8, 0)
 use_collision = true
-size = Vector3(2, 2.5, 0.05)
+size = Vector3(12.8, 0.4, 0.2)
+material = SubResource("wall")
+
+[node name="DoorTransom" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 2.48, 0)
+use_collision = true
+size = Vector3(2.2, 0.24, 0.05)
 material = SubResource("glass")
 
-[node name="ParkingLot" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 12.2)
-use_collision = true
-size = Vector3(24, 0.2, 12)
-material = SubResource("asphalt")
+[node name="DoorHeadFrame" type="MeshInstance3D" parent="Building"]
+transform = Transform3D(2.2, 0, 0, 0, 0.07, 0, 0, 0, 0.16, 1.5, 2.335, 0.02)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
 
-[node name="Counter" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, 3)
-use_collision = true
-size = Vector3(4, 1, 0.8)
-material = SubResource("counter")
+[node name="Mullion1" type="MeshInstance3D" parent="Building"]
+transform = Transform3D(0.08, 0, 0, 0, 2.3, 0, 0, 0, 0.12, -4.86, 1.45, 0)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
 
-[node name="Shelf1" type="CSGBox3D" parent="Aisles"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.9, -1.25)
-use_collision = true
-size = Vector3(0.35, 1.8, 5)
-material = SubResource("shelf")
+[node name="Mullion2" type="MeshInstance3D" parent="Building"]
+transform = Transform3D(0.08, 0, 0, 0, 2.3, 0, 0, 0, 0.12, -3.11, 1.45, 0)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
 
-[node name="Shelf1Tier1" type="CSGBox3D" parent="Aisles"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.3, -1.25)
-use_collision = true
-size = Vector3(1, 0.08, 5)
-material = SubResource("shelf")
+[node name="Mullion3" type="MeshInstance3D" parent="Building"]
+transform = Transform3D(0.08, 0, 0, 0, 2.3, 0, 0, 0, 0.12, -1.36, 1.45, 0)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
 
-[node name="Shelf1Tier2" type="CSGBox3D" parent="Aisles"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.85, -1.25)
-use_collision = true
-size = Vector3(1, 0.08, 5)
-material = SubResource("shelf")
+[node name="Mullion4" type="MeshInstance3D" parent="Building"]
+transform = Transform3D(0.08, 0, 0, 0, 2.6, 0, 0, 0, 0.12, 0.36, 1.3, 0)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
 
-[node name="Shelf1Tier3" type="CSGBox3D" parent="Aisles"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.4, -1.25)
-use_collision = true
-size = Vector3(1, 0.08, 5)
-material = SubResource("shelf")
+[node name="Mullion5" type="MeshInstance3D" parent="Building"]
+transform = Transform3D(0.08, 0, 0, 0, 2.6, 0, 0, 0, 0.12, 2.64, 1.3, 0)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
 
-[node name="Shelf2" type="CSGBox3D" parent="Aisles"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.9, -1.25)
-use_collision = true
-size = Vector3(0.35, 1.8, 5)
-material = SubResource("shelf")
+[node name="Mullion6" type="MeshInstance3D" parent="Building"]
+transform = Transform3D(0.08, 0, 0, 0, 2.3, 0, 0, 0, 0.12, 4.34, 1.45, 0)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
 
-[node name="Shelf2Tier1" type="CSGBox3D" parent="Aisles"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.3, -1.25)
-use_collision = true
-size = Vector3(1, 0.08, 5)
-material = SubResource("shelf")
+[node name="Mullion7" type="MeshInstance3D" parent="Building"]
+transform = Transform3D(0.08, 0, 0, 0, 2.3, 0, 0, 0, 0.12, 6.04, 1.45, 0)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
 
-[node name="Shelf2Tier2" type="CSGBox3D" parent="Aisles"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.85, -1.25)
-use_collision = true
-size = Vector3(1, 0.08, 5)
-material = SubResource("shelf")
+[node name="Mullion8" type="MeshInstance3D" parent="Building"]
+transform = Transform3D(0.08, 0, 0, 0, 2.3, 0, 0, 0, 0.12, 7.86, 1.45, 0)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
 
-[node name="Shelf2Tier3" type="CSGBox3D" parent="Aisles"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 1.4, -1.25)
-use_collision = true
-size = Vector3(1, 0.08, 5)
-material = SubResource("shelf")
+[node name="DoorSign" type="Label3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 2.3, 0.04)
+pixel_size = 0.0028261
+double_sided = false
+modulate = Color(0.9, 0.38, 0.08, 1)
+text = "OPEN 24H"
+font_size = 64
+outline_size = 0
 
-[node name="Shelf3" type="CSGBox3D" parent="Aisles"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0.9, -1.25)
-use_collision = true
-size = Vector3(0.35, 1.8, 5)
-material = SubResource("shelf")
+[node name="FrontDoors" parent="Building" instance=ExtResource("slide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0.17)
 
-[node name="Shelf3Tier1" type="CSGBox3D" parent="Aisles"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0.3, -1.25)
-use_collision = true
-size = Vector3(1, 0.08, 5)
-material = SubResource("shelf")
+[node name="OfficeDoor" parent="Building" instance=ExtResource("door")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.75, 0.02, -8)
+panel_material = SubResource("door")
 
-[node name="Shelf3Tier2" type="CSGBox3D" parent="Aisles"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0.85, -1.25)
-use_collision = true
-size = Vector3(1, 0.08, 5)
-material = SubResource("shelf")
+[node name="StorageDoor" parent="Building" instance=ExtResource("door")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.75, 0.02, -11)
+panel_material = SubResource("door")
 
-[node name="Shelf3Tier3" type="CSGBox3D" parent="Aisles"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 1.4, -1.25)
-use_collision = true
-size = Vector3(1, 0.08, 5)
-material = SubResource("shelf")
+[node name="ToiletDoor" parent="Building" instance=ExtResource("door")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.55, 0.02, -7)
+panel_material = SubResource("door")
 
-[node name="Floor" type="CSGBox3D" parent="Backroom"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.1, -8.7)
-use_collision = true
-size = Vector3(8, 0.2, 5.4)
-material = SubResource("floor")
+[node name="RearExit" parent="Building" instance=ExtResource("door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 0.02, -13)
+panel_material = SubResource("steel")
 
-[node name="Ceiling" type="CSGBox3D" parent="Backroom"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.3, -8.7)
-use_collision = true
-size = Vector3(8, 0.2, 5.4)
-material = SubResource("ceil")
+[node name="HallDoor" parent="Building" instance=ExtResource("door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 0.02, -7)
+panel_material = SubResource("steel")
 
-[node name="WallLeft" type="CSGBox3D" parent="Backroom"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 1.6, -8.7)
-use_collision = true
-size = Vector3(0.2, 3.2, 5.4)
-material = SubResource("wall")
+[node name="ColdDoor" parent="Building" instance=ExtResource("door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.02, -9.95)
+panel_material = SubResource("steel")
 
-[node name="WallRight" type="CSGBox3D" parent="Backroom"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.6, -8.7)
-use_collision = true
-size = Vector3(0.2, 3.2, 5.4)
-material = SubResource("wall")
+[node name="RestroomSign" type="Label3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 2.4, -6.89)
+pixel_size = 0.0019565
+double_sided = false
+modulate = Color(0.04, 0.3, 0.29, 1)
+text = "RESTROOM"
+font_size = 64
+outline_size = 0
 
-[node name="WallBack" type="CSGBox3D" parent="Backroom"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.6, -11.3)
-use_collision = true
-size = Vector3(8, 3.2, 0.2)
-material = SubResource("wall")
+[node name="StaffSign" type="Label3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.4, -6.89)
+pixel_size = 0.0019565
+double_sided = false
+modulate = Color(0.04, 0.3, 0.29, 1)
+text = "STAFF ONLY"
+font_size = 64
+outline_size = 0
 
-[node name="StockBox1" type="CSGBox3D" parent="Backroom"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.4, -10.4)
+[node name="BandLeft" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.02, 0, 0, 0, 0.2, 0, 0, 0, 6.8, -4.89, 2.7, -3.5)
+material_override = SubResource("teal")
+mesh = SubResource("unit_box")
+
+[node name="BandRight" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.02, 0, 0, 0, 0.2, 0, 0, 0, 6.8, 7.89, 2.7, -3.5)
+material_override = SubResource("teal")
+mesh = SubResource("unit_box")
+
+[node name="BandRear" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(12.76, 0, 0, 0, 0.2, 0, 0, 0, 0.02, 1.5, 2.7, -6.89)
+material_override = SubResource("teal")
+mesh = SubResource("unit_box")
+
+[node name="Counter" type="CSGBox3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0.48, -1.85)
+use_collision = true
+size = Vector3(0.7, 0.96, 3.5)
+material = SubResource("white")
+
+[node name="CounterTop" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.8, 0, 0, 0, 0.04, 0, 0, 0, 3.55, -3.2, 0.98, -1.875)
+material_override = SubResource("dark")
+mesh = SubResource("unit_box")
+
+[node name="CounterBand" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.01, 0, 0, 0, 0.25, 0, 0, 0, 3.5, -2.845, 0.675, -1.85)
+material_override = SubResource("teal")
+mesh = SubResource("unit_box")
+
+[node name="RegisterDrawer" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.45, 0, 0, 0, 0.1, 0, 0, 0, 0.45, -3.275, 1.05, -2.125)
+material_override = SubResource("dark")
+mesh = SubResource("unit_box")
+
+[node name="RegisterStand" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0, 0, 0.06, 0, 0.15, 0, -0.06, 0, 0, -3.2, 1.175, -2.12)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="RegisterScreen" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.04, 0, 0, 0, 0.28, 0, 0, 0, 0.44, -3.2, 1.34, -2.12)
+material_override = SubResource("black")
+mesh = SubResource("unit_box")
+
+[node name="RegisterDisplay" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.01, 0, 0, 0, 0.22, 0, 0, 0, 0.38, -3.225, 1.34, -2.12)
+material_override = SubResource("screen")
+mesh = SubResource("unit_box")
+
+[node name="RegisterText" type="Label3D" parent="Shop"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3.235, 1.34, -2.12)
+pixel_size = 0.001087
+double_sided = false
+modulate = Color(0.55, 1, 0.9, 1)
+text = "READY"
+font_size = 64
+outline_size = 0
+
+[node name="ScannerPlate" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.4, 0, 0, 0, 0.012, 0, 0, 0, 0.35, -3.2, 1.006, -1.375)
+material_override = SubResource("black")
+mesh = SubResource("unit_box")
+
+[node name="ScannerGlass" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.16, 0, 0, 0, 0.004, 0, 0, 0, 0.09, -3.2, 1.014, -1.375)
+material_override = SubResource("hot")
+mesh = SubResource("unit_box")
+
+[node name="ScannerGrip" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0, 0, 0.044, 0, 0.16, 0, -0.044, 0, 0, -3.45, 1.08, -1.72)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="ScannerHead" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.12, 0, 0, 0, 0.06, 0, 0, 0, 0.08, -3.44, 1.18, -1.72)
+material_override = SubResource("orange")
+mesh = SubResource("unit_box")
+
+[node name="CardTerminal" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.14, 0, 0, 0, 0.09, 0, 0, 0, 0.13, -2.91, 1.045, -1.785)
+material_override = SubResource("dark")
+mesh = SubResource("unit_box")
+
+[node name="LotteryStand" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.2, 0, 0, 0, 0.4, 0, 0, 0, 0.45, -2.95, 1.2, -0.525)
+material_override = SubResource("orange")
+mesh = SubResource("unit_box")
+
+[node name="LotteryText" type="Label3D" parent="Shop"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.84, 1.3, -0.52)
+pixel_size = 0.0017391
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "LOTTO"
+font_size = 64
+outline_size = 0
+
+[node name="CandyRack" type="CSGBox3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.72, 0.06, -2.15)
+use_collision = true
+size = Vector3(0.24, 0.12, 2.3)
+material = SubResource("steel")
+
+[node name="CandyShelf1" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.24, 0, 0, 0, 0.015, 0, 0, 0, 2.3, -2.72, 0.1275, -2.15)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_box")
+
+[node name="CandyShelf2" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.24, 0, 0, 0, 0.015, 0, 0, 0, 2.3, -2.72, 0.3875, -2.15)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_box")
+
+[node name="CandyShelf3" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.24, 0, 0, 0, 0.015, 0, 0, 0, 2.3, -2.72, 0.6475, -2.15)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_box")
+
+[node name="CandyStock" type="MultiMeshInstance3D" parent="Shop"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.71, 0, -2.15)
+script = ExtResource("stock")
+stock_seed = 11
+shelf_length = 2.2
+spacing = 0.085
+tier_heights = PackedFloat32Array(0.135, 0.395, 0.655)
+rows = PackedFloat32Array(-0.05, 0.06)
+min_size = Vector3(0.06, 0.06, 0.05)
+max_size = Vector3(0.075, 0.13, 0.07)
+facings = 5
+
+[node name="CigaretteCase" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.18, 0, 0, 0, 1.35, 0, 0, 0, 2.9, -4.81, 1.775, -2.15)
+material_override = SubResource("dark")
+mesh = SubResource("unit_box")
+
+[node name="CigaretteSign" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.22, 0, 0, 0, 0.2, 0, 0, 0, 2.9, -4.79, 2.4, -2.15)
+material_override = SubResource("teal_lit")
+mesh = SubResource("unit_box")
+
+[node name="CigaretteText" type="Label3D" parent="Shop"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.675, 2.4, -2.15)
+pixel_size = 0.0021739
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "TOBACCO  21+"
+font_size = 64
+outline_size = 0
+
+[node name="CigaretteStock" type="MultiMeshInstance3D" parent="Shop"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.69, 0, -2.15)
+script = ExtResource("stock")
+stock_seed = 5
+shelf_length = 2.8
+spacing = 0.068
+tier_heights = PackedFloat32Array(1.15, 1.34, 1.53, 1.72, 1.91, 2.1)
+rows = PackedFloat32Array(0)
+min_size = Vector3(0.055, 0.12, 0.04)
+max_size = Vector3(0.06, 0.14, 0.04)
+facings = 5
+fill = 0.96
+
+[node name="Row1" type="Node3D" parent="Shop"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.2, 0, -3.4)
+
+[node name="Spine" type="CSGBox3D" parent="Shop/Row1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+use_collision = true
+size = Vector3(3.2, 1.5, 0.06)
+material = SubResource("white")
+
+[node name="Base" type="CSGBox3D" parent="Shop/Row1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+use_collision = true
+size = Vector3(3.2, 0.2, 0.8)
+material = SubResource("dark")
+
+[node name="Tier1" type="CSGBox3D" parent="Shop/Row1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+use_collision = true
+size = Vector3(3.2, 0.04, 0.8)
+material = SubResource("white")
+
+[node name="Price1B" type="MeshInstance3D" parent="Shop/Row1"]
+transform = Transform3D(3.2, 0, 0, 0, 0.05, 0, 0, 0, 0.01, 0, 0.215, -0.405)
+material_override = SubResource("orange")
+mesh = SubResource("unit_box")
+
+[node name="Price1F" type="MeshInstance3D" parent="Shop/Row1"]
+transform = Transform3D(3.2, 0, 0, 0, 0.05, 0, 0, 0, 0.01, 0, 0.215, 0.405)
+material_override = SubResource("orange")
+mesh = SubResource("unit_box")
+
+[node name="Tier2" type="CSGBox3D" parent="Shop/Row1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67, 0)
+use_collision = true
+size = Vector3(3.2, 0.04, 0.8)
+material = SubResource("white")
+
+[node name="Price2B" type="MeshInstance3D" parent="Shop/Row1"]
+transform = Transform3D(3.2, 0, 0, 0, 0.05, 0, 0, 0, 0.01, 0, 0.665, -0.405)
+material_override = SubResource("orange")
+mesh = SubResource("unit_box")
+
+[node name="Price2F" type="MeshInstance3D" parent="Shop/Row1"]
+transform = Transform3D(3.2, 0, 0, 0, 0.05, 0, 0, 0, 0.01, 0, 0.665, 0.405)
+material_override = SubResource("orange")
+mesh = SubResource("unit_box")
+
+[node name="Tier3" type="CSGBox3D" parent="Shop/Row1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0)
+use_collision = true
+size = Vector3(3.2, 0.04, 0.8)
+material = SubResource("white")
+
+[node name="Price3B" type="MeshInstance3D" parent="Shop/Row1"]
+transform = Transform3D(3.2, 0, 0, 0, 0.05, 0, 0, 0, 0.01, 0, 1.115, -0.405)
+material_override = SubResource("orange")
+mesh = SubResource("unit_box")
+
+[node name="Price3F" type="MeshInstance3D" parent="Shop/Row1"]
+transform = Transform3D(3.2, 0, 0, 0, 0.05, 0, 0, 0, 0.01, 0, 1.115, 0.405)
+material_override = SubResource("orange")
+mesh = SubResource("unit_box")
+
+[node name="Stock" type="MultiMeshInstance3D" parent="Shop/Row1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("stock")
+stock_seed = 1
+shape = 3
+shelf_length = 3.15
+spacing = 0.21
+tier_heights = PackedFloat32Array(0.24, 0.69, 1.14)
+rows = PackedFloat32Array(-0.29, -0.14, 0.14, 0.29)
+min_size = Vector3(0.15, 0.24, 0.09)
+max_size = Vector3(0.19, 0.34, 0.12)
+
+[node name="AisleSign1" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(1.2, 0, 0, 0, 0.25, 0, 0, 0, 0.04, 0.2, 2.375, -2)
+material_override = SubResource("teal")
+mesh = SubResource("unit_box")
+
+[node name="AisleText1F" type="Label3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 2.375, -1.975)
+pixel_size = 0.0026087
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "SNACKS"
+font_size = 64
+outline_size = 0
+
+[node name="AisleText1B" type="Label3D" parent="Shop"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.2, 2.375, -2.025)
+pixel_size = 0.0026087
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "SNACKS"
+font_size = 64
+outline_size = 0
+
+[node name="AisleWire11" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0, 0, 0.012, 0, 0.45, 0, -0.012, 0, 0, -0.3, 2.725, -2)
+material_override = SubResource("steel")
+mesh = SubResource("unit_cyl")
+
+[node name="AisleWire12" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0, 0, 0.012, 0, 0.45, 0, -0.012, 0, 0, 0.7, 2.725, -2)
+material_override = SubResource("steel")
+mesh = SubResource("unit_cyl")
+
+[node name="Row2" type="Node3D" parent="Shop"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.6, 0, -3.4)
+
+[node name="Spine" type="CSGBox3D" parent="Shop/Row2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+use_collision = true
+size = Vector3(3.2, 1.5, 0.06)
+material = SubResource("white")
+
+[node name="Base" type="CSGBox3D" parent="Shop/Row2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+use_collision = true
+size = Vector3(3.2, 0.2, 0.8)
+material = SubResource("dark")
+
+[node name="Tier1" type="CSGBox3D" parent="Shop/Row2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+use_collision = true
+size = Vector3(3.2, 0.04, 0.8)
+material = SubResource("white")
+
+[node name="Price1B" type="MeshInstance3D" parent="Shop/Row2"]
+transform = Transform3D(3.2, 0, 0, 0, 0.05, 0, 0, 0, 0.01, 0, 0.215, -0.405)
+material_override = SubResource("orange")
+mesh = SubResource("unit_box")
+
+[node name="Price1F" type="MeshInstance3D" parent="Shop/Row2"]
+transform = Transform3D(3.2, 0, 0, 0, 0.05, 0, 0, 0, 0.01, 0, 0.215, 0.405)
+material_override = SubResource("orange")
+mesh = SubResource("unit_box")
+
+[node name="Tier2" type="CSGBox3D" parent="Shop/Row2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67, 0)
+use_collision = true
+size = Vector3(3.2, 0.04, 0.8)
+material = SubResource("white")
+
+[node name="Price2B" type="MeshInstance3D" parent="Shop/Row2"]
+transform = Transform3D(3.2, 0, 0, 0, 0.05, 0, 0, 0, 0.01, 0, 0.665, -0.405)
+material_override = SubResource("orange")
+mesh = SubResource("unit_box")
+
+[node name="Price2F" type="MeshInstance3D" parent="Shop/Row2"]
+transform = Transform3D(3.2, 0, 0, 0, 0.05, 0, 0, 0, 0.01, 0, 0.665, 0.405)
+material_override = SubResource("orange")
+mesh = SubResource("unit_box")
+
+[node name="Tier3" type="CSGBox3D" parent="Shop/Row2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0)
+use_collision = true
+size = Vector3(3.2, 0.04, 0.8)
+material = SubResource("white")
+
+[node name="Price3B" type="MeshInstance3D" parent="Shop/Row2"]
+transform = Transform3D(3.2, 0, 0, 0, 0.05, 0, 0, 0, 0.01, 0, 1.115, -0.405)
+material_override = SubResource("orange")
+mesh = SubResource("unit_box")
+
+[node name="Price3F" type="MeshInstance3D" parent="Shop/Row2"]
+transform = Transform3D(3.2, 0, 0, 0, 0.05, 0, 0, 0, 0.01, 0, 1.115, 0.405)
+material_override = SubResource("orange")
+mesh = SubResource("unit_box")
+
+[node name="Stock" type="MultiMeshInstance3D" parent="Shop/Row2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("stock")
+stock_seed = 2
+shape = 0
+shelf_length = 3.15
+spacing = 0.15
+tier_heights = PackedFloat32Array(0.24, 0.69, 1.14)
+rows = PackedFloat32Array(-0.29, -0.14, 0.14, 0.29)
+min_size = Vector3(0.1, 0.14, 0.1)
+max_size = Vector3(0.13, 0.3, 0.13)
+
+[node name="AisleSign2" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(1.2, 0, 0, 0, 0.25, 0, 0, 0, 0.04, 2.6, 2.375, -2)
+material_override = SubResource("teal")
+mesh = SubResource("unit_box")
+
+[node name="AisleText2F" type="Label3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 2.375, -1.975)
+pixel_size = 0.0026087
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "GROCERY"
+font_size = 64
+outline_size = 0
+
+[node name="AisleText2B" type="Label3D" parent="Shop"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.6, 2.375, -2.025)
+pixel_size = 0.0026087
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "GROCERY"
+font_size = 64
+outline_size = 0
+
+[node name="AisleWire21" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0, 0, 0.012, 0, 0.45, 0, -0.012, 0, 0, 2.1, 2.725, -2)
+material_override = SubResource("steel")
+mesh = SubResource("unit_cyl")
+
+[node name="AisleWire22" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0, 0, 0.012, 0, 0.45, 0, -0.012, 0, 0, 3.1, 2.725, -2)
+material_override = SubResource("steel")
+mesh = SubResource("unit_cyl")
+
+[node name="Row3" type="Node3D" parent="Shop"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 5, 0, -3.4)
+
+[node name="Spine" type="CSGBox3D" parent="Shop/Row3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+use_collision = true
+size = Vector3(3.2, 1.5, 0.06)
+material = SubResource("white")
+
+[node name="Base" type="CSGBox3D" parent="Shop/Row3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+use_collision = true
+size = Vector3(3.2, 0.2, 0.8)
+material = SubResource("dark")
+
+[node name="Tier1" type="CSGBox3D" parent="Shop/Row3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+use_collision = true
+size = Vector3(3.2, 0.04, 0.8)
+material = SubResource("white")
+
+[node name="Price1B" type="MeshInstance3D" parent="Shop/Row3"]
+transform = Transform3D(3.2, 0, 0, 0, 0.05, 0, 0, 0, 0.01, 0, 0.215, -0.405)
+material_override = SubResource("orange")
+mesh = SubResource("unit_box")
+
+[node name="Price1F" type="MeshInstance3D" parent="Shop/Row3"]
+transform = Transform3D(3.2, 0, 0, 0, 0.05, 0, 0, 0, 0.01, 0, 0.215, 0.405)
+material_override = SubResource("orange")
+mesh = SubResource("unit_box")
+
+[node name="Tier2" type="CSGBox3D" parent="Shop/Row3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67, 0)
+use_collision = true
+size = Vector3(3.2, 0.04, 0.8)
+material = SubResource("white")
+
+[node name="Price2B" type="MeshInstance3D" parent="Shop/Row3"]
+transform = Transform3D(3.2, 0, 0, 0, 0.05, 0, 0, 0, 0.01, 0, 0.665, -0.405)
+material_override = SubResource("orange")
+mesh = SubResource("unit_box")
+
+[node name="Price2F" type="MeshInstance3D" parent="Shop/Row3"]
+transform = Transform3D(3.2, 0, 0, 0, 0.05, 0, 0, 0, 0.01, 0, 0.665, 0.405)
+material_override = SubResource("orange")
+mesh = SubResource("unit_box")
+
+[node name="Tier3" type="CSGBox3D" parent="Shop/Row3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0)
+use_collision = true
+size = Vector3(3.2, 0.04, 0.8)
+material = SubResource("white")
+
+[node name="Price3B" type="MeshInstance3D" parent="Shop/Row3"]
+transform = Transform3D(3.2, 0, 0, 0, 0.05, 0, 0, 0, 0.01, 0, 1.115, -0.405)
+material_override = SubResource("orange")
+mesh = SubResource("unit_box")
+
+[node name="Price3F" type="MeshInstance3D" parent="Shop/Row3"]
+transform = Transform3D(3.2, 0, 0, 0, 0.05, 0, 0, 0, 0.01, 0, 1.115, 0.405)
+material_override = SubResource("orange")
+mesh = SubResource("unit_box")
+
+[node name="Stock" type="MultiMeshInstance3D" parent="Shop/Row3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("stock")
+stock_seed = 3
+shape = 2
+shelf_length = 3.15
+spacing = 0.125
+tier_heights = PackedFloat32Array(0.24, 0.69, 1.14)
+rows = PackedFloat32Array(-0.29, -0.14, 0.14, 0.29)
+min_size = Vector3(0.1, 0.14, 0.1)
+max_size = Vector3(0.11, 0.2, 0.11)
+
+[node name="AisleSign3" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(1.2, 0, 0, 0, 0.25, 0, 0, 0, 0.04, 5, 2.375, -2)
+material_override = SubResource("teal")
+mesh = SubResource("unit_box")
+
+[node name="AisleText3F" type="Label3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.375, -1.975)
+pixel_size = 0.0026087
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "HOUSEHOLD"
+font_size = 64
+outline_size = 0
+
+[node name="AisleText3B" type="Label3D" parent="Shop"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5, 2.375, -2.025)
+pixel_size = 0.0026087
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "HOUSEHOLD"
+font_size = 64
+outline_size = 0
+
+[node name="AisleWire31" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0, 0, 0.012, 0, 0.45, 0, -0.012, 0, 0, 4.5, 2.725, -2)
+material_override = SubResource("steel")
+mesh = SubResource("unit_cyl")
+
+[node name="AisleWire32" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0, 0, 0.012, 0, 0.45, 0, -0.012, 0, 0, 5.5, 2.725, -2)
+material_override = SubResource("steel")
+mesh = SubResource("unit_cyl")
+
+[node name="Fridge1" parent="Shop" instance=ExtResource("fridge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0, -6.27)
+stock_seed = 20
+drinks = 1
+
+[node name="Fridge2" parent="Shop" instance=ExtResource("fridge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0, -6.27)
+stock_seed = 21
+drinks = 1
+
+[node name="Fridge3" parent="Shop" instance=ExtResource("fridge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0, -6.27)
+stock_seed = 22
+drinks = 2
+
+[node name="Fridge4" parent="Shop" instance=ExtResource("fridge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 0, -6.27)
+stock_seed = 23
+drinks = 1
+
+[node name="Fridge5" parent="Shop" instance=ExtResource("fridge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -6.27)
+stock_seed = 24
+drinks = 1
+
+[node name="Fridge6" parent="Shop" instance=ExtResource("fridge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3, 0, -6.27)
+stock_seed = 25
+drinks = 2
+
+[node name="Fridge7" parent="Shop" instance=ExtResource("fridge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1, 0, -6.27)
+stock_seed = 26
+drinks = 1
+
+[node name="FridgeHeader" type="CSGBox3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 2.335, -6.575)
+use_collision = true
+size = Vector3(5.6, 0.43, 0.65)
+material = SubResource("teal_lit")
+
+[node name="FridgeText" type="Label3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 2.335, -6.24)
+pixel_size = 0.0047826
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "COLD DRINKS"
+font_size = 64
+outline_size = 0
+
+[node name="FridgeFiller" type="CSGBox3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, 1.275, -6.6)
+use_collision = true
+size = Vector3(0.4, 2.55, 0.6)
+material = SubResource("dark")
+
+[node name="ATM" type="CSGBox3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0.75, -6.65)
+use_collision = true
+size = Vector3(0.6, 1.5, 0.5)
+material = SubResource("dark")
+
+[node name="ATMScreen" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.4, 0, 0, 0, 0.3, 0, 0, 0, 0.01, 0.85, 1.2, -6.395)
+material_override = SubResource("screen")
+mesh = SubResource("unit_box")
+
+[node name="ATMKeys" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.3, 0, 0, 0, 0.12, 0, 0, 0, 0.03, 0.85, 0.91, -6.385)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_box")
+
+[node name="ATMTop" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.6, 0, 0, 0, 0.25, 0, 0, 0, 0.5, 0.85, 1.625, -6.65)
+material_override = SubResource("teal_lit")
+mesh = SubResource("unit_box")
+
+[node name="ATMText" type="Label3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 1.625, -6.39)
+pixel_size = 0.0030435
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "ATM"
+font_size = 64
+outline_size = 0
+
+[node name="ATMHello" type="Label3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 1.2, -6.385)
+pixel_size = 0.00076087
+double_sided = false
+modulate = Color(0.55, 1, 0.9, 1)
+text = "INSERT CARD"
+font_size = 64
+outline_size = 0
+
+[node name="HotBar" type="Node3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+
+[node name="Cabinet" type="CSGBox3D" parent="Shop/HotBar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.625, 0.45, -3.4)
+use_collision = true
+size = Vector3(0.55, 0.9, 3.8)
+material = SubResource("wood")
+
+[node name="Top" type="CSGBox3D" parent="Shop/HotBar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.92, -3.4)
+use_collision = true
+size = Vector3(0.6, 0.04, 3.9)
+material = SubResource("dark")
+
+[node name="Sign" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0.04, 0, 0, 0, 0.35, 0, 0, 0, 3.6, 4.86, 2.225, -3.4)
+material_override = SubResource("orange_lit")
+mesh = SubResource("unit_box")
+
+[node name="SignText" type="Label3D" parent="Shop/HotBar"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.835, 2.225, -3.4)
+pixel_size = 0.0034783
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "COFFEE  &  HOT FOOD"
+font_size = 64
+outline_size = 0
+
+[node name="CoffeeBody1" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0.33, 0, 0, 0, 0.56, 0, 0, 0, 0.4, 4.715, 1.22, -5)
+material_override = SubResource("black")
+mesh = SubResource("unit_box")
+
+[node name="CoffeeHead1" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0.13, 0, 0, 0, 0.2, 0, 0, 0, 0.36, 4.485, 1.4, -5)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_box")
+
+[node name="CoffeeTray1" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0.16, 0, 0, 0, 0.03, 0, 0, 0, 0.32, 4.48, 0.955, -5)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_box")
+
+[node name="CoffeeScreen1" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0.01, 0, 0, 0, 0.1, 0, 0, 0, 0.24, 4.415, 1.41, -5)
+material_override = SubResource("screen")
+mesh = SubResource("unit_box")
+
+[node name="Pot1" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0, 0, 0.12, 0, 0.16, 0, -0.12, 0, 0, 4.48, 1.05, -5)
+material_override = SubResource("dark")
+mesh = SubResource("unit_cyl")
+
+[node name="CoffeeBody2" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0.33, 0, 0, 0, 0.56, 0, 0, 0, 0.4, 4.715, 1.22, -4.45)
+material_override = SubResource("black")
+mesh = SubResource("unit_box")
+
+[node name="CoffeeHead2" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0.13, 0, 0, 0, 0.2, 0, 0, 0, 0.36, 4.485, 1.4, -4.45)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_box")
+
+[node name="CoffeeTray2" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0.16, 0, 0, 0, 0.03, 0, 0, 0, 0.32, 4.48, 0.955, -4.45)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_box")
+
+[node name="CoffeeScreen2" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0.01, 0, 0, 0, 0.1, 0, 0, 0, 0.24, 4.415, 1.41, -4.45)
+material_override = SubResource("screen")
+mesh = SubResource("unit_box")
+
+[node name="Pot2" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0, 0, 0.12, 0, 0.16, 0, -0.12, 0, 0, 4.48, 1.05, -4.45)
+material_override = SubResource("dark")
+mesh = SubResource("unit_cyl")
+
+[node name="Cups1" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0, 0, 0.09, 0, 0.28, 0, -0.09, 0, 0, 4.6, 1.08, -4.08)
+material_override = SubResource("white")
+mesh = SubResource("unit_cyl")
+
+[node name="Cups2" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0, 0, 0.09, 0, 0.22, 0, -0.09, 0, 0, 4.6, 1.05, -3.96)
+material_override = SubResource("orange")
+mesh = SubResource("unit_cyl")
+
+[node name="Cups3" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0, 0, 0.09, 0, 0.16, 0, -0.09, 0, 0, 4.6, 1.02, -3.84)
+material_override = SubResource("white")
+mesh = SubResource("unit_cyl")
+
+[node name="Microwave" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0.38, 0, 0, 0, 0.3, 0, 0, 0, 0.55, 4.69, 1.09, -3.375)
+material_override = SubResource("white")
+mesh = SubResource("unit_box")
+
+[node name="MicrowaveDoor" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0.01, 0, 0, 0, 0.22, 0, 0, 0, 0.36, 4.495, 1.09, -3.43)
+material_override = SubResource("black")
+mesh = SubResource("unit_box")
+
+[node name="MicrowaveClock" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0.01, 0, 0, 0, 0.04, 0, 0, 0, 0.08, 4.495, 1.17, -3.17)
+material_override = SubResource("hot")
+mesh = SubResource("unit_box")
+
+[node name="RollerBase" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0.44, 0, 0, 0, 0.08, 0, 0, 0, 0.65, 4.64, 0.98, -2.525)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_box")
+
+[node name="Roller1" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0, 0, 0.04, 0.04, 0, 0, 0, 0.59, 0, 4.47, 1.03, -2.525)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_cyl")
+
+[node name="Roller2" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0, 0, 0.04, 0.04, 0, 0, 0, 0.59, 0, 4.535, 1.03, -2.525)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_cyl")
+
+[node name="Roller3" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0, 0, 0.04, 0.04, 0, 0, 0, 0.59, 0, 4.6, 1.03, -2.525)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_cyl")
+
+[node name="Roller4" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0, 0, 0.04, 0.04, 0, 0, 0, 0.59, 0, 4.665, 1.03, -2.525)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_cyl")
+
+[node name="Roller5" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0, 0, 0.04, 0.04, 0, 0, 0, 0.59, 0, 4.73, 1.03, -2.525)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_cyl")
+
+[node name="Roller6" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0, 0, 0.04, 0.04, 0, 0, 0, 0.59, 0, 4.795, 1.03, -2.525)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_cyl")
+
+[node name="HotDog1" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0, 0, 0.04, 0.04, 0, 0, 0, 0.2, 0, 4.503, 1.062, -2.68)
+material_override = SubResource("red")
+mesh = SubResource("unit_cyl")
+
+[node name="HotDog2" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0, 0, 0.04, 0.04, 0, 0, 0, 0.2, 0, 4.568, 1.062, -2.41)
+material_override = SubResource("red")
+mesh = SubResource("unit_cyl")
+
+[node name="HotDog3" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0, 0, 0.04, 0.04, 0, 0, 0, 0.2, 0, 4.633, 1.062, -2.68)
+material_override = SubResource("red")
+mesh = SubResource("unit_cyl")
+
+[node name="HotDog4" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0, 0, 0.04, 0.04, 0, 0, 0, 0.2, 0, 4.698, 1.062, -2.41)
+material_override = SubResource("red")
+mesh = SubResource("unit_cyl")
+
+[node name="HotDog5" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0, 0, 0.04, 0.04, 0, 0, 0, 0.2, 0, 4.763, 1.062, -2.68)
+material_override = SubResource("red")
+mesh = SubResource("unit_cyl")
+
+[node name="RollerGuard" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0.46, 0, 0, 0, 0.02, 0, 0, 0, 0.67, 4.63, 1.26, -2.525)
+material_override = SubResource("glass")
+mesh = SubResource("unit_box")
+
+[node name="RollerGuardFront" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0.01, 0, 0, 0, 0.25, 0, 0, 0, 0.67, 4.405, 1.145, -2.525)
+material_override = SubResource("glass")
+mesh = SubResource("unit_box")
+
+[node name="PastryCase" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0.41, 0, 0, 0, 0.46, 0, 0, 0, 0.45, 4.655, 1.17, -1.775)
+material_override = SubResource("glass")
+mesh = SubResource("unit_box")
+
+[node name="PastryShelf" type="MeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0.38, 0, 0, 0, 0.01, 0, 0, 0, 0.41, 4.66, 1.155, -1.775)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_box")
+
+[node name="Pastries" type="MultiMeshInstance3D" parent="Shop/HotBar"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4.65, 0, -1.775)
+script = ExtResource("stock")
+stock_seed = 9
+shelf_length = 0.4
+spacing = 0.1
+tier_heights = PackedFloat32Array(0.95, 1.165)
+rows = PackedFloat32Array(-0.1, 0.03)
+min_size = Vector3(0.08, 0.05, 0.09)
+max_size = Vector3(0.09, 0.08, 0.1)
+colors = PackedColorArray(0.75, 0.48, 0.2, 1, 0.6, 0.33, 0.14, 1)
+
+[node name="IceCream" type="Node3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, 0)
+
+[node name="IceCreamChest" type="CSGBox3D" parent="Shop/IceCream"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.41, -0.525)
+use_collision = true
+size = Vector3(1.6, 0.82, 0.65)
+material = SubResource("white")
+
+[node name="IceCreamBand" type="MeshInstance3D" parent="Shop/IceCream"]
+transform = Transform3D(1.62, 0, 0, 0, 0.2, 0, 0, 0, 0.67, 3.4, 0.4, -0.525)
+material_override = SubResource("orange")
+mesh = SubResource("unit_box")
+
+[node name="IceCreamInside" type="MeshInstance3D" parent="Shop/IceCream"]
+transform = Transform3D(1.44, 0, 0, 0, 0.03, 0, 0, 0, 0.53, 3.4, 0.815, -0.525)
+material_override = SubResource("cooler_back")
+mesh = SubResource("unit_box")
+
+[node name="IceCreamStock" type="MultiMeshInstance3D" parent="Shop/IceCream"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.79, -0.525)
+script = ExtResource("stock")
+stock_seed = 4
+shelf_length = 1.4
+spacing = 0.13
+tier_heights = PackedFloat32Array(0)
+rows = PackedFloat32Array(-0.16, 0, 0.16)
+min_size = Vector3(0.1, 0.05, 0.12)
+max_size = Vector3(0.11, 0.07, 0.13)
+
+[node name="IceCreamLid" type="MeshInstance3D" parent="Shop/IceCream"]
+transform = Transform3D(1.56, 0, 0, 0, 0.01, 0, 0, 0, 0.61, 3.4, 0.885, -0.525)
+material_override = SubResource("glass")
+mesh = SubResource("unit_box")
+
+[node name="IceCreamText" type="Label3D" parent="Shop/IceCream"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.4, 0.4, -0.865)
+pixel_size = 0.0023913
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "ICE CREAM"
+font_size = 64
+outline_size = 0
+
+[node name="MagazineRack" type="CSGBox3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0.375, -0.35)
+use_collision = true
+size = Vector3(2.5, 0.75, 0.3)
+material = SubResource("steel")
+
+[node name="MagazineShelf1" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(2.5, 0, 0, 0, 0.02, 0, 0, 0, 0.19, -1.25, 0.19, -0.535)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="Magazines1" type="MultiMeshInstance3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0, -0.58)
+script = ExtResource("stock")
+stock_seed = 30
+shelf_length = 2.4
+spacing = 0.23
+tier_heights = PackedFloat32Array(0.2)
+rows = PackedFloat32Array(0)
+min_size = Vector3(0.19, 0.27, 0.012)
+max_size = Vector3(0.21, 0.3, 0.015)
+facings = 1
+
+[node name="MagazineShelf2" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(2.5, 0, 0, 0, 0.02, 0, 0, 0, 0.19, -1.25, 0.54, -0.455)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="Magazines2" type="MultiMeshInstance3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0, -0.5)
+script = ExtResource("stock")
+stock_seed = 31
+shelf_length = 2.4
+spacing = 0.23
+tier_heights = PackedFloat32Array(0.55)
+rows = PackedFloat32Array(0)
+min_size = Vector3(0.19, 0.27, 0.012)
+max_size = Vector3(0.21, 0.3, 0.015)
+facings = 1
+
+[node name="MagazineShelf3" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(2.5, 0, 0, 0, 0.02, 0, 0, 0, 0.19, -1.25, 0.79, -0.335)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="Magazines3" type="MultiMeshInstance3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0, -0.38)
+script = ExtResource("stock")
+stock_seed = 32
+shelf_length = 2.4
+spacing = 0.23
+tier_heights = PackedFloat32Array(0.8)
+rows = PackedFloat32Array(0)
+min_size = Vector3(0.19, 0.27, 0.012)
+max_size = Vector3(0.21, 0.3, 0.015)
+facings = 1
+
+[node name="ChipRack" type="CSGBox3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.86, 0.95, -5)
+use_collision = true
+size = Vector3(0.08, 1.9, 2.2)
+material = SubResource("dark")
+
+[node name="ChipShelf1" type="CSGBox3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.66, 0.14, -5)
+use_collision = true
+size = Vector3(0.32, 0.02, 2.2)
+material = SubResource("steel")
+
+[node name="ChipShelf2" type="CSGBox3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.66, 0.59, -5)
+use_collision = true
+size = Vector3(0.32, 0.02, 2.2)
+material = SubResource("steel")
+
+[node name="ChipShelf3" type="CSGBox3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.66, 1.04, -5)
+use_collision = true
+size = Vector3(0.32, 0.02, 2.2)
+material = SubResource("steel")
+
+[node name="ChipShelf4" type="CSGBox3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.66, 1.49, -5)
+use_collision = true
+size = Vector3(0.32, 0.02, 2.2)
+material = SubResource("steel")
+
+[node name="ChipStock" type="MultiMeshInstance3D" parent="Shop"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.66, 0, -5)
+script = ExtResource("stock")
+stock_seed = 8
+shape = 3
+shelf_length = 2.1
+spacing = 0.21
+tier_heights = PackedFloat32Array(0.15, 0.6, 1.05, 1.5)
+rows = PackedFloat32Array(-0.07, 0.07)
+min_size = Vector3(0.17, 0.28, 0.1)
+max_size = Vector3(0.2, 0.36, 0.12)
+facings = 3
+
+[node name="AutoRack" type="CSGBox3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.95, -6.86)
+use_collision = true
+size = Vector3(1.6, 1.9, 0.08)
+material = SubResource("dark")
+
+[node name="AutoShelf1" type="CSGBox3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.11, -6.65)
+use_collision = true
+size = Vector3(1.6, 0.02, 0.34)
+material = SubResource("steel")
+
+[node name="AutoShelf2" type="CSGBox3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.61, -6.65)
+use_collision = true
+size = Vector3(1.6, 0.02, 0.34)
+material = SubResource("steel")
+
+[node name="AutoShelf3" type="CSGBox3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 1.11, -6.65)
+use_collision = true
+size = Vector3(1.6, 0.02, 0.34)
+material = SubResource("steel")
+
+[node name="AutoShelf4" type="CSGBox3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 1.59, -6.65)
+use_collision = true
+size = Vector3(1.6, 0.02, 0.34)
+material = SubResource("steel")
+
+[node name="AutoSign" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(1.6, 0, 0, 0, 0.27, 0, 0, 0, 0.05, -0.9, 2.115, -6.875)
+material_override = SubResource("orange_lit")
+mesh = SubResource("unit_box")
+
+[node name="AutoText" type="Label3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 2.115, -6.84)
+pixel_size = 0.0030435
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "AUTO CARE"
+font_size = 64
+outline_size = 0
+
+[node name="MotorOil" type="MultiMeshInstance3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0, -6.65)
+script = ExtResource("stock")
+stock_seed = 6
+shape = 1
+shelf_length = 1.5
+spacing = 0.15
+tier_heights = PackedFloat32Array(0.62, 1.12, 1.6)
+rows = PackedFloat32Array(-0.07, 0.08)
+min_size = Vector3(0.11, 0.24, 0.09)
+max_size = Vector3(0.13, 0.31, 0.1)
+
+[node name="WasherFluid" type="MultiMeshInstance3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0, -6.65)
+script = ExtResource("stock")
+stock_seed = 2
+shape = 1
+shelf_length = 1.5
+spacing = 0.21
+tier_heights = PackedFloat32Array(0.12)
+rows = PackedFloat32Array(0)
+min_size = Vector3(0.18, 0.36, 0.18)
+max_size = Vector3(0.19, 0.38, 0.19)
+facings = 7
+colors = PackedColorArray(0.15, 0.45, 0.8, 1)
+
+[node name="JerryCan1" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.28, 0, 0, 0, 0.36, 0, 0, 0, 0.18, -1.5, 0.18, -6.31)
+material_override = SubResource("red")
+mesh = SubResource("unit_box")
+
+[node name="JerryHandle1" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.16, 0, 0, 0, 0.05, 0, 0, 0, 0.04, -1.5, 0.385, -6.31)
+material_override = SubResource("black")
+mesh = SubResource("unit_box")
+
+[node name="JerryCan2" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.28, 0, 0, 0, 0.36, 0, 0, 0, 0.18, -1.15, 0.18, -6.31)
+material_override = SubResource("red")
+mesh = SubResource("unit_box")
+
+[node name="JerryHandle2" type="MeshInstance3D" parent="Shop"]
+transform = Transform3D(0.16, 0, 0, 0, 0.05, 0, 0, 0, 0.04, -1.15, 0.385, -6.31)
+material_override = SubResource("black")
+mesh = SubResource("unit_box")
+
+[node name="Floor" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(6.2, 0, 0, 0, 0.008, 0, 0, 0, 2.8, 4.8, 0.004, -8.5)
+material_override = SubResource("cold_floor")
+mesh = SubResource("unit_box")
+
+[node name="Ceiling" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(6.2, 0, 0, 0, 0.05, 0, 0, 0, 2.8, 4.8, 2.925, -8.5)
+material_override = SubResource("cold_wall")
+mesh = SubResource("unit_box")
+
+[node name="LiningLeft" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(0.02, 0, 0, 0, 2.9, 0, 0, 0, 2.8, 1.71, 1.45, -8.5)
+material_override = SubResource("cold_wall")
+mesh = SubResource("unit_box")
+
+[node name="LiningRight" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(0.02, 0, 0, 0, 2.9, 0, 0, 0, 2.8, 7.89, 1.45, -8.5)
+material_override = SubResource("cold_wall")
+mesh = SubResource("unit_box")
+
+[node name="LiningRear" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(4.6, 0, 0, 0, 2.9, 0, 0, 0, 0.02, 5.6, 1.45, -9.89)
+material_override = SubResource("cold_wall")
+mesh = SubResource("unit_box")
+
+[node name="LiningTop" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(6.2, 0, 0, 0, 0.78, 0, 0, 0, 0.02, 4.8, 2.51, -7.11)
+material_override = SubResource("cold_wall")
+mesh = SubResource("unit_box")
+
+[node name="Strip1" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(0.14, 0, 0, 0, 2.08, 0, 0, 0, 0.01, 2.28, 1.16, -9.835)
+material_override = SubResource("strip")
+mesh = SubResource("unit_box")
+
+[node name="Strip2" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(0.14, 0, 0, 0, 2.08, 0, 0, 0, 0.01, 2.435, 1.16, -9.815)
+material_override = SubResource("strip")
+mesh = SubResource("unit_box")
+
+[node name="Strip3" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(0.14, 0, 0, 0, 2.08, 0, 0, 0, 0.01, 2.59, 1.16, -9.835)
+material_override = SubResource("strip")
+mesh = SubResource("unit_box")
+
+[node name="Strip4" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(0.14, 0, 0, 0, 2.08, 0, 0, 0, 0.01, 2.745, 1.16, -9.815)
+material_override = SubResource("strip")
+mesh = SubResource("unit_box")
+
+[node name="Strip5" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(0.14, 0, 0, 0, 2.08, 0, 0, 0, 0.01, 2.9, 1.16, -9.835)
+material_override = SubResource("strip")
+mesh = SubResource("unit_box")
+
+[node name="Strip6" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(0.14, 0, 0, 0, 2.08, 0, 0, 0, 0.01, 3.055, 1.16, -9.815)
+material_override = SubResource("strip")
+mesh = SubResource("unit_box")
+
+[node name="Strip7" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(0.14, 0, 0, 0, 2.08, 0, 0, 0, 0.01, 3.21, 1.16, -9.835)
+material_override = SubResource("strip")
+mesh = SubResource("unit_box")
+
+[node name="Cooler" type="CSGBox3D" parent="ColdRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 2.6, -9.625)
+use_collision = true
+size = Vector3(2.2, 0.5, 0.45)
+material = SubResource("white")
+
+[node name="CoolerGrille" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(2, 0, 0, 0, 0.36, 0, 0, 0, 0.02, 5.3, 2.6, -9.39)
+material_override = SubResource("black")
+mesh = SubResource("unit_box")
+
+[node name="Fan1" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(0, 0, 0.32, 0.32, 0, 0, 0, 0.03, 0, 4.75, 2.6, -9.375)
+material_override = SubResource("steel")
+mesh = SubResource("unit_cyl")
+
+[node name="FanHub1" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(0, 0, 0.08, 0.08, 0, 0, 0, 0.02, 0, 4.75, 2.6, -9.35)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Fan2" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(0, 0, 0.32, 0.32, 0, 0, 0, 0.03, 0, 5.85, 2.6, -9.375)
+material_override = SubResource("steel")
+mesh = SubResource("unit_cyl")
+
+[node name="FanHub2" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(0, 0, 0.08, 0.08, 0, 0, 0, 0.02, 0, 5.85, 2.6, -9.35)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="CrateStack1" type="CSGBox3D" parent="ColdRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0.485, -9.625)
+use_collision = true
+size = Vector3(0.48, 0.93, 0.35)
+material = SubResource("red")
+
+[node name="CrateGap11" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(0.49, 0, 0, 0, 0.02, 0, 0, 0, 0.36, 3.75, 0.32, -9.625)
+material_override = SubResource("black")
+mesh = SubResource("unit_box")
+
+[node name="CrateGap12" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(0.49, 0, 0, 0, 0.02, 0, 0, 0, 0.36, 3.75, 0.63, -9.625)
+material_override = SubResource("black")
+mesh = SubResource("unit_box")
+
+[node name="CrateDrinks1" type="MultiMeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0.75, -9.625)
+script = ExtResource("stock")
+stock_seed = 60
+shape = 1
+shelf_length = 0.44
+spacing = 0.1
+tier_heights = PackedFloat32Array(0)
+rows = PackedFloat32Array(-0.1, 0, 0.1)
+min_size = Vector3(0.075, 0.27, 0.075)
+max_size = Vector3(0.085, 0.3, 0.085)
+facings = 8
+
+[node name="CrateStack2" type="CSGBox3D" parent="ColdRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0.17, -9.625)
+use_collision = true
+size = Vector3(0.48, 0.3, 0.35)
+material = SubResource("teal")
+
+[node name="CrateDrinks2" type="MultiMeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0.12, -9.625)
+script = ExtResource("stock")
+stock_seed = 61
+shape = 1
+shelf_length = 0.44
+spacing = 0.1
+tier_heights = PackedFloat32Array(0)
+rows = PackedFloat32Array(-0.1, 0, 0.1)
+min_size = Vector3(0.075, 0.27, 0.075)
+max_size = Vector3(0.085, 0.3, 0.085)
+facings = 8
+
+[node name="CrateStack3" type="CSGBox3D" parent="ColdRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.85, 0.64, -9.625)
+use_collision = true
+size = Vector3(0.48, 1.24, 0.35)
+material = SubResource("orange")
+
+[node name="CrateGap31" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(0.49, 0, 0, 0, 0.02, 0, 0, 0, 0.36, 5.85, 0.32, -9.625)
+material_override = SubResource("black")
+mesh = SubResource("unit_box")
+
+[node name="CrateGap32" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(0.49, 0, 0, 0, 0.02, 0, 0, 0, 0.36, 5.85, 0.63, -9.625)
+material_override = SubResource("black")
+mesh = SubResource("unit_box")
+
+[node name="CrateGap33" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(0.49, 0, 0, 0, 0.02, 0, 0, 0, 0.36, 5.85, 0.94, -9.625)
+material_override = SubResource("black")
+mesh = SubResource("unit_box")
+
+[node name="CrateDrinks3" type="MultiMeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.85, 1.06, -9.625)
+script = ExtResource("stock")
+stock_seed = 62
+shape = 1
+shelf_length = 0.44
+spacing = 0.1
+tier_heights = PackedFloat32Array(0)
+rows = PackedFloat32Array(-0.1, 0, 0.1)
+min_size = Vector3(0.075, 0.27, 0.075)
+max_size = Vector3(0.085, 0.3, 0.085)
+facings = 8
+
+[node name="CrateStack4" type="CSGBox3D" parent="ColdRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 0.325, -9.625)
+use_collision = true
+size = Vector3(0.48, 0.61, 0.35)
+material = SubResource("teal")
+
+[node name="CrateGap41" type="MeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(0.49, 0, 0, 0, 0.02, 0, 0, 0, 0.36, 6.9, 0.32, -9.625)
+material_override = SubResource("black")
+mesh = SubResource("unit_box")
+
+[node name="CrateDrinks4" type="MultiMeshInstance3D" parent="ColdRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 0.43, -9.625)
+script = ExtResource("stock")
+stock_seed = 63
+shape = 1
+shelf_length = 0.44
+spacing = 0.1
+tier_heights = PackedFloat32Array(0)
+rows = PackedFloat32Array(-0.1, 0, 0.1)
+min_size = Vector3(0.075, 0.27, 0.075)
+max_size = Vector3(0.085, 0.3, 0.085)
+facings = 8
+
+[node name="StockBox1" type="CSGBox3D" parent="Storage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.4, -12.4)
 use_collision = true
 size = Vector3(0.8, 0.8, 0.8)
 material = SubResource("box")
 
-[node name="StockBox2" type="CSGBox3D" parent="Backroom"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 1.1, -10.4)
+[node name="Tape1" type="MeshInstance3D" parent="Storage"]
+transform = Transform3D(0.08, 0, 0, 0, 0.794, 0, 0, 0, 0.808, 0.2, 0.407, -12.4)
+material_override = SubResource("paper")
+mesh = SubResource("unit_box")
+
+[node name="StockBox2" type="CSGBox3D" parent="Storage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.1, -12.4)
 use_collision = true
 size = Vector3(0.6, 0.6, 0.6)
 material = SubResource("box")
 
-[node name="StockBox3" type="CSGBox3D" parent="Backroom"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 0.35, -10.5)
+[node name="Tape2" type="MeshInstance3D" parent="Storage"]
+transform = Transform3D(0.08, 0, 0, 0, 0.594, 0, 0, 0, 0.608, 0.1, 1.107, -12.4)
+material_override = SubResource("paper")
+mesh = SubResource("unit_box")
+
+[node name="StockBox3" type="CSGBox3D" parent="Storage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.35, -12.45)
 use_collision = true
 size = Vector3(0.7, 0.7, 0.7)
 material = SubResource("box")
 
-[node name="StockBox4" type="CSGBox3D" parent="Backroom"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3, 0.4, -10.4)
+[node name="Tape3" type="MeshInstance3D" parent="Storage"]
+transform = Transform3D(0.08, 0, 0, 0, 0.694, 0, 0, 0, 0.708, 1.2, 0.357, -12.45)
+material_override = SubResource("paper")
+mesh = SubResource("unit_box")
+
+[node name="StockBox4" type="CSGBox3D" parent="Storage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.35, 0.45, -10.55)
+use_collision = true
+size = Vector3(0.9, 0.9, 0.9)
+material = SubResource("box")
+
+[node name="Tape4" type="MeshInstance3D" parent="Storage"]
+transform = Transform3D(0.08, 0, 0, 0, 0.894, 0, 0, 0, 0.908, 7.35, 0.457, -10.55)
+material_override = SubResource("paper")
+mesh = SubResource("unit_box")
+
+[node name="StockBox5" type="CSGBox3D" parent="Storage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.35, 1.2, -10.55)
+use_collision = true
+size = Vector3(0.6, 0.6, 0.6)
+material = SubResource("box")
+
+[node name="Tape5" type="MeshInstance3D" parent="Storage"]
+transform = Transform3D(0.08, 0, 0, 0, 0.594, 0, 0, 0, 0.608, 7.35, 1.207, -10.55)
+material_override = SubResource("paper")
+mesh = SubResource("unit_box")
+
+[node name="StockBox6" type="CSGBox3D" parent="Storage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3, 0.4, -10.5)
 use_collision = true
 size = Vector3(0.8, 0.8, 0.8)
 material = SubResource("box")
 
-[node name="Counter" type="OmniLight3D" parent="Lights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.9, 3.6)
-light_color = Color(0.85, 1, 0.92, 1)
-light_energy = 1.3
-omni_range = 7
+[node name="Tape6" type="MeshInstance3D" parent="Storage"]
+transform = Transform3D(0.08, 0, 0, 0, 0.794, 0, 0, 0, 0.808, 6.3, 0.407, -10.5)
+material_override = SubResource("paper")
+mesh = SubResource("unit_box")
 
-[node name="AislesLeft" type="OmniLight3D" parent="Lights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 2.9, -1.2)
-light_color = Color(0.85, 1, 0.92, 1)
-light_energy = 1.2
-omni_range = 7
+[node name="RackMidPost1" type="MeshInstance3D" parent="Storage"]
+transform = Transform3D(0.04, 0, 0, 0, 1.95, 0, 0, 0, 0.04, 3.42, 0.975, -12.86)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="RackMidPost2" type="MeshInstance3D" parent="Storage"]
+transform = Transform3D(0.04, 0, 0, 0, 1.95, 0, 0, 0, 0.04, 3.88, 0.975, -12.86)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="RackMidPost3" type="MeshInstance3D" parent="Storage"]
+transform = Transform3D(0.04, 0, 0, 0, 1.95, 0, 0, 0, 0.04, 3.42, 0.975, -11.32)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="RackMidPost4" type="MeshInstance3D" parent="Storage"]
+transform = Transform3D(0.04, 0, 0, 0, 1.95, 0, 0, 0, 0.04, 3.88, 0.975, -11.32)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="RackMidShelf1" type="CSGBox3D" parent="Storage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.65, 0.135, -12.09)
+use_collision = true
+size = Vector3(0.5, 0.03, 1.58)
+material = SubResource("steel")
+
+[node name="RackMidShelf2" type="CSGBox3D" parent="Storage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.65, 0.685, -12.09)
+use_collision = true
+size = Vector3(0.5, 0.03, 1.58)
+material = SubResource("steel")
+
+[node name="RackMidShelf3" type="CSGBox3D" parent="Storage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.65, 1.235, -12.09)
+use_collision = true
+size = Vector3(0.5, 0.03, 1.58)
+material = SubResource("steel")
+
+[node name="RackMidShelf4" type="CSGBox3D" parent="Storage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.65, 1.785, -12.09)
+use_collision = true
+size = Vector3(0.5, 0.03, 1.58)
+material = SubResource("steel")
+
+[node name="RackMidStock" type="MultiMeshInstance3D" parent="Storage"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.65, 0, -12.09)
+script = ExtResource("stock")
+stock_seed = 43
+shelf_length = 1.48
+spacing = 0.42
+tier_heights = PackedFloat32Array(0.15, 0.7, 1.25)
+rows = PackedFloat32Array(0)
+min_size = Vector3(0.28, 0.22, 0.3)
+max_size = Vector3(0.39, 0.44, 0.38)
+facings = 1
+fill = 0.8
+colors = PackedColorArray(0.5, 0.37, 0.22, 1, 0.42, 0.3, 0.18, 1, 0.6, 0.47, 0.3, 1)
+
+[node name="RackBackPost1" type="MeshInstance3D" parent="Storage"]
+transform = Transform3D(0.04, 0, 0, 0, 1.95, 0, 0, 0, 0.04, 4.62, 0.975, -12.86)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="RackBackPost2" type="MeshInstance3D" parent="Storage"]
+transform = Transform3D(0.04, 0, 0, 0, 1.95, 0, 0, 0, 0.04, 6.78, 0.975, -12.86)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="RackBackPost3" type="MeshInstance3D" parent="Storage"]
+transform = Transform3D(0.04, 0, 0, 0, 1.95, 0, 0, 0, 0.04, 4.62, 0.975, -12.42)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="RackBackPost4" type="MeshInstance3D" parent="Storage"]
+transform = Transform3D(0.04, 0, 0, 0, 1.95, 0, 0, 0, 0.04, 6.78, 0.975, -12.42)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="RackBackShelf1" type="CSGBox3D" parent="Storage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 0.135, -12.64)
+use_collision = true
+size = Vector3(2.2, 0.03, 0.48)
+material = SubResource("steel")
+
+[node name="RackBackShelf2" type="CSGBox3D" parent="Storage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 0.685, -12.64)
+use_collision = true
+size = Vector3(2.2, 0.03, 0.48)
+material = SubResource("steel")
+
+[node name="RackBackShelf3" type="CSGBox3D" parent="Storage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 1.235, -12.64)
+use_collision = true
+size = Vector3(2.2, 0.03, 0.48)
+material = SubResource("steel")
+
+[node name="RackBackShelf4" type="CSGBox3D" parent="Storage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 1.785, -12.64)
+use_collision = true
+size = Vector3(2.2, 0.03, 0.48)
+material = SubResource("steel")
+
+[node name="RackBackStock" type="MultiMeshInstance3D" parent="Storage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 0, -12.64)
+script = ExtResource("stock")
+stock_seed = 42
+shelf_length = 2.1
+spacing = 0.42
+tier_heights = PackedFloat32Array(0.15, 0.7, 1.25)
+rows = PackedFloat32Array(0)
+min_size = Vector3(0.28, 0.22, 0.3)
+max_size = Vector3(0.39, 0.44, 0.38)
+facings = 1
+fill = 0.8
+colors = PackedColorArray(0.5, 0.37, 0.22, 1, 0.42, 0.3, 0.18, 1, 0.6, 0.47, 0.3, 1)
+
+[node name="RackRightPost1" type="MeshInstance3D" parent="Storage"]
+transform = Transform3D(0.04, 0, 0, 0, 1.95, 0, 0, 0, 0.04, 7.4, 0.975, -12.83)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="RackRightPost2" type="MeshInstance3D" parent="Storage"]
+transform = Transform3D(0.04, 0, 0, 0, 1.95, 0, 0, 0, 0.04, 7.86, 0.975, -12.83)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="RackRightPost3" type="MeshInstance3D" parent="Storage"]
+transform = Transform3D(0.04, 0, 0, 0, 1.95, 0, 0, 0, 0.04, 7.4, 0.975, -11.32)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="RackRightPost4" type="MeshInstance3D" parent="Storage"]
+transform = Transform3D(0.04, 0, 0, 0, 1.95, 0, 0, 0, 0.04, 7.86, 0.975, -11.32)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="RackRightShelf1" type="CSGBox3D" parent="Storage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.63, 0.135, -12.075)
+use_collision = true
+size = Vector3(0.5, 0.03, 1.55)
+material = SubResource("steel")
+
+[node name="RackRightShelf2" type="CSGBox3D" parent="Storage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.63, 0.685, -12.075)
+use_collision = true
+size = Vector3(0.5, 0.03, 1.55)
+material = SubResource("steel")
+
+[node name="RackRightShelf3" type="CSGBox3D" parent="Storage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.63, 1.235, -12.075)
+use_collision = true
+size = Vector3(0.5, 0.03, 1.55)
+material = SubResource("steel")
+
+[node name="RackRightShelf4" type="CSGBox3D" parent="Storage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.63, 1.785, -12.075)
+use_collision = true
+size = Vector3(0.5, 0.03, 1.55)
+material = SubResource("steel")
+
+[node name="RackRightStock" type="MultiMeshInstance3D" parent="Storage"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 7.63, 0, -12.075)
+script = ExtResource("stock")
+stock_seed = 41
+shelf_length = 1.4499999999999988
+spacing = 0.42
+tier_heights = PackedFloat32Array(0.15, 0.7, 1.25)
+rows = PackedFloat32Array(0)
+min_size = Vector3(0.28, 0.22, 0.3)
+max_size = Vector3(0.39, 0.44, 0.38)
+facings = 1
+fill = 0.8
+colors = PackedColorArray(0.5, 0.37, 0.22, 1, 0.42, 0.3, 0.18, 1, 0.6, 0.47, 0.3, 1)
+
+[node name="ColdSign" type="Label3D" parent="Storage"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.75, 2.4, -10.01)
+pixel_size = 0.0019565
+double_sided = false
+modulate = Color(0.6, 0.9, 1, 1)
+text = "COLD ROOM"
+font_size = 64
+outline_size = 0
+
+[node name="FloorTiles" type="MeshInstance3D" parent="Toilet"]
+transform = Transform3D(1.6, 0, 0, 0, 0.01, 0, 0, 0, 5.8, -4.1, 0.005, -10)
+material_override = SubResource("bath_tiles")
+mesh = SubResource("unit_box")
+
+[node name="WallTiles" type="MeshInstance3D" parent="Toilet"]
+transform = Transform3D(0.02, 0, 0, 0, 1.4, 0, 0, 0, 5.8, -4.89, 0.7, -10)
+material_override = SubResource("porcelain")
+mesh = SubResource("unit_box")
+
+[node name="Sink" type="CSGBox3D" parent="Toilet"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.64, 0.8, -9.6)
+use_collision = true
+size = Vector3(0.48, 0.16, 0.6)
+material = SubResource("porcelain")
+
+[node name="Basin" type="MeshInstance3D" parent="Toilet"]
+transform = Transform3D(0.3, 0, 0, 0, 0.005, 0, 0, 0, 0.36, -4.63, 0.8825, -9.6)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="Tap" type="MeshInstance3D" parent="Toilet"]
+transform = Transform3D(0, 0, 0.03, 0, 0.16, 0, -0.03, 0, 0, -4.82, 0.96, -9.6)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_cyl")
+
+[node name="TapSpout" type="MeshInstance3D" parent="Toilet"]
+transform = Transform3D(-0.004792, 0.16, 0, -0.025555, -0.03, 0, 0, 0, 0.026, -4.74, 1.015, -9.6)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_cyl")
+
+[node name="SinkPipe" type="MeshInstance3D" parent="Toilet"]
+transform = Transform3D(0, 0, 0.08, 0, 0.72, 0, -0.08, 0, 0, -4.7, 0.36, -9.6)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_cyl")
+
+[node name="MirrorFrame" type="MeshInstance3D" parent="Toilet"]
+transform = Transform3D(0.035, 0, 0, 0, 0.86, 0, 0, 0, 0.86, -4.8825, 1.6, -9.6)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="Mirror" type="MeshInstance3D" parent="Toilet"]
+transform = Transform3D(0.01, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -4.865, 1.6, -9.6)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_box")
+
+[node name="TowelBox" type="MeshInstance3D" parent="Toilet"]
+transform = Transform3D(0.15, 0, 0, 0, 0.35, 0, 0, 0, 0.3, -4.825, 1.475, -8.75)
+material_override = SubResource("white")
+mesh = SubResource("unit_box")
+
+[node name="StallWall" type="CSGBox3D" parent="Toilet"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.675, 1.075, -11.275)
+use_collision = true
+size = Vector3(0.75, 1.85, 0.05)
+material = SubResource("teal")
+
+[node name="Pedestal" type="MeshInstance3D" parent="Toilet"]
+transform = Transform3D(0, 0, 0.28, 0, 0.3, 0, -0.28, 0, 0, -4.15, 0.15, -12.3)
+material_override = SubResource("porcelain")
+mesh = SubResource("unit_cyl")
+
+[node name="Bowl" type="MeshInstance3D" parent="Toilet"]
+transform = Transform3D(0, 0, 0.46, 0, 0.14, 0, -0.46, 0, 0, -4.15, 0.35, -12.28)
+material_override = SubResource("porcelain")
+mesh = SubResource("unit_cyl")
+
+[node name="Seat" type="MeshInstance3D" parent="Toilet"]
+transform = Transform3D(0, 0, 0.46, 0, 0.025, 0, -0.46, 0, 0, -4.15, 0.4325, -12.28)
+material_override = SubResource("dark")
+mesh = SubResource("unit_cyl")
+
+[node name="Tank" type="CSGBox3D" parent="Toilet"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.15, 0.685, -12.725)
+use_collision = true
+size = Vector3(0.5, 0.53, 0.25)
+material = SubResource("porcelain")
+
+[node name="PaperRoll" type="MeshInstance3D" parent="Toilet"]
+transform = Transform3D(0, 0, 0.12, 0.12, 0, 0, 0, 0.12, 0, -3.36, 0.75, -12.04)
+material_override = SubResource("paper")
+mesh = SubResource("unit_cyl")
+
+[node name="DeskTop" type="CSGBox3D" parent="Office"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.76, -9.5)
+use_collision = true
+size = Vector3(1.6, 0.04, 0.7)
+material = SubResource("wood")
+
+[node name="DeskDrawers" type="CSGBox3D" parent="Office"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.765, 0.37, -9.505)
+use_collision = true
+size = Vector3(0.43, 0.74, 0.65)
+material = SubResource("wood")
+
+[node name="DeskSide" type="MeshInstance3D" parent="Office"]
+transform = Transform3D(0.04, 0, 0, 0, 0.74, 0, 0, 0, 0.65, -0.58, 0.37, -9.505)
+material_override = SubResource("wood")
+mesh = SubResource("unit_box")
+
+[node name="PC" type="MeshInstance3D" parent="Office"]
+transform = Transform3D(0.52, 0, 0, 0, 0.32, 0, 0, 0, 0.04, 0.24, 1.11, -9.7)
+material_override = SubResource("black")
+mesh = SubResource("unit_box")
+
+[node name="PCScreen" type="MeshInstance3D" parent="Office"]
+transform = Transform3D(0.46, 0, 0, 0, 0.26, 0, 0, 0, 0.005, 0.24, 1.11, -9.6775)
+material_override = SubResource("screen")
+mesh = SubResource("unit_box")
+
+[node name="PCStand" type="MeshInstance3D" parent="Office"]
+transform = Transform3D(0.08, 0, 0, 0, 0.17, 0, 0, 0, 0.04, 0.24, 0.865, -9.7)
+material_override = SubResource("black")
+mesh = SubResource("unit_box")
+
+[node name="Keyboard" type="MeshInstance3D" parent="Office"]
+transform = Transform3D(0.44, 0, 0, 0, 0.02, 0, 0, 0, 0.13, 0.24, 0.79, -9.385)
+material_override = SubResource("dark")
+mesh = SubResource("unit_box")
+
+[node name="Papers" type="MeshInstance3D" parent="Office"]
+transform = Transform3D(0.23, 0, 0, 0, 0.02, 0, 0, 0, 0.3, -0.335, 0.79, -9.45)
+material_override = SubResource("paper")
+mesh = SubResource("unit_box")
+
+[node name="ChairSeat" type="MeshInstance3D" parent="Office"]
+transform = Transform3D(0.5, 0, 0, 0, 0.08, 0, 0, 0, 0.5, 0.25, 0.46, -8.65)
+material_override = SubResource("dark")
+mesh = SubResource("unit_box")
+
+[node name="ChairBack" type="MeshInstance3D" parent="Office"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.07, 0.25, 0.8, -8.415)
+material_override = SubResource("dark")
+mesh = SubResource("unit_box")
+
+[node name="ChairLeg" type="MeshInstance3D" parent="Office"]
+transform = Transform3D(0, 0, 0.06, 0, 0.37, 0, -0.06, 0, 0, 0.25, 0.235, -8.65)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_cyl")
+
+[node name="ChairBase" type="MeshInstance3D" parent="Office"]
+transform = Transform3D(0, 0, 0.48, 0, 0.05, 0, -0.48, 0, 0, 0.25, 0.025, -8.65)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="FilingCabinet" type="CSGBox3D" parent="Office"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0.7, -7.65)
+use_collision = true
+size = Vector3(0.5, 1.4, 0.9)
+material = SubResource("steel")
+
+[node name="Drawer1" type="MeshInstance3D" parent="Office"]
+transform = Transform3D(0.02, 0, 0, 0, 0.4, 0, 0, 0, 0.8, 1.04, 0.28, -7.65)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_box")
+
+[node name="DrawerPull1" type="MeshInstance3D" parent="Office"]
+transform = Transform3D(0.02, 0, 0, 0, 0.04, 0, 0, 0, 0.2, 1.02, 0.34, -7.65)
+material_override = SubResource("black")
+mesh = SubResource("unit_box")
+
+[node name="Drawer2" type="MeshInstance3D" parent="Office"]
+transform = Transform3D(0.02, 0, 0, 0, 0.4, 0, 0, 0, 0.8, 1.04, 0.73, -7.65)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_box")
+
+[node name="DrawerPull2" type="MeshInstance3D" parent="Office"]
+transform = Transform3D(0.02, 0, 0, 0, 0.04, 0, 0, 0, 0.2, 1.02, 0.79, -7.65)
+material_override = SubResource("black")
+mesh = SubResource("unit_box")
+
+[node name="Drawer3" type="MeshInstance3D" parent="Office"]
+transform = Transform3D(0.02, 0, 0, 0, 0.4, 0, 0, 0, 0.8, 1.04, 1.18, -7.65)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_box")
+
+[node name="DrawerPull3" type="MeshInstance3D" parent="Office"]
+transform = Transform3D(0.02, 0, 0, 0, 0.04, 0, 0, 0, 0.2, 1.02, 1.24, -7.65)
+material_override = SubResource("black")
+mesh = SubResource("unit_box")
+
+[node name="Safe" type="CSGBox3D" parent="Office"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0.35, -9.575)
+use_collision = true
+size = Vector3(0.6, 0.7, 0.55)
+material = SubResource("dark")
+
+[node name="SafeDoor" type="MeshInstance3D" parent="Office"]
+transform = Transform3D(0.5, 0, 0, 0, 0.6, 0, 0, 0, 0.02, -1.3, 0.35, -9.29)
+material_override = SubResource("steel")
+mesh = SubResource("unit_box")
+
+[node name="SafeDial" type="MeshInstance3D" parent="Office"]
+transform = Transform3D(0, 0, 0.12, 0.12, 0, 0, 0, 0.04, 0, -1.3, 0.35, -9.26)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_cyl")
+
+[node name="Corkboard" type="MeshInstance3D" parent="Office"]
+transform = Transform3D(1.2, 0, 0, 0, 0.65, 0, 0, 0, 0.03, 0.2, 1.775, -9.885)
+material_override = SubResource("box")
+mesh = SubResource("unit_box")
+
+[node name="Memo1" type="MeshInstance3D" parent="Office"]
+transform = Transform3D(0.2, 0, 0, 0, 0.25, 0, 0, 0, 0.005, -0.2, 1.725, -9.8675)
+material_override = SubResource("paper")
+mesh = SubResource("unit_box")
+
+[node name="Memo2" type="MeshInstance3D" parent="Office"]
+transform = Transform3D(0.2, 0, 0, 0, 0.25, 0, 0, 0, 0.005, 0.15, 1.875, -9.8675)
+material_override = SubResource("paper")
+mesh = SubResource("unit_box")
+
+[node name="Memo3" type="MeshInstance3D" parent="Office"]
+transform = Transform3D(0.2, 0, 0, 0, 0.25, 0, 0, 0, 0.005, 0.5, 1.675, -9.8675)
+material_override = SubResource("paper")
+mesh = SubResource("unit_box")
+
+[node name="Slab" type="CSGBox3D" parent="Forecourt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -0.1, 8.55)
+use_collision = true
+size = Vector3(25, 0.2, 16.9)
+material = SubResource("concrete")
+
+[node name="PumpArea" type="Node3D" parent="Forecourt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5)
+
+[node name="Canopy" type="CSGBox3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 4.95, 8)
+use_collision = true
+size = Vector3(9, 0.7, 7)
+material = SubResource("white")
+
+[node name="CanopyGlow" type="MeshInstance3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(9.08, 0, 0, 0, 0.1, 0, 0, 0, 7.08, 1, 4.67, 8)
+material_override = SubResource("orange_lit")
+mesh = SubResource("unit_box")
+
+[node name="CanopyBand" type="MeshInstance3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(9.06, 0, 0, 0, 0.35, 0, 0, 0, 7.06, 1, 4.975, 8)
+material_override = SubResource("teal_lit")
+mesh = SubResource("unit_box")
+
+[node name="CanopyText1" type="Label3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 4.975, 11.54)
+pixel_size = 0.0052174
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "PINELINE"
+font_size = 64
+outline_size = 0
+
+[node name="CanopyText2" type="Label3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1, 4.975, 4.46)
+pixel_size = 0.0052174
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "PINELINE"
+font_size = 64
+outline_size = 0
+
+[node name="CanopyText3" type="Label3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 5.54, 4.975, 8)
+pixel_size = 0.0052174
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "PINELINE"
+font_size = 64
+outline_size = 0
+
+[node name="CanopyText4" type="Label3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3.54, 4.975, 8)
+pixel_size = 0.0052174
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "PINELINE"
+font_size = 64
+outline_size = 0
+
+[node name="PumpIsland" type="CSGBox3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.075, 8)
+use_collision = true
+size = Vector3(5.8, 0.15, 1.2)
+material = SubResource("concrete")
+
+[node name="IslandEdge" type="MeshInstance3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(5.84, 0, 0, 0, 0.052, 0, 0, 0, 1.24, 1, 0.126, 8)
+material_override = SubResource("line")
+mesh = SubResource("unit_box")
+
+[node name="IslandTop" type="MeshInstance3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(5.64, 0, 0, 0, 0.036, 0, 0, 0, 1.04, 1, 0.138, 8)
+material_override = SubResource("concrete")
+mesh = SubResource("unit_box")
+
+[node name="CanopyPost1" type="CSGBox3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2.375, 8)
+use_collision = true
+size = Vector3(0.3, 4.45, 0.3)
+material = SubResource("white")
+
+[node name="PostBand1" type="MeshInstance3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(0.31, 0, 0, 0, 0.4, 0, 0, 0, 0.31, -1.5, 2.4, 8)
+material_override = SubResource("teal")
+mesh = SubResource("unit_box")
+
+[node name="PostNumber1" type="Label3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.5, 2.4, 7.84)
+pixel_size = 0.0047826
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "1"
+font_size = 64
+outline_size = 0
+
+[node name="PostNumberRear1" type="Label3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2.4, 8.16)
+pixel_size = 0.0047826
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "1"
+font_size = 64
+outline_size = 0
+
+[node name="CanopyPost2" type="CSGBox3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 2.375, 8)
+use_collision = true
+size = Vector3(0.3, 4.45, 0.3)
+material = SubResource("white")
+
+[node name="PostBand2" type="MeshInstance3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(0.31, 0, 0, 0, 0.4, 0, 0, 0, 0.31, 3.5, 2.4, 8)
+material_override = SubResource("teal")
+mesh = SubResource("unit_box")
+
+[node name="PostNumber2" type="Label3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.5, 2.4, 7.84)
+pixel_size = 0.0047826
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "2"
+font_size = 64
+outline_size = 0
+
+[node name="PostNumberRear2" type="Label3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 2.4, 8.16)
+pixel_size = 0.0047826
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "2"
+font_size = 64
+outline_size = 0
+
+[node name="Pump1" parent="Forecourt/PumpArea" instance=ExtResource("pump")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.15, 8)
+
+[node name="Pump2" parent="Forecourt/PumpArea" instance=ExtResource("pump")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0.15, 8)
+
+[node name="Bollard1" type="MeshInstance3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(0, 0, 0.16, 0, 0.95, 0, -0.16, 0, 0, -2.3, 0.475, 7.6)
+material_override = SubResource("orange")
+mesh = SubResource("unit_cyl")
+
+[node name="BollardRing1" type="MeshInstance3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(0, 0, 0.166, 0, 0.1, 0, -0.166, 0, 0, -2.3, 0.75, 7.6)
+material_override = SubResource("white")
+mesh = SubResource("unit_cyl")
+
+[node name="Bollard2" type="MeshInstance3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(0, 0, 0.16, 0, 0.95, 0, -0.16, 0, 0, -2.3, 0.475, 8.4)
+material_override = SubResource("orange")
+mesh = SubResource("unit_cyl")
+
+[node name="BollardRing2" type="MeshInstance3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(0, 0, 0.166, 0, 0.1, 0, -0.166, 0, 0, -2.3, 0.75, 8.4)
+material_override = SubResource("white")
+mesh = SubResource("unit_cyl")
+
+[node name="Bollard3" type="MeshInstance3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(0, 0, 0.16, 0, 0.95, 0, -0.16, 0, 0, 4.3, 0.475, 7.6)
+material_override = SubResource("orange")
+mesh = SubResource("unit_cyl")
+
+[node name="BollardRing3" type="MeshInstance3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(0, 0, 0.166, 0, 0.1, 0, -0.166, 0, 0, 4.3, 0.75, 7.6)
+material_override = SubResource("white")
+mesh = SubResource("unit_cyl")
+
+[node name="Bollard4" type="MeshInstance3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(0, 0, 0.16, 0, 0.95, 0, -0.16, 0, 0, 4.3, 0.475, 8.4)
+material_override = SubResource("orange")
+mesh = SubResource("unit_cyl")
+
+[node name="BollardRing4" type="MeshInstance3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(0, 0, 0.166, 0, 0.1, 0, -0.166, 0, 0, 4.3, 0.75, 8.4)
+material_override = SubResource("white")
+mesh = SubResource("unit_cyl")
+
+[node name="BollardBody" type="StaticBody3D" parent="Forecourt/PumpArea"]
+
+[node name="Shape1" type="CollisionShape3D" parent="Forecourt/PumpArea/BollardBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 0.5, 8)
+shape = SubResource("bollard_shape")
+
+[node name="Shape2" type="CollisionShape3D" parent="Forecourt/PumpArea/BollardBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 0.5, 8)
+shape = SubResource("bollard_shape")
+
+[node name="Bin" type="CSGBox3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.6, 8)
+use_collision = true
+size = Vector3(0.4, 0.9, 0.4)
+material = SubResource("dark")
+
+[node name="BinLid" type="MeshInstance3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(0.46, 0, 0, 0, 0.09, 0, 0, 0, 0.46, 1, 1.095, 8)
+material_override = SubResource("teal")
+mesh = SubResource("unit_box")
+
+[node name="SqueegeeBucket" type="MeshInstance3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(0, 0, 0.24, 0, 0.3, 0, -0.24, 0, 0, 1.5, 0.3, 8)
+material_override = SubResource("orange")
+mesh = SubResource("unit_cyl")
+
+[node name="Squeegee" type="MeshInstance3D" parent="Forecourt/PumpArea"]
+transform = Transform3D(0, 0.1, 0.023721, 0, 0.65, -0.003649, -0.024, 0, 0, 1.55, 0.625, 8)
+material_override = SubResource("steel")
+mesh = SubResource("unit_cyl")
+
+[node name="IceFreezer" type="Node3D" parent="Forecourt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 0, 0)
+
+[node name="Cabinet" type="CSGBox3D" parent="Forecourt/IceFreezer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.85, 0.9, 0.625)
+use_collision = true
+size = Vector3(1.7, 1.8, 0.75)
+material = SubResource("white")
+
+[node name="IceBand" type="MeshInstance3D" parent="Forecourt/IceFreezer"]
+transform = Transform3D(1.7, 0, 0, 0, 0.3, 0, 0, 0, 0.01, 3.85, 1.65, 1.005)
+material_override = SubResource("teal_lit")
+mesh = SubResource("unit_box")
+
+[node name="IceText" type="Label3D" parent="Forecourt/IceFreezer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.85, 1.65, 1.015)
+pixel_size = 0.0043478
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "ICE"
+font_size = 64
+outline_size = 0
+
+[node name="IceDoor1" type="MeshInstance3D" parent="Forecourt/IceFreezer"]
+transform = Transform3D(0.77, 0, 0, 0, 1.27, 0, 0, 0, 0.02, 3.435, 0.785, 1.01)
+material_override = SubResource("cooler_back")
+mesh = SubResource("unit_box")
+
+[node name="IceHandle1" type="MeshInstance3D" parent="Forecourt/IceFreezer"]
+transform = Transform3D(0.04, 0, 0, 0, 0.4, 0, 0, 0, 0.04, 3.75, 0.8, 1.04)
+material_override = SubResource("black")
+mesh = SubResource("unit_box")
+
+[node name="IceDoor2" type="MeshInstance3D" parent="Forecourt/IceFreezer"]
+transform = Transform3D(0.77, 0, 0, 0, 1.27, 0, 0, 0, 0.02, 4.265, 0.785, 1.01)
+material_override = SubResource("cooler_back")
+mesh = SubResource("unit_box")
+
+[node name="IceHandle2" type="MeshInstance3D" parent="Forecourt/IceFreezer"]
+transform = Transform3D(0.04, 0, 0, 0, 0.4, 0, 0, 0, 0.04, 3.95, 0.8, 1.04)
+material_override = SubResource("black")
+mesh = SubResource("unit_box")
+
+[node name="BayLine1" type="MeshInstance3D" parent="Forecourt"]
+transform = Transform3D(0.1, 0, 0, 0, 0.006, 0, 0, 0, 4.8, -5.4, 0.003, 3.6)
+material_override = SubResource("paint")
+mesh = SubResource("unit_box")
+
+[node name="BayLine2" type="MeshInstance3D" parent="Forecourt"]
+transform = Transform3D(0.1, 0, 0, 0, 0.006, 0, 0, 0, 4.8, -2.7, 0.003, 3.6)
+material_override = SubResource("paint")
+mesh = SubResource("unit_box")
+
+[node name="BayLine3" type="MeshInstance3D" parent="Forecourt"]
+transform = Transform3D(0.1, 0, 0, 0, 0.006, 0, 0, 0, 4.8, 0, 0.003, 3.6)
+material_override = SubResource("paint")
+mesh = SubResource("unit_box")
+
+[node name="BayLine4" type="MeshInstance3D" parent="Forecourt"]
+transform = Transform3D(0.1, 0, 0, 0, 0.006, 0, 0, 0, 4.8, 3.2, 0.003, 3.6)
+material_override = SubResource("paint")
+mesh = SubResource("unit_box")
+
+[node name="BayLine5" type="MeshInstance3D" parent="Forecourt"]
+transform = Transform3D(0.1, 0, 0, 0, 0.006, 0, 0, 0, 4.8, 5.9, 0.003, 3.6)
+material_override = SubResource("paint")
+mesh = SubResource("unit_box")
+
+[node name="BayLine6" type="MeshInstance3D" parent="Forecourt"]
+transform = Transform3D(0.1, 0, 0, 0, 0.006, 0, 0, 0, 4.8, 8.6, 0.003, 3.6)
+material_override = SubResource("paint")
+mesh = SubResource("unit_box")
+
+[node name="BayLine7" type="MeshInstance3D" parent="Forecourt"]
+transform = Transform3D(0.1, 0, 0, 0, 0.006, 0, 0, 0, 4.8, 11.3, 0.003, 3.6)
+material_override = SubResource("paint")
+mesh = SubResource("unit_box")
+
+[node name="WheelStop1" type="CSGBox3D" parent="Forecourt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0.06, 1.425)
+use_collision = true
+size = Vector3(1.7, 0.12, 0.15)
+material = SubResource("concrete")
+
+[node name="WheelStop2" type="CSGBox3D" parent="Forecourt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.06, 1.425)
+use_collision = true
+size = Vector3(1.7, 0.12, 0.15)
+material = SubResource("concrete")
+
+[node name="WheelStop3" type="CSGBox3D" parent="Forecourt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 0.06, 1.425)
+use_collision = true
+size = Vector3(1.7, 0.12, 0.15)
+material = SubResource("concrete")
+
+[node name="WheelStop4" type="CSGBox3D" parent="Forecourt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.25, 0.06, 1.425)
+use_collision = true
+size = Vector3(1.7, 0.12, 0.15)
+material = SubResource("concrete")
+
+[node name="WheelStop5" type="CSGBox3D" parent="Forecourt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.95, 0.06, 1.425)
+use_collision = true
+size = Vector3(1.7, 0.12, 0.15)
+material = SubResource("concrete")
+
+[node name="ParkedCar" parent="Forecourt" instance=ExtResource("car")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 9.95, 0, 3.95)
+
+[node name="PhoneBooth" parent="Forecourt" instance=ExtResource("booth")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.3, 0, 4.2)
+
+[node name="AirPump" parent="Forecourt" instance=ExtResource("air")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 0, 8.6)
+
+[node name="PriceSign" type="Node3D" parent="Forecourt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="SignBase" type="CSGBox3D" parent="Forecourt/PriceSign"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.15, 13.5)
+use_collision = true
+size = Vector3(2.2, 0.3, 0.6)
+material = SubResource("concrete")
+
+[node name="SignPanel" type="CSGBox3D" parent="Forecourt/PriceSign"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 3.15, 13.5)
+use_collision = true
+size = Vector3(2, 5.7, 0.3)
+material = SubResource("white")
+
+[node name="SignTop" type="MeshInstance3D" parent="Forecourt/PriceSign"]
+transform = Transform3D(2.04, 0, 0, 0, 1.05, 0, 0, 0, 0.34, -8.5, 5.425, 13.5)
+material_override = SubResource("teal_lit")
+mesh = SubResource("unit_box")
+
+[node name="SignStripe" type="MeshInstance3D" parent="Forecourt/PriceSign"]
+transform = Transform3D(2.04, 0, 0, 0, 0.1, 0, 0, 0, 0.34, -8.5, 4.83, 13.5)
+material_override = SubResource("orange_lit")
+mesh = SubResource("unit_box")
+
+[node name="SignLed" type="MeshInstance3D" parent="Forecourt/PriceSign"]
+transform = Transform3D(1.8, 0, 0, 0, 2.45, 0, 0, 0, 0.32, -8.5, 3.425, 13.5)
+material_override = SubResource("black")
+mesh = SubResource("unit_box")
+
+[node name="SignBrandRoad" type="Label3D" parent="Forecourt/PriceSign"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 5.45, 13.68)
+pixel_size = 0.0058696
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "PINELINE"
+font_size = 64
+outline_size = 0
+
+[node name="SignGrade1Road" type="Label3D" parent="Forecourt/PriceSign"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.98, 4.25, 13.68)
+pixel_size = 0.0021739
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "REGULAR"
+font_size = 64
+outline_size = 0
+
+[node name="SignPrice1Road" type="Label3D" parent="Forecourt/PriceSign"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.08, 4.25, 13.68)
+pixel_size = 0.0065217
+double_sided = false
+modulate = Color(1, 0.5, 0.12, 1)
+text = "3.49"
+font_size = 64
+outline_size = 0
+
+[node name="SignGrade2Road" type="Label3D" parent="Forecourt/PriceSign"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.98, 3.47, 13.68)
+pixel_size = 0.0021739
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "PREMIUM"
+font_size = 64
+outline_size = 0
+
+[node name="SignPrice2Road" type="Label3D" parent="Forecourt/PriceSign"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.08, 3.47, 13.68)
+pixel_size = 0.0065217
+double_sided = false
+modulate = Color(1, 0.5, 0.12, 1)
+text = "4.19"
+font_size = 64
+outline_size = 0
+
+[node name="SignGrade3Road" type="Label3D" parent="Forecourt/PriceSign"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.98, 2.69, 13.68)
+pixel_size = 0.0021739
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "DIESEL"
+font_size = 64
+outline_size = 0
+
+[node name="SignPrice3Road" type="Label3D" parent="Forecourt/PriceSign"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.08, 2.69, 13.68)
+pixel_size = 0.0065217
+double_sided = false
+modulate = Color(1, 0.5, 0.12, 1)
+text = "3.89"
+font_size = 64
+outline_size = 0
+
+[node name="SignBrandStore" type="Label3D" parent="Forecourt/PriceSign"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -8.5, 5.45, 13.32)
+pixel_size = 0.0058696
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "PINELINE"
+font_size = 64
+outline_size = 0
+
+[node name="SignGrade1Store" type="Label3D" parent="Forecourt/PriceSign"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -8.02, 4.25, 13.32)
+pixel_size = 0.0021739
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "REGULAR"
+font_size = 64
+outline_size = 0
+
+[node name="SignPrice1Store" type="Label3D" parent="Forecourt/PriceSign"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -8.92, 4.25, 13.32)
+pixel_size = 0.0065217
+double_sided = false
+modulate = Color(1, 0.5, 0.12, 1)
+text = "3.49"
+font_size = 64
+outline_size = 0
+
+[node name="SignGrade2Store" type="Label3D" parent="Forecourt/PriceSign"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -8.02, 3.47, 13.32)
+pixel_size = 0.0021739
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "PREMIUM"
+font_size = 64
+outline_size = 0
+
+[node name="SignPrice2Store" type="Label3D" parent="Forecourt/PriceSign"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -8.92, 3.47, 13.32)
+pixel_size = 0.0065217
+double_sided = false
+modulate = Color(1, 0.5, 0.12, 1)
+text = "4.19"
+font_size = 64
+outline_size = 0
+
+[node name="SignGrade3Store" type="Label3D" parent="Forecourt/PriceSign"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -8.02, 2.69, 13.32)
+pixel_size = 0.0021739
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "DIESEL"
+font_size = 64
+outline_size = 0
+
+[node name="SignPrice3Store" type="Label3D" parent="Forecourt/PriceSign"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -8.92, 2.69, 13.32)
+pixel_size = 0.0065217
+double_sided = false
+modulate = Color(1, 0.5, 0.12, 1)
+text = "3.89"
+font_size = 64
+outline_size = 0
+
+[node name="Ground" type="CSGBox3D" parent="Surroundings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 4)
+use_collision = true
+size = Vector3(90, 0.3, 92)
+material = SubResource("dirt")
+
+[node name="Roadside" type="Node3D" parent="Surroundings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="Road" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(90, 0, 0, 0, 0.03, 0, 0, 0, 7, 0, -0.035, 21)
+material_override = SubResource("asphalt")
+mesh = SubResource("unit_box")
+
+[node name="Driveway" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(14, 0, 0, 0, 0.04, 0, 0, 0, 2.5, 1, -0.03, 16.25)
+material_override = SubResource("asphalt")
+mesh = SubResource("unit_box")
+
+[node name="RoadLine1" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(3, 0, 0, 0, 0.01, 0, 0, 0, 0.2, -39.5, -0.015, 21)
+material_override = SubResource("line")
+mesh = SubResource("unit_box")
+
+[node name="RoadLine2" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(3, 0, 0, 0, 0.01, 0, 0, 0, 0.2, -29.5, -0.015, 21)
+material_override = SubResource("line")
+mesh = SubResource("unit_box")
+
+[node name="RoadLine3" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(3, 0, 0, 0, 0.01, 0, 0, 0, 0.2, -19.5, -0.015, 21)
+material_override = SubResource("line")
+mesh = SubResource("unit_box")
+
+[node name="RoadLine4" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(3, 0, 0, 0, 0.01, 0, 0, 0, 0.2, -9.5, -0.015, 21)
+material_override = SubResource("line")
+mesh = SubResource("unit_box")
+
+[node name="RoadLine5" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(3, 0, 0, 0, 0.01, 0, 0, 0, 0.2, 0.5, -0.015, 21)
+material_override = SubResource("line")
+mesh = SubResource("unit_box")
+
+[node name="RoadLine6" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(3, 0, 0, 0, 0.01, 0, 0, 0, 0.2, 10.5, -0.015, 21)
+material_override = SubResource("line")
+mesh = SubResource("unit_box")
+
+[node name="RoadLine7" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(3, 0, 0, 0, 0.01, 0, 0, 0, 0.2, 20.5, -0.015, 21)
+material_override = SubResource("line")
+mesh = SubResource("unit_box")
+
+[node name="RoadLine8" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(3, 0, 0, 0, 0.01, 0, 0, 0, 0.2, 30.5, -0.015, 21)
+material_override = SubResource("line")
+mesh = SubResource("unit_box")
+
+[node name="RoadLine9" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(3, 0, 0, 0, 0.01, 0, 0, 0, 0.2, 40.5, -0.015, 21)
+material_override = SubResource("line")
+mesh = SubResource("unit_box")
+
+[node name="Dumpster" type="CSGBox3D" parent="Surroundings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0.575, -8.4)
+use_collision = true
+size = Vector3(1.4, 1.25, 2.2)
+material = SubResource("dumpster")
+
+[node name="DumpsterLid" type="MeshInstance3D" parent="Surroundings"]
+transform = Transform3D(1.5, 0, 0, 0, 0.08, 0, 0, 0, 2.3, 9.6, 1.24, -8.4)
+material_override = SubResource("black")
+mesh = SubResource("unit_box")
+
+[node name="PowerPole1" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0, 0, 0.28, 0, 8.55, 0, -0.28, 0, 0, -36, 4.225, 16.9)
+material_override = SubResource("trunk")
+mesh = SubResource("unit_cyl")
+
+[node name="CrossArm1" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0.12, 0, 0, 0, 0.15, 0, 0, 0, 2, -36, 7.775, 16.9)
+material_override = SubResource("trunk")
+mesh = SubResource("unit_box")
+
+[node name="Insulator10" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0, 0, 0.1, 0, 0.15, 0, -0.1, 0, 0, -36, 7.925, 16)
+material_override = SubResource("porcelain")
+mesh = SubResource("unit_cyl")
+
+[node name="Insulator11" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0, 0, 0.1, 0, 0.15, 0, -0.1, 0, 0, -36, 7.925, 17.8)
+material_override = SubResource("porcelain")
+mesh = SubResource("unit_cyl")
+
+[node name="PowerPole2" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0, 0, 0.28, 0, 8.55, 0, -0.28, 0, 0, -12, 4.225, 16.9)
+material_override = SubResource("trunk")
+mesh = SubResource("unit_cyl")
+
+[node name="CrossArm2" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0.12, 0, 0, 0, 0.15, 0, 0, 0, 2, -12, 7.775, 16.9)
+material_override = SubResource("trunk")
+mesh = SubResource("unit_box")
+
+[node name="Insulator20" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0, 0, 0.1, 0, 0.15, 0, -0.1, 0, 0, -12, 7.925, 16)
+material_override = SubResource("porcelain")
+mesh = SubResource("unit_cyl")
+
+[node name="Insulator21" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0, 0, 0.1, 0, 0.15, 0, -0.1, 0, 0, -12, 7.925, 17.8)
+material_override = SubResource("porcelain")
+mesh = SubResource("unit_cyl")
+
+[node name="PowerPole3" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0, 0, 0.28, 0, 8.55, 0, -0.28, 0, 0, 12, 4.225, 16.9)
+material_override = SubResource("trunk")
+mesh = SubResource("unit_cyl")
+
+[node name="CrossArm3" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0.12, 0, 0, 0, 0.15, 0, 0, 0, 2, 12, 7.775, 16.9)
+material_override = SubResource("trunk")
+mesh = SubResource("unit_box")
+
+[node name="Insulator30" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0, 0, 0.1, 0, 0.15, 0, -0.1, 0, 0, 12, 7.925, 16)
+material_override = SubResource("porcelain")
+mesh = SubResource("unit_cyl")
+
+[node name="Insulator31" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0, 0, 0.1, 0, 0.15, 0, -0.1, 0, 0, 12, 7.925, 17.8)
+material_override = SubResource("porcelain")
+mesh = SubResource("unit_cyl")
+
+[node name="PowerPole4" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0, 0, 0.28, 0, 8.55, 0, -0.28, 0, 0, 36, 4.225, 16.9)
+material_override = SubResource("trunk")
+mesh = SubResource("unit_cyl")
+
+[node name="CrossArm4" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0.12, 0, 0, 0, 0.15, 0, 0, 0, 2, 36, 7.775, 16.9)
+material_override = SubResource("trunk")
+mesh = SubResource("unit_box")
+
+[node name="Insulator40" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0, 0, 0.1, 0, 0.15, 0, -0.1, 0, 0, 36, 7.925, 16)
+material_override = SubResource("porcelain")
+mesh = SubResource("unit_cyl")
+
+[node name="Insulator41" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0, 0, 0.1, 0, 0.15, 0, -0.1, 0, 0, 36, 7.925, 17.8)
+material_override = SubResource("porcelain")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable1a1" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(-0.005503, 4, 0, -0.03962, -0.555556, 0, 0, 0, 0.04, -34, 7.72222, 16)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable1a2" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(-0.003322, 4, 0, -0.039862, -0.333333, 0, 0, 0, 0.04, -30, 7.27778, 16)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable1a3" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(-0.001111, 4, 0, -0.039985, -0.111111, 0, 0, 0, 0.04, -26, 7.05556, 16)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable1a4" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0.001111, 4, 0, -0.039985, 0.111111, 0, 0, 0, 0.04, -22, 7.05556, 16)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable1a5" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0.003322, 4, 0, -0.039862, 0.333333, 0, 0, 0, 0.04, -18, 7.27778, 16)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable1a6" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0.005503, 4, 0, -0.03962, 0.555556, 0, 0, 0, 0.04, -14, 7.72222, 16)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable1b1" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(-0.005503, 4, 0, -0.03962, -0.555556, 0, 0, 0, 0.04, -34, 7.72222, 17.8)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable1b2" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(-0.003322, 4, 0, -0.039862, -0.333333, 0, 0, 0, 0.04, -30, 7.27778, 17.8)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable1b3" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(-0.001111, 4, 0, -0.039985, -0.111111, 0, 0, 0, 0.04, -26, 7.05556, 17.8)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable1b4" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0.001111, 4, 0, -0.039985, 0.111111, 0, 0, 0, 0.04, -22, 7.05556, 17.8)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable1b5" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0.003322, 4, 0, -0.039862, 0.333333, 0, 0, 0, 0.04, -18, 7.27778, 17.8)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable1b6" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0.005503, 4, 0, -0.03962, 0.555556, 0, 0, 0, 0.04, -14, 7.72222, 17.8)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable2a1" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(-0.005503, 4, 0, -0.03962, -0.555556, 0, 0, 0, 0.04, -10, 7.72222, 16)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable2a2" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(-0.003322, 4, 0, -0.039862, -0.333333, 0, 0, 0, 0.04, -6, 7.27778, 16)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable2a3" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(-0.001111, 4, 0, -0.039985, -0.111111, 0, 0, 0, 0.04, -2, 7.05556, 16)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable2a4" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0.001111, 4, 0, -0.039985, 0.111111, 0, 0, 0, 0.04, 2, 7.05556, 16)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable2a5" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0.003322, 4, 0, -0.039862, 0.333333, 0, 0, 0, 0.04, 6, 7.27778, 16)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable2a6" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0.005503, 4, 0, -0.03962, 0.555556, 0, 0, 0, 0.04, 10, 7.72222, 16)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable2b1" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(-0.005503, 4, 0, -0.03962, -0.555556, 0, 0, 0, 0.04, -10, 7.72222, 17.8)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable2b2" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(-0.003322, 4, 0, -0.039862, -0.333333, 0, 0, 0, 0.04, -6, 7.27778, 17.8)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable2b3" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(-0.001111, 4, 0, -0.039985, -0.111111, 0, 0, 0, 0.04, -2, 7.05556, 17.8)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable2b4" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0.001111, 4, 0, -0.039985, 0.111111, 0, 0, 0, 0.04, 2, 7.05556, 17.8)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable2b5" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0.003322, 4, 0, -0.039862, 0.333333, 0, 0, 0, 0.04, 6, 7.27778, 17.8)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable2b6" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0.005503, 4, 0, -0.03962, 0.555556, 0, 0, 0, 0.04, 10, 7.72222, 17.8)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable3a1" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(-0.005503, 4, 0, -0.03962, -0.555556, 0, 0, 0, 0.04, 14, 7.72222, 16)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable3a2" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(-0.003322, 4, 0, -0.039862, -0.333333, 0, 0, 0, 0.04, 18, 7.27778, 16)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable3a3" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(-0.001111, 4, 0, -0.039985, -0.111111, 0, 0, 0, 0.04, 22, 7.05556, 16)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable3a4" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0.001111, 4, 0, -0.039985, 0.111111, 0, 0, 0, 0.04, 26, 7.05556, 16)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable3a5" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0.003322, 4, 0, -0.039862, 0.333333, 0, 0, 0, 0.04, 30, 7.27778, 16)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable3a6" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0.005503, 4, 0, -0.03962, 0.555556, 0, 0, 0, 0.04, 34, 7.72222, 16)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable3b1" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(-0.005503, 4, 0, -0.03962, -0.555556, 0, 0, 0, 0.04, 14, 7.72222, 17.8)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable3b2" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(-0.003322, 4, 0, -0.039862, -0.333333, 0, 0, 0, 0.04, 18, 7.27778, 17.8)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable3b3" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(-0.001111, 4, 0, -0.039985, -0.111111, 0, 0, 0, 0.04, 22, 7.05556, 17.8)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable3b4" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0.001111, 4, 0, -0.039985, 0.111111, 0, 0, 0, 0.04, 26, 7.05556, 17.8)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable3b5" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0.003322, 4, 0, -0.039862, 0.333333, 0, 0, 0, 0.04, 30, 7.27778, 17.8)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Cable3b6" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0.005503, 4, 0, -0.03962, 0.555556, 0, 0, 0, 0.04, 34, 7.72222, 17.8)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="StreetLampArm" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0, 0, 0.08, 0.077873, 0.4, 0, -0.018323, 1.7, 0, 12, 6.8, 17.75)
+material_override = SubResource("steel")
+mesh = SubResource("unit_cyl")
+
+[node name="StreetLampHead" type="MeshInstance3D" parent="Surroundings/Roadside"]
+transform = Transform3D(0.4, 0, 0, 0, 0.1, 0, 0, 0, 0.7, 12, 6.95, 18.75)
+material_override = SubResource("warm_lit")
+mesh = SubResource("unit_box")
+
+[node name="Forest" type="Node3D" parent="Surroundings"]
+script = ExtResource("forest")
+reachable = Rect2(-16, -20, 36, 40)
+tree_count = 320
+clearings = Array[Rect2]([Rect2(-12, -15.5, 28, 34.5), Rect2(-45, 17.5, 90, 11)])
+trunk_material = SubResource("trunk")
+leaf_material = SubResource("leaf")
+
+[node name="PlayerBounds" type="StaticBody3D" parent="Surroundings"]
+
+[node name="West" type="CollisionShape3D" parent="Surroundings/PlayerBounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 4, 0)
+shape = SubResource("bound_West")
+
+[node name="East" type="CollisionShape3D" parent="Surroundings/PlayerBounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 4, 0)
+shape = SubResource("bound_East")
+
+[node name="North" type="CollisionShape3D" parent="Surroundings/PlayerBounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 4, -19)
+shape = SubResource("bound_North")
+
+[node name="South" type="CollisionShape3D" parent="Surroundings/PlayerBounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 4, 18.5)
+shape = SubResource("bound_South")
+
+[node name="Moon" type="DirectionalLight3D" parent="Lights"]
+transform = Transform3D(0.83205, 0.288924, -0.473514, 0, 0.853639, 0.520865, 0.5547, -0.433386, 0.710271, 0, 10, 0)
+light_color = Color(0.45, 0.58, 0.85, 1)
+light_energy = 0.65
 shadow_enabled = true
+directional_shadow_max_distance = 45.0
 
-[node name="AislesRight" type="OmniLight3D" parent="Lights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 2.9, -1.2)
-light_color = Color(0.85, 1, 0.92, 1)
+[node name="ShopCounter" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 2.7, -2.2)
+light_color = Color(0.92, 1, 0.97, 1)
+light_energy = 1.3
+shadow_enabled = true
+omni_range = 6
+
+[node name="ShopDoor" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 2.7, -1.6)
+light_color = Color(0.92, 1, 0.97, 1)
+light_energy = 1.2
+shadow_enabled = true
+omni_range = 6
+
+[node name="ShopRear" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 2.7, -5.4)
+light_color = Color(0.92, 1, 0.97, 1)
+light_energy = 1.1
+shadow_enabled = true
+omni_range = 6
+
+[node name="ShopRight" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 2.7, -3.2)
+light_color = Color(0.92, 1, 0.97, 1)
+light_energy = 1.4
+shadow_enabled = true
+omni_range = 6.5
+
+[node name="CeilingPanel1" type="MeshInstance3D" parent="Lights"]
+transform = Transform3D(1.2, 0, 0, 0, 0.02, 0, 0, 0, 0.6, -3.4, 2.94, -2.2)
+material_override = SubResource("tube")
+mesh = SubResource("unit_box")
+
+[node name="CeilingPanel2" type="MeshInstance3D" parent="Lights"]
+transform = Transform3D(1.2, 0, 0, 0, 0.02, 0, 0, 0, 0.6, -0.2, 2.94, -1.4)
+material_override = SubResource("tube")
+mesh = SubResource("unit_box")
+
+[node name="CeilingPanel3" type="MeshInstance3D" parent="Lights"]
+transform = Transform3D(1.2, 0, 0, 0, 0.02, 0, 0, 0, 0.6, 3, 2.94, -1.4)
+material_override = SubResource("tube")
+mesh = SubResource("unit_box")
+
+[node name="CeilingPanel4" type="MeshInstance3D" parent="Lights"]
+transform = Transform3D(1.2, 0, 0, 0, 0.02, 0, 0, 0, 0.6, 6.2, 2.94, -1.4)
+material_override = SubResource("tube")
+mesh = SubResource("unit_box")
+
+[node name="CeilingPanel5" type="MeshInstance3D" parent="Lights"]
+transform = Transform3D(1.2, 0, 0, 0, 0.02, 0, 0, 0, 0.6, -3.4, 2.94, -5.4)
+material_override = SubResource("tube")
+mesh = SubResource("unit_box")
+
+[node name="CeilingPanel6" type="MeshInstance3D" parent="Lights"]
+transform = Transform3D(1.2, 0, 0, 0, 0.02, 0, 0, 0, 0.6, -0.2, 2.94, -5.4)
+material_override = SubResource("tube")
+mesh = SubResource("unit_box")
+
+[node name="CeilingPanel7" type="MeshInstance3D" parent="Lights"]
+transform = Transform3D(1.2, 0, 0, 0, 0.02, 0, 0, 0, 0.6, 3, 2.94, -5.4)
+material_override = SubResource("tube")
+mesh = SubResource("unit_box")
+
+[node name="CeilingPanel8" type="MeshInstance3D" parent="Lights"]
+transform = Transform3D(1.2, 0, 0, 0, 0.02, 0, 0, 0, 0.6, 6.2, 2.94, -5.4)
+material_override = SubResource("tube")
+mesh = SubResource("unit_box")
+
+[node name="Hall" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.8, -10)
+light_color = Color(1, 0.85, 0.65, 1)
+light_energy = 0.45
+shadow_enabled = true
+omni_range = 4
+
+[node name="HallBulb" type="MeshInstance3D" parent="Lights"]
+transform = Transform3D(0.24, 0, 0, 0, 0.1, 0, 0, 0, 0.24, -2.5, 2.95, -10)
+material_override = SubResource("warm_lit")
+mesh = SubResource("unit_box")
+
+[node name="Toilet" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 2.8, -9.6)
+light_color = Color(0.75, 1, 0.85, 1)
+light_energy = 0.6
+shadow_enabled = true
+omni_range = 4.5
+
+[node name="ToiletBulb" type="MeshInstance3D" parent="Lights"]
+transform = Transform3D(0.24, 0, 0, 0, 0.1, 0, 0, 0, 0.24, -4.1, 2.95, -9.6)
+material_override = SubResource("warm_lit")
+mesh = SubResource("unit_box")
+
+[node name="Office" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -8.5)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 0.7
+shadow_enabled = true
+omni_range = 4.5
+
+[node name="OfficeBulb" type="MeshInstance3D" parent="Lights"]
+transform = Transform3D(0.24, 0, 0, 0, 0.1, 0, 0, 0, 0.24, 0, 2.95, -8.5)
+material_override = SubResource("warm_lit")
+mesh = SubResource("unit_box")
+
+[node name="Storage" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 2.8, -11.2)
+light_color = Color(1, 0.8, 0.55, 1)
+light_energy = 0.7
+shadow_enabled = true
+omni_range = 5
+
+[node name="StorageBulb" type="MeshInstance3D" parent="Lights"]
+transform = Transform3D(0.24, 0, 0, 0, 0.1, 0, 0, 0, 0.24, 0.8, 2.95, -11.2)
+material_override = SubResource("warm_lit")
+mesh = SubResource("unit_box")
+
+[node name="StorageRear" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 2.8, -11.3)
+light_color = Color(1, 0.8, 0.55, 1)
+light_energy = 0.45
+shadow_enabled = true
+omni_range = 4.5
+
+[node name="StorageRearBulb" type="MeshInstance3D" parent="Lights"]
+transform = Transform3D(0.24, 0, 0, 0, 0.1, 0, 0, 0, 0.24, 5.6, 2.95, -11.3)
+material_override = SubResource("warm_lit")
+mesh = SubResource("unit_box")
+
+[node name="ColdRoom" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 2.8, -8.3)
+light_color = Color(0.55, 0.8, 1, 1)
+light_energy = 0.4
+shadow_enabled = true
+omni_range = 5
+
+[node name="ColdRoomBulb" type="MeshInstance3D" parent="Lights"]
+transform = Transform3D(0.24, 0, 0, 0, 0.1, 0, 0, 0, 0.24, 4.8, 2.95, -8.3)
+material_override = SubResource("warm_lit")
+mesh = SubResource("unit_box")
+
+[node name="Canopy1" type="SpotLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -1.2, 4.5, 10.5)
+light_color = Color(0.92, 1, 0.97, 1)
+light_energy = 6
+shadow_enabled = true
+spot_range = 10
+spot_angle = 66
+
+[node name="Canopy2" type="SpotLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 3.2, 4.5, 10.5)
+light_color = Color(0.92, 1, 0.97, 1)
+light_energy = 6
+shadow_enabled = true
+spot_range = 10
+spot_angle = 66
+
+[node name="CanopyPanel1" type="MeshInstance3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 0.03, 0, 0, 0, 0.8, -1.6, 4.585, 8.7)
+material_override = SubResource("tube")
+mesh = SubResource("unit_box")
+
+[node name="CanopyPanel2" type="MeshInstance3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 0.03, 0, 0, 0, 0.8, 3.6, 4.585, 8.7)
+material_override = SubResource("tube")
+mesh = SubResource("unit_box")
+
+[node name="CanopyPanel3" type="MeshInstance3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 0.03, 0, 0, 0, 0.8, -1.6, 4.585, 12.3)
+material_override = SubResource("tube")
+mesh = SubResource("unit_box")
+
+[node name="CanopyPanel4" type="MeshInstance3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 0.03, 0, 0, 0, 0.8, 3.6, 4.585, 12.3)
+material_override = SubResource("tube")
+mesh = SubResource("unit_box")
+
+[node name="Sign" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 4.4, 14.4)
+light_color = Color(0.8, 0.95, 0.9, 1)
 light_energy = 0.7
 omni_range = 6
 
-[node name="Backroom" type="OmniLight3D" parent="Lights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.8, -8.7)
-light_color = Color(1, 0.8, 0.55, 1)
-light_energy = 0.5
-omni_range = 5.5
-shadow_enabled = true
-
-[node name="Street" type="OmniLight3D" parent="Lights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 5, 11)
+[node name="RearLamp" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 2.8, -13.8)
 light_color = Color(1, 0.65, 0.3, 1)
-light_energy = 5.0
-omni_range = 13
+light_energy = 2.2
+shadow_enabled = true
+omni_range = 10
+
+[node name="RearLampBulb" type="MeshInstance3D" parent="Lights"]
+transform = Transform3D(0.3, 0, 0, 0, 0.15, 0, 0, 0, 0.2, 1.5, 2.775, -13.2)
+material_override = SubResource("warm_lit")
+mesh = SubResource("unit_box")
+
+[node name="StreetLamp" type="SpotLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 12, 6.8, 20.7)
+light_color = Color(1, 0.65, 0.3, 1)
+light_energy = 9
+spot_range = 12
+spot_angle = 60
+
+[node name="Wind" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("wind")
+volume_db = -20.0
+autoplay = true
+
+[node name="CricketsRear" type="AudioStreamPlayer3D" parent="Audio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1, -18)
+stream = ExtResource("crickets")
+volume_db = -14.0
+autoplay = true
+max_distance = 30.0
+
+[node name="CricketsRoad" type="AudioStreamPlayer3D" parent="Audio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1, 19)
+stream = ExtResource("crickets")
+volume_db = -14.0
+autoplay = true
+max_distance = 30.0
+
+[node name="FridgeHum" type="AudioStreamPlayer3D" parent="Audio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 1.5, -7)
+stream = ExtResource("hum")
+volume_db = -18.0
+autoplay = true
+max_distance = 10.0
 
 [node name="Cam1" parent="CCTV" instance=ExtResource("cam")]
-transform = Transform3D(0.707107, -0.160197, 0.688721, 0, 0.973999, 0.226553, -0.707107, -0.160197, 0.688721, 7.6, 2.9, 5.6)
+transform = Transform3D(0.481445, -0.244199, 0.841771, 0, 0.960403, 0.278614, -0.876476, -0.134137, 0.462381, 7.6, 2.75, -0.5)
 camera_index = 1
-camera_label = "AISLES"
+camera_label = "SHOP"
 
 [node name="Cam2" parent="CCTV" instance=ExtResource("cam")]
-transform = Transform3D(0.571494, -0.282277, 0.770529, 0, 0.938975, 0.343986, -0.820606, -0.196586, 0.536618, -0.4, 2.9, -6.6)
+transform = Transform3D(-0.358979, -0.362737, 0.859974, 0, 0.921389, 0.388642, -0.933346, 0.139514, -0.330759, 7.6, 2.75, -12.6)
 camera_index = 2
-camera_label = "BACKROOM"
+camera_label = "STORAGE"
 
 [node name="Cam3" parent="CCTV" instance=ExtResource("cam")]
-transform = Transform3D(-0.741204, 0.097526, -0.664157, 0, 0.98939, 0.145284, 0.671279, 0.107685, -0.73334, -7.6, 2.9, -5.6)
+transform = Transform3D(-0.834609, 0.099479, -0.541785, 0, 0.983558, 0.180595, 0.550842, 0.150726, -0.820886, -4.6, 2.8, 1)
 camera_index = 3
-camera_label = "ENTRANCE"
+camera_label = "PUMPS"
 
 [node name="Cam4" parent="CCTV" instance=ExtResource("cam")]
-transform = Transform3D(-1, 0, 0, 0, 0.880994, 0.473127, 0, 0.473127, -0.880994, 2, 2.9, 6.6)
+transform = Transform3D(0.516493, 0.245318, -0.820399, 0, 0.958084, 0.286488, 0.856291, -0.147969, 0.494844, -4.8, 2.8, -13.7)
 camera_index = 4
-camera_label = "OUTSIDE"
+camera_label = "BEHIND STORE"
 
 [node name="Monitor" parent="CCTV" instance=ExtResource("mon")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1, 2.95)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3.18, 1, -3.05)
 
 [node name="BackroomNote" parent="Notes" instance=ExtResource("note")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 1.45, -11.19)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.2, -12.89)
 note = ExtResource("n1")
 
 [node name="DoorNote" parent="Notes" instance=ExtResource("note")]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 2, 0.01, 5.6)
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 1.5, 0.01, -0.6)
 note = ExtResource("n2")
 
 [node name="Player" parent="." instance=ExtResource("player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.05, 4.6)
+transform = Transform3D(-0.6, 0, -0.8, 0, 1, 0, 0.8, 0, -0.6, -4.1, 0.05, -1.7)
 
 [node name="PostProcess" type="CanvasLayer" parent="."]
 

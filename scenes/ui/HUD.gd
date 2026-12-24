@@ -5,6 +5,8 @@ extends CanvasLayer
 @onready var clock_label: Label = $Root/Clock
 @onready var status_label: Label = $Root/Status
 @onready var prompt_label: Label = $Root/Prompt
+@onready var stamina_bar: ColorRect = $Root/Stamina
+@onready var stamina_fill: ColorRect = $Root/Stamina/Fill
 @onready var clipboard: Panel = $Root/Clipboard
 @onready var clipboard_text: Label = $Root/Clipboard/Text
 @onready var note_panel: Panel = $Root/Note
@@ -19,6 +21,7 @@ func _ready() -> void:
 	EventBus.money_changed.connect(func(_pay: int, _debt: int) -> void: _refresh_status())
 	EventBus.strikes_changed.connect(func(_count: int, _max: int) -> void: _refresh_status())
 	EventBus.prompt_changed.connect(func(text: String) -> void: prompt_label.text = text)
+	EventBus.stamina_changed.connect(_on_stamina_changed)
 	EventBus.clipboard_toggled.connect(func(is_open: bool) -> void: clipboard.visible = is_open)
 	EventBus.note_discovered.connect(func(_note: RuleNoteData) -> void: _refresh_clipboard())
 	EventBus.note_opened.connect(_on_note_opened)
@@ -55,6 +58,11 @@ func _on_shift_ended(survived: bool) -> void:
 
 func _on_clock_changed(hour: int, minute: int) -> void:
 	clock_label.text = "%d:%02d AM" % [12 if hour == 0 else hour, minute]
+
+
+func _on_stamina_changed(ratio: float) -> void:
+	stamina_bar.visible = ratio < 1.0
+	stamina_fill.anchor_right = ratio
 
 
 func _on_note_opened(note: RuleNoteData) -> void:

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="ShiftData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/ShiftData.gd" id="1"]
+[ext_resource type="Script" path="res://data/schema/RuleData.gd" id="2"]
+
+[sub_resource type="Resource" id="greet"]
+script = ExtResource("2")
+id = &"greet"
+text = "Greet every customer. Do not greet the same customer twice."
+
+[sub_resource type="Resource" id="camera_count"]
+script = ExtResource("2")
+id = &"camera_count"
+text = "The store has three cameras. Check each one every hour."
+
+[sub_resource type="Resource" id="lights_flicker"]
+script = ExtResource("2")
+id = &"lights_flicker"
+text = "If the lights flicker, stay at the counter until they stop."
+
+[sub_resource type="Resource" id="backroom_door"]
+script = ExtResource("2")
+id = &"backroom_door"
+text = "Never enter the backroom between 3:00 and 3:15 AM."
+
+[sub_resource type="Resource" id="report"]
+script = ExtResource("2")
+id = &"report"
+text = "Report anything unusual. Do not describe it to customers."
+
+[resource]
+script = ExtResource("1")
+title = "Night 1"
+rules = Array[ExtResource("2")]([SubResource("greet"), SubResource("camera_count"), SubResource("lights_flicker"), SubResource("backroom_door"), SubResource("report")])

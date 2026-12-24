@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RuleNoteData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/RuleNoteData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"note_backroom"
+title = "Taped behind the stock boxes"
+body = "Rule 3 is wrong. I stayed at the counter when the lights went.
+
+It isn't the dark it likes. It's knowing where you are.
+
+When they flicker, MOVE."
+contradicts = Array[StringName]([&"lights_flicker"])

@@ -1,0 +1,219 @@
+{
+ "reader_118": {
+  "greet": [
+   "reader_118/good_morning",
+   "reader_118/ive_nearly_frozen_driving_from_smithtown",
+   "reader_118/i_slept_like_a_top_last_night"
+  ],
+  "thanks": [
+   "reader_118/thanks",
+   "reader_118/splendid_coffee"
+  ],
+  "refused": [
+   "reader_118/what_are_you_driving_at",
+   "reader_118/i_wont_believe_it"
+  ],
+  "gave_up": [
+   "reader_118/i_cant_go_on_this_way_indefinitely"
+  ]
+ },
+ "reader_4441": {
+  "greet": [
+   "reader_4441/its_beastly_cold",
+   "reader_4441/i_hardly_slept_a_wink",
+   "reader_4441/how_much_do_you_want"
+  ],
+  "thanks": [
+   "reader_4441/thanks",
+   "reader_4441/all_right_old_chap"
+  ],
+  "refused": [
+   "reader_4441/what_are_you_talking_about",
+   "reader_4441/what"
+  ],
+  "gave_up": [
+   "reader_4441/you_are_going_too_far",
+   "reader_4441/confound_you"
+  ]
+ },
+ "reader_2416": {
+  "greet": [
+   "reader_2416/well_its_about_time",
+   "reader_2416/my_name_is_smith",
+   "reader_2416/its_safe_enough"
+  ],
+  "thanks": [
+   "reader_2416/thank_you"
+  ],
+  "refused": [
+   "reader_2416/what_is_it",
+   "reader_2416/thats_it_is_it"
+  ],
+  "gave_up": [
+   "reader_2416/i_guess_its_all_up"
+  ]
+ },
+ "reader_1867": {
+  "greet": [
+   "reader_1867/ive_been_here_for_some_time",
+   "reader_1867/what_do_you_think_about_it",
+   "reader_1867/is_that_right"
+  ],
+  "thanks": [
+   "reader_1867/sure"
+  ],
+  "refused": [
+   "reader_1867/youre_wrong",
+   "reader_1867/and_why"
+  ],
+  "gave_up": [
+   "reader_1867/thats_where_you_and_me_dont_agree"
+  ]
+ },
+ "reader_83": {
+  "greet": [
+   "reader_83/im_not_very_well",
+   "reader_83/tell_me_what_i_look_like"
+  ],
+  "thanks": [
+   "reader_83/good_bye_good_bye"
+  ],
+  "refused": [
+   "reader_83/what",
+   "reader_83/whats_the_matter"
+  ],
+  "gave_up": [
+   "reader_83/and_if_i_dont"
+  ]
+ },
+ "reader_4214": {
+  "greet": [
+   "reader_4214/it_is_fairly_good_thank_you",
+   "reader_4214/have_you_picked_many_of_your_apples_yet",
+   "reader_4214/i_love_bright_red_drinks_dont_you"
+  ],
+  "thanks": [
+   "reader_4214/how_perfectly_lovely",
+   "reader_4214/she_is_very_well_thank_you"
+  ],
+  "refused": [
+   "reader_4214/no_indeed"
+  ],
+  "gave_up": [
+   "reader_4214/i_i_must_go_right_home"
+  ]
+ },
+ "reader_5678": {
+  "greet": [
+   "reader_5678/are_you_too_tired_to_talk_my_dear",
+   "reader_5678/and_is_there_any_other_news",
+   "reader_5678/what_was_that"
+  ],
+  "thanks": [
+   "reader_5678/very_well"
+  ],
+  "refused": [
+   "reader_5678/what_is_it",
+   "reader_5678/well"
+  ],
+  "gave_up": [
+   "reader_5678/i_must_go"
+  ]
+ },
+ "reader_1578": {
+  "greet": [
+   "reader_1578/whered_you_get_it",
+   "reader_1578/whats_in_it",
+   "reader_1578/i_hope_it_looked_all_right"
+  ],
+  "thanks": [
+   "reader_1578/there_it_is"
+  ],
+  "refused": [
+   "reader_1578/i_think_youre_beastly"
+  ],
+  "gave_up": [
+   "reader_1578/no_oh_no_not_that"
+  ]
+ },
+ "reader_4195": {
+  "greet": [
+   "reader_4195/do_you_know_youre_ten_minutes_late",
+   "reader_4195/ive_got_a_raise",
+   "reader_4195/and_the_eggs_for_breakfast"
+  ],
+  "thanks": [
+   "reader_4195/it_is_good"
+  ],
+  "refused": [
+   "reader_4195/oh_dont_bother_me"
+  ],
+  "gave_up": [
+   "reader_4195/all_right_well_go_then"
+  ]
+ },
+ "the_echo": {
+  "greet": [
+   "the_echo/nearly_nearly_nearly_frozen",
+   "the_echo/bright_red_drinks_dont_you_dont_you",
+   "the_echo/too_tired_too_tired_good_morning",
+   "the_echo/ten_minutes_late_ten_minutes_late"
+  ]
+ },
+ "last_clerk": {
+  "greet": [
+   "last_clerk/why_dont_we_begin",
+   "last_clerk/please_im_trying_to_help_you",
+   "last_clerk/tell_me_why_you_are_here",
+   "last_clerk/all_i_can_see_is_the_end"
+  ]
+ },
+ "window_woman": {
+  "greet": [
+   "window_woman/do_you_want_to_know_a_secret",
+   "window_woman/dont_look_behind_you",
+   "window_woman/it_always_happens_after_dark_dont_fall_asleep",
+   "window_woman/your_life_is_just_a_dream"
+  ]
+ },
+ "wet_child": {
+  "greet": [
+   "wet_child/there_is_nobody_else_around_how_did_he_die",
+   "wet_child/they_dont_love_me",
+   "wet_child/where_are_you"
+  ]
+ },
+ "long_arm": {
+  "greet": [
+   "long_arm/hopeless_case",
+   "long_arm/mystery_follows_the_fool",
+   "long_arm/whats_this_guy_up_to"
+  ]
+ },
+ "stock_thing": {
+  "greet": [
+   "stock_thing/sound_169825",
+   "stock_thing/sound_169846",
+   "stock_thing/sound_169844"
+  ]
+ },
+ "shelf_crawler": {
+  "greet": [
+   "shelf_crawler/sound_389615",
+   "shelf_crawler/sound_389617",
+   "shelf_crawler/sound_389638"
+  ]
+ },
+ "dead_channel": {
+  "greet": [
+   "dead_channel/sound_251898",
+   "dead_channel/sound_251907",
+   "dead_channel/sound_251904"
+  ]
+ },
+ "the_hum": {
+  "greet": [
+   "the_hum/counting"
+  ]
+ }
+}

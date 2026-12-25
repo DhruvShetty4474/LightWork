@@ -7,13 +7,17 @@
 [ext_resource type="Script" uid="uid://bi3excqa3eybt" path="res://data/schema/EntityData.gd" id="d"]
 [ext_resource type="Script" uid="uid://fdcl218d3iej" path="res://data/schema/EntityFact.gd" id="f"]
 [ext_resource type="Script" uid="uid://cpvks7krv5npd" path="res://data/schema/EntityVariant.gd" id="v"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/the_hum_loop.wav" id="snd_loop"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/the_hum_alert.wav" id="snd_alert"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/the_hum_attack.wav" id="snd_attack"]
+[ext_resource type="Script" path="res://data/schema/VoiceData.gd" id="voice"]
+[ext_resource type="Resource" path="res://data/voices/the_hum.tres" id="v_the_hum"]
 
 [sub_resource type="Resource" id="ab0"]
 script = ExtResource("ab_dist")
 
 [sub_resource type="Resource" id="look"]
 script = ExtResource("a")
-shape = 0
 
 [sub_resource type="Resource" id="beh"]
 script = ExtResource("b")
@@ -70,3 +74,7 @@ identify_text = "If the lights begin to flicker, it is not the wiring."
 consequence_text = "If it finishes counting, it takes something from you."
 noticed_at_once = true
 patience = 35.0
+loop_sound = ExtResource("snd_loop")
+alert_sound = ExtResource("snd_alert")
+attack_sound = ExtResource("snd_attack")
+voices = Array[ExtResource("voice")]([ExtResource("v_the_hum")])

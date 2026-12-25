@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="VoiceData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/VoiceData.gd" id="v"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/reader_1578/whered_you_get_it.wav" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/reader_1578/whats_in_it.wav" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/reader_1578/i_hope_it_looked_all_right.wav" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/reader_1578/there_it_is.wav" id="4"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/reader_1578/i_think_youre_beastly.wav" id="5"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/reader_1578/no_oh_no_not_that.wav" id="6"]
+
+[resource]
+script = ExtResource("v")
+bodies = Array[StringName]([&"customer_woman"])
+greet = Array[AudioStream]([ExtResource("1"), ExtResource("2"), ExtResource("3")])
+thanks = Array[AudioStream]([ExtResource("4")])
+refused = Array[AudioStream]([ExtResource("5")])
+gave_up = Array[AudioStream]([ExtResource("6")])

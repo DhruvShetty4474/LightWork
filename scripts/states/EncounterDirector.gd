@@ -66,7 +66,7 @@ func _on_clock_changed(hour: int, minute: int) -> void:
 	if not ShiftManager.is_running:
 		return
 	for rule: HouseRule in ShiftManager.plan.house_rules:
-		rule.check(now, get_tree())
+		rule.check(now)
 	for planned: PlannedEncounter in _pending.duplicate():
 		if planned.minute > now:
 			break
@@ -92,7 +92,7 @@ func _on_player_action(action: StringName, target: Node) -> void:
 func _on_encounter_finished(encounter: Encounter) -> void:
 	active.erase(encounter)
 	var data: EntityData = encounter.get_data()
-	encounter.entity.leave()
+	_send_away(encounter)
 	ShiftManager.end_anomaly(data.id)
 	if data.is_human():
 		if encounter.outcome == Encounter.Outcome.HANDLED:
@@ -109,6 +109,24 @@ func _on_encounter_finished(encounter: Encounter) -> void:
 			EventBus.player_hurt.emit()
 			EventBus.message_shown.emit(_describe_failure(encounter))
 			EventBus.rule_violated.emit(data.id)
+
+
+func _send_away(encounter: Encounter) -> void:
+	var entity: Entity = encounter.entity
+	var has_failed: bool = encounter.outcome in [Encounter.Outcome.VIOLATED, Encounter.Outcome.ATTACKED]
+	if has_failed and not encounter.get_data().is_human():
+		entity.attack(get_tree().get_first_node_in_group(&"player") as Player)
+		return
+	if encounter.get_data().is_customer():
+		# Aliens answer exactly as a person would.
+		if encounter.last_action == Responses.SERVE:
+			entity.visual.reach()
+			entity.sounds.thank()
+		elif encounter.last_action == Responses.REFUSE:
+			entity.sounds.complain()
+		else:
+			entity.sounds.give_up()
+	entity.leave()
 
 
 func _describe_failure(encounter: Encounter) -> String:

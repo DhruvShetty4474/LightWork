@@ -13,7 +13,13 @@ enum Category { HUMAN, ABNORMALITY, GHOST, MONSTER, ALIEN }
 @export var abilities: Array[EntityAbility] = []
 @export var facts: Array[EntityFact] = []
 @export var variants: Array[EntityVariant] = []
-@export var lines: Array[String] = []
+
+@export_group("Sound")
+## Recordings in data/voices. One that suits the model is picked at random.
+@export var voices: Array[VoiceData] = []
+@export var loop_sound: AudioStream
+@export var alert_sound: AudioStream
+@export var attack_sound: AudioStream
 
 @export_group("Rule Book")
 @export_multiline var identify_text: String

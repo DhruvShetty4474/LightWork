@@ -2,6 +2,9 @@ class_name HUD
 extends CanvasLayer
 ## Displays shift state, prompts, messages and loose notes. Books live in BookUI.
 
+## Customers are voiced. Turn this on to show their words as well.
+@export var show_subtitles: bool = false
+
 var _fades: Dictionary[Label, Tween] = {}
 
 @onready var clock_label: Label = $Root/Clock
@@ -25,7 +28,7 @@ func _ready() -> void:
 	EventBus.money_changed.connect(func(_pay: int, _debt: int) -> void: _refresh_status())
 	EventBus.strikes_changed.connect(func(_count: int, _max: int) -> void: _refresh_status())
 	EventBus.prompt_changed.connect(func(text: String) -> void: prompt_label.text = text)
-	EventBus.subtitle_shown.connect(func(text: String) -> void: _show(subtitle_label, '"%s"' % text))
+	EventBus.subtitle_shown.connect(_on_subtitle_shown)
 	EventBus.message_shown.connect(func(text: String) -> void: _show(message_label, text))
 	EventBus.diary_updated.connect(func() -> void: _show(diary_label, "Diary updated  [Tab]"))
 	EventBus.player_hurt.connect(_on_player_hurt)
@@ -42,6 +45,11 @@ func _show(label: Label, text: String) -> void:
 	_fades[label] = create_tween()
 	_fades[label].tween_interval(4.0)
 	_fades[label].tween_property(label, "modulate:a", 0.0, 1.0)
+
+
+func _on_subtitle_shown(text: String) -> void:
+	if show_subtitles:
+		_show(subtitle_label, '"%s"' % text)
 
 
 func _refresh_status() -> void:

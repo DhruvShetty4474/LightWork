@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoiceData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/VoiceData.gd" id="v"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/reader_2416/well_its_about_time.wav" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/reader_2416/my_name_is_smith.wav" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/reader_2416/its_safe_enough.wav" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/reader_2416/thank_you.wav" id="4"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/reader_2416/what_is_it.wav" id="5"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/reader_2416/thats_it_is_it.wav" id="6"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/reader_2416/i_guess_its_all_up.wav" id="7"]
+
+[resource]
+script = ExtResource("v")
+bodies = Array[StringName]([&"customer_trucker"])
+greet = Array[AudioStream]([ExtResource("1"), ExtResource("2"), ExtResource("3")])
+thanks = Array[AudioStream]([ExtResource("4")])
+refused = Array[AudioStream]([ExtResource("5"), ExtResource("6")])
+gave_up = Array[AudioStream]([ExtResource("7")])

@@ -1,9 +1,13 @@
 [gd_resource type="Resource" script_class="CameraCheckRule" format=3 uid="uid://dw758fo0d8yy8"]
 
 [ext_resource type="Script" uid="uid://dhli8w5te71so" path="res://data/schema/house_rules/CameraCheckRule.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/the_hum_alert.wav" id="2"]
 
 [resource]
 script = ExtResource("1")
 id = &"camera_rounds"
 text = "Switch through the cameras at least once every hour. They like to be looked at."
 broken_message = "You didn't check the cameras this hour. It comes out of your pay."
+disturbance = &"cameras"
+disturbance_seconds = 9.0
+sound = ExtResource("2")

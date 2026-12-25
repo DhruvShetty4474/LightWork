@@ -4,6 +4,13 @@ extends AnimatableBody3D
 
 signal arrived
 
+const ATTACK_SECONDS: float = 0.9
+const ACCELERATION: float = 2.6
+## Radians per second.
+const TURN_SPEED: float = 5.0
+## How far ahead of itself it opens doors.
+const DOOR_REACH: float = 0.8
+
 var data: EntityData
 var behaviour: EntityBehaviour
 var abilities: Array[EntityAbility] = []
@@ -17,8 +24,11 @@ var _speed_scale: float = 1.0
 var _path: PackedVector3Array = []
 var _speed: float = 1.0
 var _is_leaving: bool = false
+var _pace: float = 0.0
+var _yaw: float = 0.0
 
 @onready var visual: EntityVisual = $Visual
+@onready var sounds: EntitySounds = $Sounds
 @onready var interactable: Interactable = $Interactable
 
 
@@ -32,6 +42,7 @@ func setup(planned: PlannedEncounter) -> void:
 
 func _ready() -> void:
 	visual.build(data.appearance)
+	sounds.setup(data, visual.body_name)
 	interactable.can_interact = false
 	interactable.interacted.connect(
 		func(_player: Node3D) -> void: EventBus.player_action.emit(Responses.SERVE, self)
@@ -41,14 +52,25 @@ func _ready() -> void:
 	)
 
 
-func _physics_process(delta: float) -> void:
+# Not in the physics step, so that it is as smooth as the screen allows.
+func _process(delta: float) -> void:
+	rotation.y = rotate_toward(rotation.y, _yaw, TURN_SPEED * delta)
 	if _path.is_empty():
+		_pace = 0.0
 		return
-	var step: float = _speed * _speed_scale * delta
+	var ahead: Vector3 = _path[0] - global_position
 	face(_path[0])
+	# Nobody walks sideways into a turn, or stops dead from full speed.
+	var facing: float = maxf((-global_basis.z).dot(ahead.normalized()), 0.15)
+	var top_speed: float = _speed * _speed_scale * facing
+	if _path.size() == 1:
+		top_speed = minf(top_speed, ahead.length() * 2.5 + 0.3)
+	_pace = top_speed if top_speed < _pace else move_toward(_pace, top_speed, ACCELERATION * delta)
+	visual.walk_speed = _pace
+	sounds.add_distance(_pace * delta)
 	for door: Node in get_tree().get_nodes_in_group(Door.GROUP):
-		(door as Door).open_for(global_position, _path[mini(2, _path.size() - 1)])
-	global_position = global_position.move_toward(_path[0], step)
+		(door as Door).open_for(global_position, global_position + ahead.limit_length(DOOR_REACH))
+	global_position = global_position.move_toward(_path[0], _pace * delta)
 	if global_position.distance_to(_path[0]) < 0.05:
 		_path.remove_at(0)
 		if _path.is_empty():
@@ -62,7 +84,7 @@ func _exit_tree() -> void:
 
 func appear(player: Player) -> void:
 	global_position = find_point(behaviour.spawn_group, player)
-	face(player.global_position)
+	face(player.global_position, true)
 	for ability: EntityAbility in abilities:
 		ability.start(self)
 	behaviour.enter(self)
@@ -76,6 +98,10 @@ func tick(player: Player, delta: float, dangerous: bool) -> void:
 		for ability: EntityAbility in abilities:
 			ability.tick(self, player, delta)
 	visual.set_lit(player.is_shining_on(self))
+	visual.is_dangerous = dangerous
+	visual.is_talking = sounds.voice.playing
+	visual.look_point = player.camera.global_position
+	sounds.tick(delta, dangerous)
 
 
 func leave() -> void:
@@ -83,6 +109,24 @@ func leave() -> void:
 		_is_leaving = true
 		_stop_abilities()
 		behaviour.leave(self)
+
+
+## It got the player: a scream, its face right in front of theirs, then nothing.
+func attack(player: Player) -> void:
+	_is_leaving = true
+	set_waiting(false)
+	stop()
+	_stop_abilities()
+	sounds.attack()
+	if not visual.has_body():
+		queue_free()
+		return
+	set_visibility(true, true)
+	_loom(0.0, player)
+	visual.begin_attack()
+	var tween: Tween = create_tween()
+	tween.tween_method(_loom.bind(player), 0.0, 1.0, ATTACK_SECONDS)
+	tween.tween_callback(queue_free)
 
 
 func fade_out() -> void:
@@ -113,10 +157,13 @@ func teleport(point: Vector3) -> void:
 	global_position = point
 
 
-func face(point: Vector3) -> void:
-	var flat: Vector3 = Vector3(point.x, global_position.y, point.z)
-	if global_position.distance_squared_to(flat) > 0.001:
-		look_at(flat)
+## Turns toward a point, or is suddenly facing it.
+func face(point: Vector3, at_once: bool = false) -> void:
+	var to: Vector3 = point - global_position
+	if Vector2(to.x, to.z).length_squared() > 0.001:
+		_yaw = atan2(-to.x, -to.z)
+	if at_once:
+		rotation.y = _yaw
 
 
 ## A random marker from the group. Given a player, prefers one they can't see.
@@ -142,11 +189,22 @@ func set_visibility(to_eye: bool, to_camera: bool) -> void:
 	visible_to_eye = to_eye
 	visible_to_camera = to_camera
 	visual.set_visibility(to_eye, to_camera)
+	var monitor: Node3D = get_tree().get_first_node_in_group(&"cctv_monitor") as Node3D
+	if not to_eye and monitor != null:
+		sounds.play_from(monitor)
 
 
 func set_waiting(waiting: bool) -> void:
 	is_waiting = waiting
 	interactable.can_interact = waiting
+
+
+## Keeps its face in front of the player's, closing in.
+func _loom(progress: float, player: Player) -> void:
+	var eye: Vector3 = player.camera.global_position
+	var ahead: Vector3 = -player.camera.global_basis.z
+	face(global_position + Vector3(-ahead.x, 0.0, -ahead.z), true)
+	global_position += eye + ahead * lerpf(0.95, 0.5, ease(progress, 0.3)) - visual.get_face()
 
 
 func _stop_abilities() -> void:

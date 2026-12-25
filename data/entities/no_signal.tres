@@ -7,6 +7,21 @@
 [ext_resource type="Script" uid="uid://bi3excqa3eybt" path="res://data/schema/EntityData.gd" id="d"]
 [ext_resource type="Script" uid="uid://fdcl218d3iej" path="res://data/schema/EntityFact.gd" id="f"]
 [ext_resource type="Script" uid="uid://cpvks7krv5npd" path="res://data/schema/EntityVariant.gd" id="v"]
+[ext_resource type="PackedScene" path="res://assets/models/entities/customer_man.glb" id="body_customer_man"]
+[ext_resource type="PackedScene" path="res://assets/models/entities/customer_woman.glb" id="body_customer_woman"]
+[ext_resource type="PackedScene" path="res://assets/models/entities/customer_trucker.glb" id="body_customer_trucker"]
+[ext_resource type="PackedScene" path="res://assets/models/entities/customer_hood.glb" id="body_customer_hood"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/no_signal_attack.wav" id="snd_attack"]
+[ext_resource type="Script" path="res://data/schema/VoiceData.gd" id="voice"]
+[ext_resource type="Resource" path="res://data/voices/reader_118.tres" id="v_reader_118"]
+[ext_resource type="Resource" path="res://data/voices/reader_4441.tres" id="v_reader_4441"]
+[ext_resource type="Resource" path="res://data/voices/reader_2416.tres" id="v_reader_2416"]
+[ext_resource type="Resource" path="res://data/voices/reader_1867.tres" id="v_reader_1867"]
+[ext_resource type="Resource" path="res://data/voices/reader_83.tres" id="v_reader_83"]
+[ext_resource type="Resource" path="res://data/voices/reader_4214.tres" id="v_reader_4214"]
+[ext_resource type="Resource" path="res://data/voices/reader_5678.tres" id="v_reader_5678"]
+[ext_resource type="Resource" path="res://data/voices/reader_1578.tres" id="v_reader_1578"]
+[ext_resource type="Resource" path="res://data/voices/reader_4195.tres" id="v_reader_4195"]
 
 [sub_resource type="Resource" id="ab0"]
 script = ExtResource("ab_vis")
@@ -14,12 +29,14 @@ visible_to_camera = false
 
 [sub_resource type="Resource" id="look"]
 script = ExtResource("a")
+bodies = Array[PackedScene]([ExtResource("body_customer_man"), ExtResource("body_customer_woman"), ExtResource("body_customer_trucker"), ExtResource("body_customer_hood")])
+step_pitch = 1.0
 random_clothes = true
 
 [sub_resource type="Resource" id="beh"]
 script = ExtResource("b")
 spawn_group = &"spawn_customer"
-speed = 1.7
+speed = 1.35
 
 [sub_resource type="Resource" id="f0"]
 script = ExtResource("f")
@@ -77,8 +94,9 @@ behaviour = SubResource("beh")
 abilities = Array[ExtResource("base")]([SubResource("ab0")])
 facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResource("f2"), SubResource("f3"), SubResource("f4")])
 variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
-lines = Array[String](["Pack of the menthols.", "You can see me, right?", "Long shift?", "Just these, thanks."])
 identify_text = "Check the SHOP camera while a customer waits. If the monitor shows nobody, believe the monitor."
 consequence_text = "You will stop showing up on the cameras too."
 max_encounters = 3
 patience = 25.0
+attack_sound = ExtResource("snd_attack")
+voices = Array[ExtResource("voice")]([ExtResource("v_reader_118"), ExtResource("v_reader_4441"), ExtResource("v_reader_2416"), ExtResource("v_reader_1867"), ExtResource("v_reader_83"), ExtResource("v_reader_4214"), ExtResource("v_reader_5678"), ExtResource("v_reader_1578"), ExtResource("v_reader_4195")])

@@ -8,6 +8,12 @@
 [ext_resource type="Script" uid="uid://bi3excqa3eybt" path="res://data/schema/EntityData.gd" id="d"]
 [ext_resource type="Script" uid="uid://fdcl218d3iej" path="res://data/schema/EntityFact.gd" id="f"]
 [ext_resource type="Script" uid="uid://cpvks7krv5npd" path="res://data/schema/EntityVariant.gd" id="v"]
+[ext_resource type="PackedScene" path="res://assets/models/entities/dead_channel.glb" id="body_dead_channel"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/dead_channel_loop.wav" id="snd_loop"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/dead_channel_alert.wav" id="snd_alert"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/dead_channel_attack.wav" id="snd_attack"]
+[ext_resource type="Script" path="res://data/schema/VoiceData.gd" id="voice"]
+[ext_resource type="Resource" path="res://data/voices/dead_channel.tres" id="v_dead_channel"]
 
 [sub_resource type="Resource" id="ab0"]
 script = ExtResource("ab_dist")
@@ -19,11 +25,16 @@ visible_to_eye = false
 
 [sub_resource type="Resource" id="look"]
 script = ExtResource("a")
+bodies = Array[PackedScene]([ExtResource("body_dead_channel")])
+idle_clips = Array[StringName]([&"idle_drunk"])
+walk_clips = Array[StringName]([&"mummy"])
+jerk_rate = 7.0
 height = 1.9
-body_color = Color(0.75, 0.75, 0.78, 1)
-skin_color = Color(0.9, 0.9, 0.9, 1)
-eye_color = Color(1, 1, 1, 1)
-eyes_glow = true
+static_amount = 0.55
+light_color = Color(0.8, 0.85, 1, 1)
+light_energy = 1.6
+light_range = 4.5
+light_flicker = 0.9
 
 [sub_resource type="Resource" id="beh"]
 script = ExtResource("b")
@@ -87,3 +98,7 @@ variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
 identify_text = "If the cameras fill with static, look for the one who stands inside it."
 consequence_text = "If you let it broadcast, everyone will have seen your face."
 patience = 45.0
+loop_sound = ExtResource("snd_loop")
+alert_sound = ExtResource("snd_alert")
+attack_sound = ExtResource("snd_attack")
+voices = Array[ExtResource("voice")]([ExtResource("v_dead_channel")])

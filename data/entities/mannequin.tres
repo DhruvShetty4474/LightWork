@@ -6,13 +6,20 @@
 [ext_resource type="Script" uid="uid://bi3excqa3eybt" path="res://data/schema/EntityData.gd" id="d"]
 [ext_resource type="Script" uid="uid://fdcl218d3iej" path="res://data/schema/EntityFact.gd" id="f"]
 [ext_resource type="Script" uid="uid://cpvks7krv5npd" path="res://data/schema/EntityVariant.gd" id="v"]
+[ext_resource type="PackedScene" path="res://assets/models/entities/mannequin.glb" id="body_mannequin"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/mannequin_loop.wav" id="snd_loop"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/mannequin_alert.wav" id="snd_alert"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/mannequin_attack.wav" id="snd_attack"]
 
 [sub_resource type="Resource" id="look"]
 script = ExtResource("a")
+bodies = Array[PackedScene]([ExtResource("body_mannequin")])
+motion = 1
 height = 1.85
-body_color = Color(0.7, 0.68, 0.62, 1)
-skin_color = Color(0.8, 0.78, 0.72, 1)
-features = Array[StringName]([&"no_face"])
+light_color = Color(0.9, 0.25, 0.15, 1)
+light_energy = 0.45
+light_range = 2.5
+light_flicker = 0.05
 
 [sub_resource type="Resource" id="beh"]
 script = ExtResource("b")
@@ -70,3 +77,6 @@ identify_text = "This store does not own a mannequin. If you see one, it moves w
 consequence_text = "If it reaches you, it will need your place in the window."
 danger_delay = 5.0
 patience = 60.0
+loop_sound = ExtResource("snd_loop")
+alert_sound = ExtResource("snd_alert")
+attack_sound = ExtResource("snd_attack")

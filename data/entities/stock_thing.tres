@@ -6,18 +6,28 @@
 [ext_resource type="Script" uid="uid://bi3excqa3eybt" path="res://data/schema/EntityData.gd" id="d"]
 [ext_resource type="Script" uid="uid://fdcl218d3iej" path="res://data/schema/EntityFact.gd" id="f"]
 [ext_resource type="Script" uid="uid://cpvks7krv5npd" path="res://data/schema/EntityVariant.gd" id="v"]
+[ext_resource type="PackedScene" path="res://assets/models/entities/stock_thing.glb" id="body_stock_thing"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/stock_thing_loop.wav" id="snd_loop"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/stock_thing_alert.wav" id="snd_alert"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/stock_thing_attack.wav" id="snd_attack"]
+[ext_resource type="Script" path="res://data/schema/VoiceData.gd" id="voice"]
+[ext_resource type="Resource" path="res://data/voices/stock_thing.tres" id="v_stock_thing"]
 
 [sub_resource type="Resource" id="look"]
 script = ExtResource("a")
-shape = 3
-height = 2.3
-body_color = Color(0.26, 0.22, 0.18, 1)
-skin_color = Color(0.4, 0.33, 0.28, 1)
-eye_color = Color(0.9, 0.15, 0.1, 1)
-eyes_glow = true
+bodies = Array[PackedScene]([ExtResource("body_stock_thing")])
+idle_clips = Array[StringName]([&"idle_drunk"])
+walk_clips = Array[StringName]([&"walk_old"])
+step_pitch = 0.4
+height = 2.2
+light_color = Color(1, 0.12, 0.05, 1)
+light_energy = 1.2
+light_range = 4.5
+light_flicker = 0.2
 
 [sub_resource type="Resource" id="beh"]
 script = ExtResource("b")
+pause_seconds = 3.0
 hunt_speed = 1.6
 wander_group = &"spawn_storage"
 spawn_group = &"spawn_storage"
@@ -80,3 +90,7 @@ identify_text = "Deliveries do not come at night. If something large comes out o
 consequence_text = "It will put you away with the rest of the stock."
 danger_delay = 7.0
 patience = 55.0
+loop_sound = ExtResource("snd_loop")
+alert_sound = ExtResource("snd_alert")
+attack_sound = ExtResource("snd_attack")
+voices = Array[ExtResource("voice")]([ExtResource("v_stock_thing")])

@@ -7,20 +7,37 @@
 [ext_resource type="Script" uid="uid://bi3excqa3eybt" path="res://data/schema/EntityData.gd" id="d"]
 [ext_resource type="Script" uid="uid://fdcl218d3iej" path="res://data/schema/EntityFact.gd" id="f"]
 [ext_resource type="Script" uid="uid://cpvks7krv5npd" path="res://data/schema/EntityVariant.gd" id="v"]
+[ext_resource type="PackedScene" path="res://assets/models/entities/last_clerk.glb" id="body_last_clerk"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/last_clerk_loop.wav" id="snd_loop"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/last_clerk_alert.wav" id="snd_alert"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/last_clerk_attack.wav" id="snd_attack"]
+[ext_resource type="Script" path="res://data/schema/VoiceData.gd" id="voice"]
+[ext_resource type="Resource" path="res://data/voices/last_clerk.tres" id="v_last_clerk"]
 
 [sub_resource type="Resource" id="ab0"]
 script = ExtResource("ab_tele")
 
 [sub_resource type="Resource" id="look"]
 script = ExtResource("a")
-body_color = Color(0.45, 0.55, 0.6, 1)
-skin_color = Color(0.65, 0.75, 0.78, 1)
-alpha = 0.5
-glides = true
-features = Array[StringName]([&"apron", &"tilted_head"])
+bodies = Array[PackedScene]([ExtResource("body_last_clerk")])
+idle_clips = Array[StringName]([&"idle_bus"])
+walk_clips = Array[StringName]([&"limp"])
+jerk_rate = 12.0
+ignores_player = true
+step_pitch = 0.6
+alpha = 0.62
+head_tilt = 0.4
+light_color = Color(0.45, 0.8, 0.85, 1)
+light_energy = 0.7
+light_range = 3.5
+light_flicker = 0.25
 
 [sub_resource type="Resource" id="beh"]
 script = ExtResource("b")
+wander_group = &"haunt_route"
+repeats_route = true
+pause_seconds = 2.5
+stare_seconds = 2.0
 hunt_speed = 1.7
 speed = 0.8
 
@@ -80,3 +97,7 @@ variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
 identify_text = "If you see someone in our uniform, remember that you work alone."
 consequence_text = "They have been waiting a long time for a replacement."
 danger_delay = 9.0
+loop_sound = ExtResource("snd_loop")
+alert_sound = ExtResource("snd_alert")
+attack_sound = ExtResource("snd_attack")
+voices = Array[ExtResource("voice")]([ExtResource("v_last_clerk")])

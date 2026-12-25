@@ -6,19 +6,30 @@
 [ext_resource type="Script" uid="uid://bi3excqa3eybt" path="res://data/schema/EntityData.gd" id="d"]
 [ext_resource type="Script" uid="uid://fdcl218d3iej" path="res://data/schema/EntityFact.gd" id="f"]
 [ext_resource type="Script" uid="uid://cpvks7krv5npd" path="res://data/schema/EntityVariant.gd" id="v"]
+[ext_resource type="PackedScene" path="res://assets/models/entities/shelf_crawler.glb" id="body_shelf_crawler"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/shelf_crawler_loop.wav" id="snd_loop"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/shelf_crawler_alert.wav" id="snd_alert"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/shelf_crawler_attack.wav" id="snd_attack"]
+[ext_resource type="Script" path="res://data/schema/VoiceData.gd" id="voice"]
+[ext_resource type="Resource" path="res://data/voices/shelf_crawler.tres" id="v_shelf_crawler"]
 
 [sub_resource type="Resource" id="look"]
 script = ExtResource("a")
-shape = 2
+bodies = Array[PackedScene]([ExtResource("body_shelf_crawler")])
+motion = 3
+jerk_rate = 16.0
 height = 0.75
-body_color = Color(0.22, 0.13, 0.12, 1)
-skin_color = Color(0.35, 0.2, 0.18, 1)
-eye_color = Color(1, 0.7, 0.2, 1)
-eyes_glow = true
+light_color = Color(1, 0.45, 0.1, 1)
+light_energy = 1.0
+light_range = 3.0
+light_flicker = 0.5
 
 [sub_resource type="Resource" id="beh"]
 script = ExtResource("b")
-hunt_speed = 2.6
+pause_seconds = 1.5
+rush_seconds = 1.4
+rest_seconds = 0.5
+hunt_speed = 3.5
 speed = 1.8
 
 [sub_resource type="Resource" id="f0"]
@@ -76,3 +87,7 @@ variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
 identify_text = "Something lives under the bottom shelves. You will see its eyes first."
 consequence_text = "It eats from the feet up."
 danger_delay = 6.0
+loop_sound = ExtResource("snd_loop")
+alert_sound = ExtResource("snd_alert")
+attack_sound = ExtResource("snd_attack")
+voices = Array[ExtResource("voice")]([ExtResource("v_shelf_crawler")])

@@ -51,9 +51,24 @@ func find_path(from: Vector3, to: Vector3) -> PackedVector3Array:
 	if not is_built:
 		return result
 	var points: PackedVector2Array = _grid.get_point_path(_nearest_cell(from), _nearest_cell(to))
-	for i: int in range(1, points.size()):
-		result.append(Vector3(points[i].x, 0.0, points[i].y))
+	# Cut the corners off the grid, so that nobody walks in zigzags.
+	var here: int = 0
+	while here < points.size() - 1:
+		var next: int = points.size() - 1
+		while next > here + 1 and not _is_clear(points[here], points[next]):
+			next -= 1
+		result.append(Vector3(points[next].x, 0.0, points[next].y))
+		here = next
 	return result
+
+
+func _is_clear(from: Vector2, to: Vector2) -> bool:
+	var steps: int = ceili(from.distance_to(to) / (CELL * 0.25))
+	for i: int in steps + 1:
+		var point: Vector2 = from.lerp(to, float(i) / steps)
+		if _grid.is_point_solid(Vector2i(((point - area.position) / CELL).floor())):
+			return false
+	return true
 
 
 func _nearest_cell(point: Vector3) -> Vector2i:

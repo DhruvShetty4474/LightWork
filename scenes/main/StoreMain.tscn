@@ -19,6 +19,9 @@
 [ext_resource type="Script" path="res://scripts/states/EncounterDirector.gd" id="director"]
 [ext_resource type="Script" path="res://scenes/npcs/NavGrid.gd" id="nav"]
 [ext_resource type="PackedScene" path="res://scenes/ui/BookUI.tscn" id="book"]
+[ext_resource type="Script" path="res://scripts/components/OccupiedZone.gd" id="zone"]
+[ext_resource type="Script" path="res://scripts/components/RuleConsequences.gd" id="consequences"]
+[ext_resource type="AudioStream" path="res://assets/audio/door.wav" id="slam"]
 [ext_resource type="PackedScene" path="res://scenes/cctv/CCTVCamera.tscn" id="cam"]
 [ext_resource type="PackedScene" path="res://scenes/cctv/CCTVMonitor.tscn" id="mon"]
 [ext_resource type="Script" path="res://scenes/main/Forest.gd" id="forest"]
@@ -3186,28 +3189,27 @@ transform = Transform3D(0.83205, 0.288924, -0.473514, 0, 0.853639, 0.520865, 0.5
 light_color = Color(0.45, 0.58, 0.85, 1)
 light_energy = 0.65
 shadow_enabled = true
-directional_shadow_max_distance = 45.0
+directional_shadow_max_distance = 32.0
+directional_shadow_mode = 0
 
 [node name="ShopCounter" type="OmniLight3D" parent="Lights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 2.7, -2.2)
 light_color = Color(0.92, 1, 0.97, 1)
 light_energy = 1.3
-shadow_enabled = true
-omni_range = 6
+omni_range = 4.8
 
 [node name="ShopDoor" type="OmniLight3D" parent="Lights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 2.7, -1.6)
 light_color = Color(0.92, 1, 0.97, 1)
 light_energy = 1.2
-shadow_enabled = true
-omni_range = 6
+omni_range = 4.8
 
 [node name="ShopRear" type="OmniLight3D" parent="Lights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 2.7, -5.4)
 light_color = Color(0.92, 1, 0.97, 1)
-light_energy = 1.1
+light_energy = 1.5
 shadow_enabled = true
-omni_range = 6
+omni_range = 8.5
 
 [node name="ShopRight" type="OmniLight3D" parent="Lights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 2.7, -3.2)
@@ -3260,8 +3262,7 @@ mesh = SubResource("unit_box")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.8, -10)
 light_color = Color(1, 0.85, 0.65, 1)
 light_energy = 0.45
-shadow_enabled = true
-omni_range = 4
+omni_range = 3.2
 
 [node name="HallBulb" type="MeshInstance3D" parent="Lights"]
 transform = Transform3D(0.24, 0, 0, 0, 0.1, 0, 0, 0, 0.24, -2.5, 2.95, -10)
@@ -3308,8 +3309,7 @@ mesh = SubResource("unit_box")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 2.8, -11.3)
 light_color = Color(1, 0.8, 0.55, 1)
 light_energy = 0.45
-shadow_enabled = true
-omni_range = 4.5
+omni_range = 3.6
 
 [node name="StorageRearBulb" type="MeshInstance3D" parent="Lights"]
 transform = Transform3D(0.24, 0, 0, 0, 0.1, 0, 0, 0, 0.24, 5.6, 2.95, -11.3)
@@ -3332,7 +3332,6 @@ mesh = SubResource("unit_box")
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -1.2, 4.5, 10.5)
 light_color = Color(0.92, 1, 0.97, 1)
 light_energy = 6
-shadow_enabled = true
 spot_range = 10
 spot_angle = 66
 
@@ -3340,7 +3339,6 @@ spot_angle = 66
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 3.2, 4.5, 10.5)
 light_color = Color(0.92, 1, 0.97, 1)
 light_energy = 6
-shadow_enabled = true
 spot_range = 10
 spot_angle = 66
 
@@ -3374,7 +3372,6 @@ omni_range = 6
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 2.8, -13.8)
 light_color = Color(1, 0.65, 0.3, 1)
 light_energy = 2.2
-shadow_enabled = true
 omni_range = 10
 
 [node name="RearLampBulb" type="MeshInstance3D" parent="Lights"]
@@ -3421,7 +3418,7 @@ camera_index = 1
 camera_label = "SHOP"
 
 [node name="Cam2" parent="CCTV" instance=ExtResource("cam")]
-transform = Transform3D(-0.358979, -0.362737, 0.859974, 0, 0.921389, 0.388642, -0.933346, 0.139514, -0.330759, 7.6, 2.75, -12.6)
+transform = Transform3D(0.237453, 0.393099, -0.888307, 0, 0.914461, 0.404673, 0.971399, -0.0960909, 0.217142, -1.1, 2.75, -10.2)
 camera_index = 2
 camera_label = "STORAGE"
 
@@ -3434,6 +3431,16 @@ camera_label = "PUMPS"
 transform = Transform3D(0.516493, 0.245318, -0.820399, 0, 0.958084, 0.286488, 0.856291, -0.147969, 0.494844, -4.8, 2.8, -13.7)
 camera_index = 4
 camera_label = "BEHIND STORE"
+
+[node name="Cam5" parent="CCTV" instance=ExtResource("cam")]
+transform = Transform3D(-0.363851, 0.278164, -0.888953, 0, 0.954368, 0.298633, 0.931457, 0.108658, -0.347247, -4.6, 2.75, -6.5)
+camera_index = 5
+camera_label = "AISLES"
+
+[node name="Cam6" parent="CCTV" instance=ExtResource("cam")]
+transform = Transform3D(0.984511, -0.093863, 0.148081, 0, 0.844617, 0.535371, -0.175324, -0.527079, 0.831534, -1.95, 2.75, -7.35)
+camera_index = 6
+camera_label = "HALL"
 
 [node name="Monitor" parent="CCTV" instance=ExtResource("mon")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3.18, 1, -3.05)
@@ -3472,6 +3479,8 @@ shape = SubResource("counter_zone")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15, 1, -11.5)
 collision_layer = 0
 collision_mask = 2
+script = ExtResource("zone")
+slam_sound = ExtResource("slam")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Zones/StorageZone"]
 shape = SubResource("storage_zone")
@@ -3506,13 +3515,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -1.3)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -11)
 
 [node name="spawn_storage_2" type="Marker3D" parent="SpawnPoints" groups=["spawn_storage"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, -11.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0, -11.1)
 
 [node name="spawn_window_1" type="Marker3D" parent="SpawnPoints" groups=["spawn_window"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, 0.58)
 
 [node name="spawn_window_2" type="Marker3D" parent="SpawnPoints" groups=["spawn_window"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0, 0.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 0.58)
 
 [node name="spawn_haunt_1" type="Marker3D" parent="SpawnPoints" groups=["spawn_haunt"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, -2)
@@ -3525,6 +3534,33 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, -3.4)
 
 [node name="spawn_haunt_4" type="Marker3D" parent="SpawnPoints" groups=["spawn_haunt"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0, -5.2)
+
+[node name="browse_1" type="Marker3D" parent="SpawnPoints" groups=["browse_spot"]]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.3, 0, -1.1)
+
+[node name="browse_2" type="Marker3D" parent="SpawnPoints" groups=["browse_spot"]]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.0, 0, -5)
+
+[node name="browse_3" type="Marker3D" parent="SpawnPoints" groups=["browse_spot"]]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.4, 0, -3)
+
+[node name="browse_4" type="Marker3D" parent="SpawnPoints" groups=["browse_spot"]]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.8, 0, -4)
+
+[node name="haunt_route_1" type="Marker3D" parent="SpawnPoints" groups=["haunt_route"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 0, -2.6)
+
+[node name="haunt_route_2" type="Marker3D" parent="SpawnPoints" groups=["haunt_route"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, -1.6)
+
+[node name="haunt_route_3" type="Marker3D" parent="SpawnPoints" groups=["haunt_route"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, -5.6)
+
+[node name="haunt_route_4" type="Marker3D" parent="SpawnPoints" groups=["haunt_route"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, -5.4)
+
+[node name="spawn_tenant_1" type="Marker3D" parent="SpawnPoints" groups=["spawn_tenant"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, -11)
 
 [node name="NavGrid" type="Node3D" parent="."]
 script = ExtResource("nav")
@@ -3544,3 +3580,7 @@ mouse_filter = 2
 [node name="HUD" parent="." instance=ExtResource("hud")]
 
 [node name="BookUI" parent="." instance=ExtResource("book")]
+
+[node name="RuleConsequences" type="AudioStreamPlayer" parent="."]
+script = ExtResource("consequences")
+volume_db = -4.0

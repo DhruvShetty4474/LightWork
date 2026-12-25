@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EntityAppearance" format=3]
+
+[ext_resource type="Script" path="res://data/schema/EntityAppearance.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/entities/customer_man.glb" id="2"]
+
+[resource]
+script = ExtResource("1")
+bodies = Array[PackedScene]([ExtResource("2")])
+idle_clips = Array[StringName]([&"idle_bus"])
+random_clothes = true

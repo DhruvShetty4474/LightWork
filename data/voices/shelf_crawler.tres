@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="VoiceData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/VoiceData.gd" id="v"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/shelf_crawler/sound_389615.wav" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/shelf_crawler/sound_389617.wav" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/shelf_crawler/sound_389638.wav" id="3"]
+
+[resource]
+script = ExtResource("v")
+greet = Array[AudioStream]([ExtResource("1"), ExtResource("2"), ExtResource("3")])

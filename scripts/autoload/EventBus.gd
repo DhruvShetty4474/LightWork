@@ -22,6 +22,8 @@ signal player_action(action: StringName, target: Node)
 ## The action achieved nothing: no entity was asking for it.
 signal action_wasted(action: StringName)
 signal player_hurt
+signal house_rule_broken(rule: HouseRule)
+signal zone_occupied(rule: ForbiddenZoneRule, is_occupied: bool)
 signal disturbance_changed(kind: StringName, is_active: bool)
 
 # Entities

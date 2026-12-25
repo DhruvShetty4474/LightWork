@@ -19,6 +19,8 @@ var entity: Entity
 var outcome: Outcome = Outcome.NONE
 var is_noticed: bool = false
 var is_dangerous: bool = false
+## The instant response that ended it, if one did.
+var last_action: StringName = &""
 
 var _player: Player
 var _monitor: CCTVMonitor
@@ -58,6 +60,7 @@ func tick(delta: float) -> void:
 func handle_action(action: StringName, target: Node) -> bool:
 	if outcome != Outcome.NONE or not is_noticed or (target != null and target != entity):
 		return false
+	last_action = action
 	if action == planned.variant.correct:
 		_finish(Outcome.HANDLED)
 		return true

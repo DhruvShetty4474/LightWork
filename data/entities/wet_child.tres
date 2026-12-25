@@ -7,6 +7,12 @@
 [ext_resource type="Script" uid="uid://bi3excqa3eybt" path="res://data/schema/EntityData.gd" id="d"]
 [ext_resource type="Script" uid="uid://fdcl218d3iej" path="res://data/schema/EntityFact.gd" id="f"]
 [ext_resource type="Script" uid="uid://cpvks7krv5npd" path="res://data/schema/EntityVariant.gd" id="v"]
+[ext_resource type="PackedScene" path="res://assets/models/entities/wet_child.glb" id="body_wet_child"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/wet_child_loop.wav" id="snd_loop"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/wet_child_alert.wav" id="snd_alert"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/wet_child_attack.wav" id="snd_attack"]
+[ext_resource type="Script" path="res://data/schema/VoiceData.gd" id="voice"]
+[ext_resource type="Resource" path="res://data/voices/wet_child.tres" id="v_wet_child"]
 
 [sub_resource type="Resource" id="ab0"]
 script = ExtResource("ab_dist")
@@ -14,15 +20,25 @@ kind = &"slow"
 
 [sub_resource type="Resource" id="look"]
 script = ExtResource("a")
+bodies = Array[PackedScene]([ExtResource("body_wet_child")])
+idle_clips = Array[StringName]([&"idle_bus"])
+walk_clips = Array[StringName]([&"limp"])
+jerk_rate = 9.0
+walks_backwards = true
 height = 1.1
-body_color = Color(0.35, 0.45, 0.5, 1)
-skin_color = Color(0.6, 0.7, 0.72, 1)
-alpha = 0.7
-features = Array[StringName]([&"long_hair"])
+alpha = 0.88
+light_color = Color(0.3, 0.6, 0.75, 1)
+light_energy = 0.8
+light_range = 3.0
+light_flicker = 0.15
 
 [sub_resource type="Resource" id="beh"]
 script = ExtResource("b")
-hunt_speed = 2.0
+pause_seconds = 5.0
+stare_seconds = 1.5
+rush_seconds = 1.0
+rest_seconds = 0.7
+hunt_speed = 3.4
 speed = 1.0
 
 [sub_resource type="Resource" id="f0"]
@@ -80,3 +96,7 @@ facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResour
 variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
 identify_text = "There are no children here after midnight, whatever you see."
 consequence_text = "It will hold your hand, and it will not let go."
+loop_sound = ExtResource("snd_loop")
+alert_sound = ExtResource("snd_alert")
+attack_sound = ExtResource("snd_attack")
+voices = Array[ExtResource("voice")]([ExtResource("v_wet_child")])

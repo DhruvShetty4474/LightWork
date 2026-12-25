@@ -13,6 +13,8 @@ extends CharacterBody3D
 @export var mouse_sensitivity: float = 0.0022
 @export var bob_frequency: float = 2.4
 @export var bob_amplitude: float = 0.04
+## What the security cameras see.
+@export var body_look: EntityAppearance
 
 var _bob_time: float = 0.0
 var _is_reading: bool = false
@@ -23,18 +25,24 @@ var _last_step: int = 0
 var _prompt: String = ""
 var _stamina: float = 1.0
 var _exhausted: bool = false
+var _last_position: Vector3 = Vector3.ZERO
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
 @onready var flashlight: SpotLight3D = $Head/Camera3D/Flashlight
 @onready var ray: RayCast3D = $Head/Camera3D/InteractRay
 @onready var footstep: AudioStreamPlayer = $Footstep
+@onready var body: EntityVisual = $Body
+@onready var _head_height: float = head.position.y
 
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_flashlight_energy = flashlight.light_energy
 	camera.cull_mask &= ~EntityVisual.LAYER_CAMERA_ONLY
+	body.build(body_look)
+	body.set_visibility(false, true)
+	_last_position = global_position
 	EventBus.note_opened.connect(func(_note: RuleNoteData) -> void: _is_reading = true)
 	EventBus.rule_book_opened.connect(func() -> void: _is_reading = true)
 	EventBus.diary_opened.connect(func() -> void: _is_reading = true)
@@ -60,7 +68,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		(EventBus.reading_closed if _is_reading else EventBus.diary_opened).emit()
 
 
+# Movement happens in physics steps. The view glides between them, or it would judder.
+func _process(delta: float) -> void:
+	var behind: Vector3 = _last_position.lerp(global_position, Engine.get_physics_interpolation_fraction())
+	# A jump this big was a teleport.
+	if behind.distance_squared_to(global_position) > 1.0:
+		behind = global_position
+	head.global_position = behind + Vector3.UP * _head_height
+	_update_headbob(delta)
+	body.is_walking = is_moving()
+	body.walk_speed = Vector2(velocity.x, velocity.z).length()
+
+
 func _physics_process(delta: float) -> void:
+	_last_position = global_position
 	var input: Vector2 = Vector2.ZERO
 	if not _is_reading:
 		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -73,7 +94,6 @@ func _physics_process(delta: float) -> void:
 	elif Input.is_action_just_pressed("jump") and not _is_reading:
 		velocity.y = jump_velocity
 	move_and_slide()
-	_update_headbob(delta)
 	_update_prompt()
 	if _flashlight_failing:
 		flashlight.light_energy = _flashlight_energy * randf_range(0.0, 0.5)

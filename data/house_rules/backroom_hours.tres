@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ForbiddenZoneRule" format=3 uid="uid://dkp60qo6sid6g"]
 
 [ext_resource type="Script" uid="uid://hjrbp6rmiwwi" path="res://data/schema/house_rules/ForbiddenZoneRule.gd" id="1"]
+[ext_resource type="Resource" path="res://data/storage_tenant.tres" id="2"]
 
 [resource]
 script = ExtResource("1")
@@ -8,3 +9,4 @@ id = &"backroom_hours"
 text = "Do not be in the storage room between {from} and {to}. It is in use."
 is_strike = true
 broken_message = "The storage room is in use. You were told."
+occupant = ExtResource("2")

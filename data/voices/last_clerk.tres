@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VoiceData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/VoiceData.gd" id="v"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/last_clerk/why_dont_we_begin.wav" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/last_clerk/please_im_trying_to_help_you.wav" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/last_clerk/tell_me_why_you_are_here.wav" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/last_clerk/all_i_can_see_is_the_end.wav" id="4"]
+
+[resource]
+script = ExtResource("v")
+greet = Array[AudioStream]([ExtResource("1"), ExtResource("2"), ExtResource("3"), ExtResource("4")])

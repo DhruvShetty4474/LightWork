@@ -7,6 +7,12 @@
 [ext_resource type="Script" uid="uid://bi3excqa3eybt" path="res://data/schema/EntityData.gd" id="d"]
 [ext_resource type="Script" uid="uid://fdcl218d3iej" path="res://data/schema/EntityFact.gd" id="f"]
 [ext_resource type="Script" uid="uid://cpvks7krv5npd" path="res://data/schema/EntityVariant.gd" id="v"]
+[ext_resource type="PackedScene" path="res://assets/models/entities/long_arm.glb" id="body_long_arm"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/long_arm_loop.wav" id="snd_loop"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/long_arm_alert.wav" id="snd_alert"]
+[ext_resource type="AudioStream" path="res://assets/audio/entities/long_arm_attack.wav" id="snd_attack"]
+[ext_resource type="Script" path="res://data/schema/VoiceData.gd" id="voice"]
+[ext_resource type="Resource" path="res://data/voices/long_arm.tres" id="v_long_arm"]
 
 [sub_resource type="Resource" id="ab0"]
 script = ExtResource("ab_tele")
@@ -14,12 +20,15 @@ interval = 9.0
 
 [sub_resource type="Resource" id="look"]
 script = ExtResource("a")
-height = 2.7
-body_color = Color(0.1, 0.1, 0.11, 1)
-skin_color = Color(0.55, 0.5, 0.48, 1)
-eye_color = Color(0.95, 0.95, 0.9, 1)
-eyes_glow = true
-features = Array[StringName]([&"long_arms", &"wide_smile"])
+bodies = Array[PackedScene]([ExtResource("body_long_arm")])
+idle_clips = Array[StringName]([&"idle_ghost"])
+walk_clips = Array[StringName]([&"zombie"])
+step_pitch = 0.45
+height = 2.6
+light_color = Color(0.85, 0.8, 0.6, 1)
+light_energy = 0.55
+light_range = 3.5
+light_flicker = 0.1
 
 [sub_resource type="Resource" id="beh"]
 script = ExtResource("b")
@@ -84,3 +93,7 @@ identify_text = "If something stands taller than the shelves, it is not a custom
 consequence_text = "It only needs to reach you once."
 danger_delay = 4.0
 patience = 60.0
+loop_sound = ExtResource("snd_loop")
+alert_sound = ExtResource("snd_alert")
+attack_sound = ExtResource("snd_attack")
+voices = Array[ExtResource("voice")]([ExtResource("v_long_arm")])

@@ -9,3 +9,5 @@ id = &"serve_people"
 always = true
 text = "Most customers are people. Serve them. Turn away a real one and it comes out of your pay."
 broken_message = "That was a real person. It comes out of your pay."
+disturbance = &"lights"
+disturbance_seconds = 2.5

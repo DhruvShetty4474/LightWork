@@ -1,12 +1,14 @@
 class_name ForbiddenZoneRule
 extends HouseRule
-## Keeps the player out of an Area3D for part of one random hour.
+## For part of one random hour an OccupiedZone belongs to something else.
 
 @export var zone_group: StringName = &"storage_zone"
-@export var duration_minutes: int = 15
+@export var duration_minutes: int = 30
+## Who is using it.
+@export var occupant: EntityData
 
 var _hour: int = 3
-var _broken: bool = false
+var _is_occupied: bool = false
 
 
 func prepare(rng: RandomNumberGenerator) -> void:
@@ -17,11 +19,9 @@ func get_text() -> String:
 	return text.format({"from": "%d:00" % _hour, "to": "%d:%02d" % [_hour, duration_minutes]})
 
 
-func check(total_minutes: int, tree: SceneTree) -> void:
+func check(total_minutes: int) -> void:
 	var start: int = _hour * 60
-	if _broken or total_minutes < start or total_minutes >= start + duration_minutes:
-		return
-	var zone: Area3D = tree.get_first_node_in_group(zone_group) as Area3D
-	if zone != null and zone.has_overlapping_bodies():
-		_broken = true
-		break_rule()
+	var should_be: bool = total_minutes >= start and total_minutes < start + duration_minutes
+	if should_be != _is_occupied:
+		_is_occupied = should_be
+		EventBus.zone_occupied.emit(self, _is_occupied)

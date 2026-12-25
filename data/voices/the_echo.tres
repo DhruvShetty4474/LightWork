@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VoiceData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/VoiceData.gd" id="v"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/the_echo/nearly_nearly_nearly_frozen.wav" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/the_echo/bright_red_drinks_dont_you_dont_you.wav" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/the_echo/too_tired_too_tired_good_morning.wav" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/the_echo/ten_minutes_late_ten_minutes_late.wav" id="4"]
+
+[resource]
+script = ExtResource("v")
+greet = Array[AudioStream]([ExtResource("1"), ExtResource("2"), ExtResource("3"), ExtResource("4")])

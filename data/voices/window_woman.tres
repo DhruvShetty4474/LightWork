@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VoiceData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/VoiceData.gd" id="v"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/window_woman/do_you_want_to_know_a_secret.wav" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/window_woman/dont_look_behind_you.wav" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/window_woman/it_always_happens_after_dark_dont_fall_asleep.wav" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/voices/window_woman/your_life_is_just_a_dream.wav" id="4"]
+
+[resource]
+script = ExtResource("v")
+greet = Array[AudioStream]([ExtResource("1"), ExtResource("2"), ExtResource("3"), ExtResource("4")])

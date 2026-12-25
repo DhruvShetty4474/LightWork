@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CustomerProfile" format=3]
+
+[ext_resource type="Script" path="res://data/schema/CustomerProfile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"driver"
+personality = "Only stopped for the car"
+weight = 1.0
+walk_speed = 1.4
+min_items = 1
+max_items = 2
+budget = 45
+likes = Array[StringName]([&"auto", &"water"])
+inspect_seconds = 1.2
+change_mind_chance = 0.08
+drop_chance = 0.02
+tidy_chance = 0.7
+fuel_chance = 0.55
+patience = 75.0
+queue_patience = 100.0
+payment = 1

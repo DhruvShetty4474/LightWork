@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ProductData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/ProductData.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/products/flashlight.res" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"flashlight"
+display_name = "Flashlight"
+brand = "VOLTRA"
+category = &"general"
+description = "Batteries included, for once."
+price = 12
+mesh = ExtResource("2")
+size = Vector3(0.05, 0.19, 0.05)
+label_cell = 14
+is_round = true
+weight = 0.3
+handling = &"small"
+is_fragile = false
+shelf_type = &"dry"
+is_stackable = false
+box_quantity = 10
+use = 4
+uses = 1
+buy_weight = 0.4

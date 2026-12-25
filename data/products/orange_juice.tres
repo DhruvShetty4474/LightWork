@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ProductData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/ProductData.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/products/orange_juice.res" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"orange_juice"
+display_name = "Orange Juice"
+brand = "GROVE"
+category = &"drink"
+description = "With bits."
+price = 4
+mesh = ExtResource("2")
+size = Vector3(0.075, 0.21, 0.075)
+label_cell = 33
+is_round = true
+weight = 0.6
+handling = &"bottle"
+is_fragile = true
+shelf_type = &"cold"
+is_stackable = false
+box_quantity = 12
+use = 3
+uses = 1
+buy_weight = 1.0

@@ -12,11 +12,14 @@ static func generate(shift: ShiftData, seed_value: int, previous: SessionPlan = 
 	rng.seed = seed_value
 	var plan: SessionPlan = SessionPlan.new()
 	plan.seed_value = seed_value
+	plan.shift = shift
 	_pick_lineup(plan, shift, rng, previous)
 	_schedule(plan, shift, rng)
 	_pick_house_rules(plan, shift, rng)
 	_write_rules(plan, rng)
 	_write_notes(plan, rng)
+	_pick_products(plan, shift, rng)
+	_pick_events(plan, shift, rng)
 	return plan
 
 
@@ -42,6 +45,8 @@ static func _pick_lineup(
 		var weights: PackedFloat32Array = []
 		for entity: EntityData in pool:
 			var weight: float = entity.weight * bias[entity.category]
+			if entity.is_customer():
+				weight *= shift.disguise_weight
 			if previous != null and previous.lineup.has(entity):
 				weight *= REPEAT_WEIGHT
 			weights.append(weight)
@@ -131,8 +136,43 @@ static func _add(
 	rng: RandomNumberGenerator
 ) -> void:
 	var planned: PlannedEncounter = PlannedEncounter.new(entity, variant, minute)
-	planned.intensity = rng.randf_range(0.85, 1.35)
+	planned.intensity = rng.randf_range(plan.shift.min_intensity, plan.shift.max_intensity)
+	if entity.is_customer():
+		planned.profile = _pick_profile(rng)
 	plan.encounters.append(planned)
+
+
+static func _pick_profile(rng: RandomNumberGenerator) -> CustomerProfile:
+	var profiles: Array[CustomerProfile] = CustomerProfile.load_all()
+	var weights: PackedFloat32Array = []
+	for profile: CustomerProfile in profiles:
+		weights.append(profile.weight)
+	return profiles[rng.rand_weighted(weights)]
+
+
+## A few lines are always out of stock with the supplier.
+static func _pick_products(plan: SessionPlan, shift: ShiftData, rng: RandomNumberGenerator) -> void:
+	var missing: Dictionary[StringName, Array] = {}
+	for product: ProductData in ProductData.load_all():
+		if rng.randf() < shift.carried_share:
+			plan.products.append(product)
+		else:
+			missing.get_or_add(product.shelf_type, []).append(product)
+	# But never everything of one kind, or a whole freezer would stand empty.
+	for type: StringName in missing:
+		if not plan.products.any(func(product: ProductData) -> bool: return product.shelf_type == type):
+			plan.products.append(missing[type][rng.randi() % missing[type].size()] as ProductData)
+
+
+## Power cuts, passing cars and the like, spread over the night.
+static func _pick_events(plan: SessionPlan, shift: ShiftData, rng: RandomNumberGenerator) -> void:
+	var kinds: Array[StringName] = shift.weather_weights.keys()
+	var weights: PackedFloat32Array = []
+	for kind: StringName in kinds:
+		weights.append(shift.weather_weights[kind])
+	plan.weather = kinds[rng.rand_weighted(weights)]
+	for minute: int in _random_times(rng.randi_range(shift.min_events, shift.max_events), 25, shift, rng):
+		plan.events.append({"minute": minute, "kind": Atmosphere.EVENTS[rng.randi() % Atmosphere.EVENTS.size()]})
 
 
 static func _pick_house_rules(

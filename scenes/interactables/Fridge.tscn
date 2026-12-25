@@ -1,116 +1,85 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scenes/main/ShelfStock.gd" id="stock"]
-[ext_resource type="Script" path="res://scenes/interactables/Fridge.gd" id="fridge_gd"]
 [ext_resource type="Script" path="res://scenes/interactables/Door.gd" id="door_gd"]
 [ext_resource type="Script" path="res://scripts/components/Interactable.gd" id="inter"]
-[ext_resource type="AudioStream" path="res://assets/audio/door.wav" id="snd_door"]
+[ext_resource type="Script" path="res://scenes/interactables/ShelfUnit.gd" id="unit"]
+[ext_resource type="PackedScene" path="res://assets/models/station/fridge_case.glb" id="case"]
+[ext_resource type="PackedScene" path="res://assets/models/station/fridge_door.glb" id="door"]
 
-[sub_resource type="BoxMesh" id="unit_box"]
+[sub_resource type="BoxShape3D" id="side"]
+size = Vector3(0.022, 1.92, 0.45)
 
-[sub_resource type="StandardMaterial3D" id="chrome"]
-albedo_color = Color(0.62, 0.64, 0.66, 1)
-roughness = 1.0
+[sub_resource type="BoxShape3D" id="back"]
+size = Vector3(0.8, 2.12, 0.03)
 
-[sub_resource type="StandardMaterial3D" id="black"]
-albedo_color = Color(0.05, 0.05, 0.055, 1)
-roughness = 1.0
+[sub_resource type="BoxShape3D" id="shelf"]
+size = Vector3(0.756, 0.02, 0.46)
 
-[sub_resource type="StandardMaterial3D" id="dark"]
-albedo_color = Color(0.11, 0.12, 0.13, 1)
-roughness = 1.0
+[sub_resource type="BoxShape3D" id="base"]
+size = Vector3(0.8, 0.2, 0.56)
 
-[sub_resource type="StandardMaterial3D" id="glass"]
-transparency = 1
-albedo_color = Color(0.35, 0.5, 0.55, 0.14)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="tube"]
-albedo_color = Color(0.9, 1, 0.96, 1)
-roughness = 1.0
-emission_enabled = true
-emission = Color(0.9, 1, 0.96, 1)
-emission_energy_multiplier = 1.5
-
-[sub_resource type="BoxShape3D" id="fridge_body"]
-size = Vector3(0.8, 2.12, 0.45)
+[sub_resource type="BoxShape3D" id="top"]
+size = Vector3(0.8, 0.04, 0.45)
 
 [sub_resource type="BoxShape3D" id="fshape"]
 size = Vector3(0.78, 1.92, 0.05)
 
 [node name="Fridge" type="Node3D"]
-script = ExtResource("fridge_gd")
+
+[node name="Case" parent="." instance=ExtResource("case")]
 
 [node name="Body" type="StaticBody3D" parent="."]
 
-[node name="Shape" type="CollisionShape3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.06, -0.37)
-shape = SubResource("fridge_body")
+[node name="Base" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.33)
+shape = SubResource("base")
 
-[node name="Base" type="CSGBox3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.325)
-use_collision = true
-size = Vector3(0.8, 0.2, 0.59)
-material = SubResource("black")
+[node name="SideL" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39, 1.16, -0.37)
+shape = SubResource("side")
 
-[node name="SideL" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.02, 0, 0, 0, 1.92, 0, 0, 0, 0.57, -0.39, 1.16, -0.315)
-material_override = SubResource("dark")
-mesh = SubResource("unit_box")
+[node name="SideR" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39, 1.16, -0.37)
+shape = SubResource("side")
 
-[node name="SideR" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.02, 0, 0, 0, 1.92, 0, 0, 0, 0.57, 0.39, 1.16, -0.315)
-material_override = SubResource("dark")
-mesh = SubResource("unit_box")
+[node name="Back" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.06, -0.6)
+shape = SubResource("back")
 
-[node name="Top" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.8, 0, 0, 0, 0.02, 0, 0, 0, 0.57, 0, 2.11, -0.315)
-material_override = SubResource("dark")
-mesh = SubResource("unit_box")
+[node name="Top" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.11, -0.37)
+shape = SubResource("top")
 
-[node name="LightStrip" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.72, 0, 0, 0, 0.03, 0, 0, 0, 0.05, 0, 2.075, -0.075)
-material_override = SubResource("tube")
-mesh = SubResource("unit_box")
+[node name="Shelf1" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.208, -0.35)
+shape = SubResource("shelf")
 
-[node name="Shelf1" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.76, 0, 0, 0, 0.015, 0, 0, 0, 0.5, 0, 0.2125, -0.33)
-material_override = SubResource("chrome")
-mesh = SubResource("unit_box")
+[node name="Shelf2" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.599, -0.35)
+shape = SubResource("shelf")
 
-[node name="Shelf2" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.76, 0, 0, 0, 0.015, 0, 0, 0, 0.5, 0, 0.6025, -0.33)
-material_override = SubResource("chrome")
-mesh = SubResource("unit_box")
+[node name="Shelf3" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.989, -0.35)
+shape = SubResource("shelf")
 
-[node name="Shelf3" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.76, 0, 0, 0, 0.015, 0, 0, 0, 0.5, 0, 0.9925, -0.33)
-material_override = SubResource("chrome")
-mesh = SubResource("unit_box")
+[node name="Shelf4" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.379, -0.35)
+shape = SubResource("shelf")
 
-[node name="Shelf4" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.76, 0, 0, 0, 0.015, 0, 0, 0, 0.5, 0, 1.3825, -0.33)
-material_override = SubResource("chrome")
-mesh = SubResource("unit_box")
+[node name="Shelf5" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.738, -0.35)
+shape = SubResource("shelf")
 
-[node name="Shelf5" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.76, 0, 0, 0, 0.015, 0, 0, 0, 0.5, 0, 1.7425, -0.33)
-material_override = SubResource("chrome")
-mesh = SubResource("unit_box")
-
-[node name="Stock" type="MultiMeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-script = ExtResource("stock")
-shape = 1
-shelf_length = 0.74
-spacing = 0.092
-tier_heights = PackedFloat32Array(0.22, 0.61, 1.0, 1.39, 1.75)
-rows = PackedFloat32Array(-0.15, -0.27, -0.4)
-min_size = Vector3(0.07, 0.2, 0.07)
-max_size = Vector3(0.085, 0.29, 0.085)
-facings = 4
-fill = 0.93
-self_lit = true
+[node name="Shelves" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.575)
+script = ExtResource("unit")
+shelf_type = &"cold"
+length = 0.74
+depth = 0.46
+bays = 1
+tiers = PackedFloat32Array(0.22, 0.611, 1.001, 1.391, 1.75)
+top_clearance = 0.31
+is_lit = true
 
 [node name="Door" type="AnimatableBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39, 0.2, 0)
@@ -120,46 +89,11 @@ sync_to_physics = false
 script = ExtResource("door_gd")
 open_angle_degrees = 80.0
 opens_to_front = true
+open_sound = &"fridge_open"
+close_sound = &"fridge_close"
+closes_after = 12.0
 
-[node name="Panel" type="MeshInstance3D" parent="Door"]
-transform = Transform3D(0.7, 0, 0, 0, 1.82, 0, 0, 0, 0.02, 0.39, 0.96, 0)
-material_override = SubResource("glass")
-mesh = SubResource("unit_box")
-
-[node name="FrameL" type="MeshInstance3D" parent="Door"]
-transform = Transform3D(0.05, 0, 0, 0, 1.92, 0, 0, 0, 0.04, 0.025, 0.96, 0)
-material_override = SubResource("black")
-mesh = SubResource("unit_box")
-
-[node name="FrameR" type="MeshInstance3D" parent="Door"]
-transform = Transform3D(0.05, 0, 0, 0, 1.92, 0, 0, 0, 0.04, 0.755, 0.96, 0)
-material_override = SubResource("black")
-mesh = SubResource("unit_box")
-
-[node name="FrameTop" type="MeshInstance3D" parent="Door"]
-transform = Transform3D(0.68, 0, 0, 0, 0.06, 0, 0, 0, 0.04, 0.39, 1.89, 0)
-material_override = SubResource("black")
-mesh = SubResource("unit_box")
-
-[node name="FrameBottom" type="MeshInstance3D" parent="Door"]
-transform = Transform3D(0.68, 0, 0, 0, 0.06, 0, 0, 0, 0.04, 0.39, 0.03, 0)
-material_override = SubResource("black")
-mesh = SubResource("unit_box")
-
-[node name="Handle" type="MeshInstance3D" parent="Door"]
-transform = Transform3D(0.03, 0, 0, 0, 0.6, 0, 0, 0, 0.03, 0.705, 0.95, 0.065)
-material_override = SubResource("chrome")
-mesh = SubResource("unit_box")
-
-[node name="HandleMount1" type="MeshInstance3D" parent="Door"]
-transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.05, 0.705, 0.695, 0.035)
-material_override = SubResource("chrome")
-mesh = SubResource("unit_box")
-
-[node name="HandleMount2" type="MeshInstance3D" parent="Door"]
-transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.05, 0.705, 1.215, 0.035)
-material_override = SubResource("chrome")
-mesh = SubResource("unit_box")
+[node name="Model" parent="Door" instance=ExtResource("door")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Door"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39, 0.96, 0)
@@ -168,9 +102,3 @@ shape = SubResource("fshape")
 [node name="Interactable" type="Node" parent="Door"]
 script = ExtResource("inter")
 prompt_text = "Open door"
-
-[node name="Sound" type="AudioStreamPlayer3D" parent="Door"]
-stream = ExtResource("snd_door")
-volume_db = -14.0
-pitch_scale = 1.5
-max_distance = 12.0

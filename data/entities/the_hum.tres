@@ -12,6 +12,24 @@
 [ext_resource type="AudioStream" path="res://assets/audio/entities/the_hum_attack.wav" id="snd_attack"]
 [ext_resource type="Script" path="res://data/schema/VoiceData.gd" id="voice"]
 [ext_resource type="Resource" path="res://data/voices/the_hum.tres" id="v_the_hum"]
+[ext_resource type="Script" path="res://scripts/components/abilities/DoorAbility.gd" id="ab_d"]
+[ext_resource type="Script" path="res://scripts/components/abilities/ProductAbility.gd" id="ab_p"]
+
+[sub_resource type="Resource" id="abx0"]
+script = ExtResource("ab_p")
+trick = 0
+reach = 0.0
+limit = 5
+min_gap = 5.0
+max_gap = 10.0
+what = "Things shake themselves off the shelves."
+sound = &"rattle"
+
+[sub_resource type="Resource" id="abx1"]
+script = ExtResource("ab_d")
+reach = 40.0
+limit = 6
+what = "Every fridge door opens at once."
 
 [sub_resource type="Resource" id="ab0"]
 script = ExtResource("ab_dist")
@@ -67,7 +85,7 @@ display_name = "The Hum"
 unidentified_name = "Something in the lights"
 appearance = SubResource("look")
 behaviour = SubResource("beh")
-abilities = Array[ExtResource("base")]([SubResource("ab0")])
+abilities = Array[ExtResource("base")]([SubResource("ab0"), SubResource("abx0"), SubResource("abx1")])
 facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResource("f2"), SubResource("f3")])
 variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
 identify_text = "If the lights begin to flicker, it is not the wiring."

@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/station/car_minicar.glb" id="1"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(3.6, 0.73, 1.6)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(2.48, 0.75, 1.28)
+
+[node name="CarMinicar" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+
+[node name="Body" type="StaticBody3D" parent="."]
+metadata/surface = &"metal"
+
+[node name="Shape1" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.585, 0)
+shape = SubResource("s0")
+
+[node name="Shape2" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 1.325, 0)
+shape = SubResource("s1")

@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/body.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/entities/customer_bangs_c.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/entities/customer_bangs_n.webp" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/entities/customer_bangs_r.webp" id="4"]
+
+[resource]
+resource_name = "body"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/albedo_map = ExtResource("2")
+shader_parameter/normal_map = ExtResource("3")
+shader_parameter/surface_map = ExtResource("4")
+shader_parameter/top_tint = Color(0.82, 0.78, 0.7, 1)
+shader_parameter/bottom_tint = Color(0.34, 0.42, 0.55, 1)
+shader_parameter/hair_tint = Color(0.46, 0.32, 0.24, 1)
+metadata/top_choices = PackedColorArray(0.82, 0.78, 0.7, 1, 0.68, 0.5, 0.49, 1, 0.52, 0.6, 0.68, 1, 0.62, 0.54, 0.44, 1)
+metadata/bottom_choices = PackedColorArray(0.34, 0.42, 0.55, 1, 0.24, 0.29, 0.38, 1, 0.2, 0.2, 0.22, 1)
+metadata/hair_choices = PackedColorArray(0.46, 0.32, 0.24, 1, 0.36, 0.27, 0.21, 1, 0.56, 0.5, 0.45, 1)

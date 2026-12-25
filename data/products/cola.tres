@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ProductData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/ProductData.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/products/cola.res" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"cola"
+display_name = "Cola"
+brand = "RUSH"
+category = &"drink"
+description = "Same recipe since 1962."
+price = 2
+mesh = ExtResource("2")
+size = Vector3(0.066, 0.125, 0.066)
+label_cell = 31
+is_round = true
+weight = 0.35
+handling = &"can"
+is_fragile = false
+shelf_type = &"cold"
+is_stackable = true
+box_quantity = 24
+use = 2
+uses = 1
+buy_weight = 1.7

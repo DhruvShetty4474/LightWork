@@ -10,9 +10,10 @@ const FIELD_TITLES: Dictionary[int, String] = {
 	EntityFact.Field.WEAKNESS: "Weakness",
 }
 const HISTORY_LENGTH: int = 3
+const TOUCHED_LENGTH: int = 6
 
 var night: int = 0
-## Entity id to {facts, met, handled, failed, history, handling}.
+## Entity id to {facts, met, handled, failed, history, handling, mistakes, changes, touched}.
 var entries: Dictionary[StringName, Dictionary] = {}
 
 var _save_path: String = "user://diary.json"
@@ -23,6 +24,7 @@ func _ready() -> void:
 	EventBus.shift_started.connect(_on_shift_started)
 	EventBus.entity_observed.connect(_on_entity_observed)
 	EventBus.encounter_ended.connect(_on_encounter_ended)
+	EventBus.entity_meddled.connect(_on_entity_meddled)
 
 
 func load_from(path: String) -> void:
@@ -83,13 +85,22 @@ func _write_page(entity: EntityData, entry: Dictionary) -> String:
 	lines.append("[u]What worked[/u]: " + (
 		"[color=#8a8478]. . . ?[/color]" if handling.is_empty() else "\n".join(handling)
 	))
+	if not (entry["mistakes"] as Array).is_empty():
+		lines.append("[u]Never again[/u]: " + "\n".join(entry["mistakes"] as Array))
+	if not (entry["changes"] as Array).is_empty():
+		lines.append("[u]In the store[/u]: " + " ".join(entry["changes"] as Array))
+	if not (entry["touched"] as Array).is_empty():
+		lines.append("[u]It touched[/u]: " + ", ".join(entry["touched"] as Array))
 	if not (entry["history"] as Array).is_empty():
 		lines.append("\n[color=#5a5348]" + "\n".join(entry["history"] as Array) + "[/color]")
 	return "\n".join(lines)
 
 
 func _new_entry() -> Dictionary:
-	return {"facts": [], "met": 0, "handled": 0, "failed": 0, "history": [], "handling": []}
+	return {
+		"facts": [], "met": 0, "handled": 0, "failed": 0, "history": [], "handling": [],
+		"mistakes": [], "changes": [], "touched": [],
+	}
 
 
 ## Loaded JSON holds floats, so compare as numbers.
@@ -146,5 +157,29 @@ func _on_encounter_ended(encounter: Encounter) -> void:
 		)
 		handling.append("%s (night %d)" % [method, night])
 		entry["handling"] = handling
+	elif encounter.last_action != &"":
+		_note(entry["mistakes"] as Array, encounter.planned.variant.avoid_text, TOUCHED_LENGTH)
 	save()
 	EventBus.diary_updated.emit()
+
+
+## Only what the player could have noticed: it has to be an entity they already know of.
+func _on_entity_meddled(entity: EntityData, what: String, product: ProductData) -> void:
+	if not entries.has(entity.id):
+		return
+	var entry: Dictionary = entries[entity.id]
+	var is_new: bool = _note(entry["changes"] as Array, what, TOUCHED_LENGTH)
+	if product != null:
+		_note(entry["touched"] as Array, product.display_name, TOUCHED_LENGTH)
+	if is_new:
+		EventBus.diary_updated.emit()
+
+
+## Adds a line unless it is already there, dropping the oldest. Returns whether it was new.
+func _note(lines: Array, line: String, limit: int) -> bool:
+	if line.is_empty() or lines.has(line):
+		return false
+	lines.append(line)
+	if lines.size() > limit:
+		lines.pop_front()
+	return true

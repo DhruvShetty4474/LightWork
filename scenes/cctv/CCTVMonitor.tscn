@@ -4,12 +4,7 @@
 [ext_resource type="Script" uid="uid://08norrclhcrn" path="res://scripts/components/Interactable.gd" id="2"]
 [ext_resource type="Shader" uid="uid://d1blq35kbgkhb" path="res://assets/shaders/cctv_screen.gdshader" id="3"]
 
-[sub_resource type="StandardMaterial3D" id="plastic"]
-albedo_color = Color(0.13, 0.13, 0.12, 1)
-
-[sub_resource type="BoxMesh" id="casing"]
-material = SubResource("plastic")
-size = Vector3(0.8, 0.64, 0.4)
+[ext_resource type="PackedScene" path="res://assets/models/station/monitor.glb" id="model"]
 
 [sub_resource type="ShaderMaterial" id="screen_mat"]
 resource_local_to_scene = true
@@ -29,9 +24,7 @@ collision_layer = 5
 collision_mask = 0
 script = ExtResource("1")
 
-[node name="Casing" type="MeshInstance3D" parent="." unique_id=1635989615]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
-mesh = SubResource("casing")
+[node name="Model" parent="." instance=ExtResource("model")]
 
 [node name="Screen" type="MeshInstance3D" parent="." unique_id=1123890465]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0.205)

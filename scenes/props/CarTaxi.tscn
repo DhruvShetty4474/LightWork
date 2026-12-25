@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/station/car_taxi.glb" id="1"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(4.74, 0.72, 1.8)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(1.66, 0.52, 1.44)
+
+[node name="CarTaxi" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+
+[node name="Body" type="StaticBody3D" parent="."]
+metadata/surface = &"metal"
+
+[node name="Shape1" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+shape = SubResource("s0")
+
+[node name="Shape2" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 1.2, 0)
+shape = SubResource("s1")

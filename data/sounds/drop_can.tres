@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SoundData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/SoundData.gd" id="data"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/drop_can_1.wav" id="s0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/drop_can_2.wav" id="s1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/drop_can_3.wav" id="s2"]
+
+[resource]
+script = ExtResource("data")
+id = &"drop_can"
+streams = Array[AudioStream]([ExtResource("s0"), ExtResource("s1"), ExtResource("s2")])
+bus = &"SFX"
+volume_db = 0.0
+priority = 4
+max_distance = 15.0

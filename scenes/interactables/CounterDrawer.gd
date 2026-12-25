@@ -20,5 +20,6 @@ func _on_front_interacted(_player: Node3D) -> void:
 	is_open = not is_open
 	book.can_interact = is_open
 	front.prompt_text = "Close drawer" if is_open else "Open drawer"
+	AudioManager.play_at(&"drawer_open" if is_open else &"drawer_close", global_position)
 	var tween: Tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tween.tween_property(tray, "position:z", OPEN_DISTANCE if is_open else 0.0, 0.45)

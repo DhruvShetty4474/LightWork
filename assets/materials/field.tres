@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/ground.gdshader" id="0"]
+[ext_resource type="Texture2D" path="res://assets/textures/surfaces/field.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/surfaces/field_n.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/surfaces/field_r.jpg" id="3"]
+
+[resource]
+resource_name = "field"
+shader = ExtResource("0")
+shader_parameter/albedo_tex = ExtResource("1")
+shader_parameter/normal_tex = ExtResource("2")
+shader_parameter/rough_tex = ExtResource("3")
+shader_parameter/tint = Color(0.7, 0.66, 0.58, 1)
+shader_parameter/repeat_metres = 4.0
+shader_parameter/relief = 1.6
+shader_parameter/cracks = 0.0
+shader_parameter/stains = 0.2
+shader_parameter/puddles = 0.3
+shader_parameter/wetness = 0.0

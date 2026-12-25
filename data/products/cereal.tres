@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ProductData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/ProductData.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/products/cereal.res" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"cereal"
+display_name = "Corn Cereal"
+brand = "SUNNY PINE"
+category = &"food"
+description = "Free ring inside. Nobody claims the ring."
+price = 5
+mesh = ExtResource("2")
+size = Vector3(0.2, 0.29, 0.07)
+label_cell = 8
+is_round = false
+weight = 0.4
+handling = &"box"
+is_fragile = false
+shelf_type = &"dry"
+is_stackable = false
+box_quantity = 8
+use = 1
+uses = 1
+buy_weight = 0.6

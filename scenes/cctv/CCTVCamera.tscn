@@ -2,15 +2,12 @@
 
 [ext_resource type="Script" uid="uid://ccmoch8mmrufo" path="res://scenes/cctv/CCTVCamera.gd" id="1"]
 
-[sub_resource type="BoxMesh" id="mesh"]
-size = Vector3(0.12, 0.12, 0.25)
+[ext_resource type="PackedScene" path="res://assets/models/station/cctv_camera.glb" id="model"]
 
 [node name="CCTVCamera" type="Node3D" unique_id=306652385 groups=["cctv_cameras"]]
 script = ExtResource("1")
 
-[node name="Housing" type="MeshInstance3D" parent="." unique_id=441975094]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
-mesh = SubResource("mesh")
+[node name="Model" parent="." instance=ExtResource("model")]
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1509488991]
 size = Vector2i(640, 480)
@@ -19,4 +16,5 @@ render_target_update_mode = 0
 [node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=1921751455]
 current = true
 fov = 80.0
+near = 0.12
 far = 40.0

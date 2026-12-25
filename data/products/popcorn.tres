@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ProductData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/ProductData.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/products/popcorn.res" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"popcorn"
+display_name = "Popcorn"
+brand = "MOVIE NITE"
+category = &"food"
+description = "Butter flavour. No butter."
+price = 2
+mesh = ExtResource("2")
+size = Vector3(0.18, 0.25, 0.09)
+label_cell = 3
+is_round = false
+weight = 0.1
+handling = &"bag"
+is_fragile = false
+shelf_type = &"dry"
+is_stackable = false
+box_quantity = 12
+use = 1
+uses = 1
+buy_weight = 0.9

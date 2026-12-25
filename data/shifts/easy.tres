@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ShiftData" format=3]
+
+[ext_resource type="Script" uid="uid://ojiicykdlasm" path="res://data/schema/ShiftData.gd" id="1"]
+[ext_resource type="Resource" uid="uid://cujqf2mnpaybb" path="res://data/human.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+human = ExtResource("2")
+title = "Quiet night"
+max_entities = 4
+min_customers = 7
+max_customers = 10
+max_customers_inside = 2
+max_hauntings = 6
+max_strikes = 4
+min_intensity = 0.7
+max_intensity = 1.0
+disguise_weight = 0.8
+meddling = 0.6
+empty_shelf_chance = 0.03
+min_shelf_fill = 0.55
+min_events = 2
+max_events = 5

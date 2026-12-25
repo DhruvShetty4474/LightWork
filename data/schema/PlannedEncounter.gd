@@ -7,6 +7,8 @@ var entity: EntityData
 var variant: EntityVariant
 ## Scales speed and shortens warning time, so repeats differ in danger.
 var intensity: float = 1.0
+## How it shops, when it does.
+var profile: CustomerProfile
 
 
 func _init(p_entity: EntityData, p_variant: EntityVariant, p_minute: int = 0) -> void:

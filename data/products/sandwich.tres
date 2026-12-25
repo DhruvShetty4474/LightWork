@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ProductData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/ProductData.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/products/sandwich.res" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"sandwich"
+display_name = "Sandwich"
+brand = "FRESHCUT"
+category = &"food"
+description = "Ham and something."
+price = 5
+mesh = ExtResource("2")
+size = Vector3(0.17, 0.1, 0.08)
+label_cell = 39
+is_round = false
+weight = 0.2
+handling = &"box"
+is_fragile = false
+shelf_type = &"cold"
+is_stackable = false
+box_quantity = 10
+use = 1
+uses = 1
+buy_weight = 1.2

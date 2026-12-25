@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SoundData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/SoundData.gd" id="data"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/step_gravel_1.wav" id="s0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/step_gravel_2.wav" id="s1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/step_gravel_3.wav" id="s2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/step_gravel_4.wav" id="s3"]
+
+[resource]
+script = ExtResource("data")
+id = &"step_gravel"
+streams = Array[AudioStream]([ExtResource("s0"), ExtResource("s1"), ExtResource("s2"), ExtResource("s3")])
+bus = &"SFX"
+volume_db = -2.0
+max_instances = 6
+priority = 3
+max_distance = 16.0
+unit_size = 2.0
+pitch_variation = 0.07

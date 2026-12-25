@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CustomerProfile" format=3]
+
+[ext_resource type="Script" path="res://data/schema/CustomerProfile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"wanderer"
+personality = "Nowhere to be"
+weight = 0.7
+walk_speed = 1.0
+min_items = 1
+max_items = 4
+budget = 30
+likes = Array[StringName]([&"food", &"general"])
+inspect_seconds = 3.4
+change_mind_chance = 0.35
+drop_chance = 0.06
+tidy_chance = 0.5
+fuel_chance = 0.05
+patience = 120.0
+queue_patience = 150.0
+payment = 0

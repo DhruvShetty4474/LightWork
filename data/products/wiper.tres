@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ProductData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/ProductData.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/products/wiper.res" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"wiper"
+display_name = "Wiper Blade"
+brand = "CLEARVIEW"
+category = &"auto"
+description = "Fits most cars."
+price = 10
+mesh = ExtResource("2")
+size = Vector3(0.06, 0.34, 0.025)
+label_cell = 50
+is_round = false
+weight = 0.2
+handling = &"small"
+is_fragile = false
+shelf_type = &"auto"
+is_stackable = false
+box_quantity = 10
+use = 0
+uses = 1
+buy_weight = 0.4

@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="CreditsData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/CreditsData.gd" id="data"]
+
+[resource]
+script = ExtResource("data")
+text = "[b]Night Shift[/b]
+
+[b]Customer voices[/b]
+Volunteer readers from LibriTTS (Zen et al., 2019), taken from LibriVox. CC BY 4.0, creativecommons.org/licenses/by/4.0. Trimmed, levelled and given room sound.
+
+[b]Motion capture[/b]
+The data used in this project was obtained from mocap.cs.cmu.edu.
+The database was created with funding from NSF EIA-0196217.
+
+[b]Sounds, CC BY[/b]
+From freesound.org, edited. creativecommons.org/licenses/by/3.0 and by/4.0.
+11linda: child/demonic/crying: They don't love me. they don't love me, scream, cry, emotional-where are you
+AlienXXX: Child_speak_03.wav
+flosicalcat59: Pulsacions del cor.wav
+GabrielaUPF: screaming_woman_horror.mp3
+GlennM: whisper_hopeless_case.wav, whisper_mystery_follows_the_fool.wav, whisper_whats_this_guy_up_to.wav
+J.Zazvurek: Child`s scream 4, Child`s scream 7
+jorickhoofd: Long male scream 2, Male Inhale scream 4, Male Inhale scream 5
+kleine_blume: woman crying
+LittleRobotSoundFactory: Dinosaur_07.wav, Dinosaur_13.wav, Dragon_Growl_01.wav, Scream_Male_01.wav
+meroleroman7: Heavy_Breathing_3.wav
+missozzy: Zombie 02, Zombie 03, Zombie 05
+OnlyTheGhosts: Another-Classic-Track_Apocalyptic-Radio_by_OnlyTheGhosts.wav, Final-Broadcast_Apocalyptic-Radio_by_OnlyTheGhosts.wav, You-Didnt-Miss-It_Apocalyptic-Radio_by_OnlyTheGhosts.wav
+SteveG2008: eight.aiff, nine.aiff, seven.aiff, three.aiff, two.aiff
+tberger2168: BEARBreath_01.wav, BEARBreath_03.wav, BEARBreath_04.wav, BEARBreath_10.wav
+thanvannispen: cell_scream5.aif, cell_scream_low.aif
+thatjeffcarter: all i can see is the end 2a.wav, week 6 - please I'm trying to help you.wav, week 6 - tell me why you are here.wav, week 6 - why don't we begin.wav
+XRTdumper: Bone Break 1b, Bone Break 1d, Bone Break 2a, Bone Break 3a, Bone Break 3d
+
+[b]Sounds, CC0, with thanks[/b]
+13FPanska_Cerny_Jan, _jack, _stubb, AAngelis, Adam_N, adcbicycle, altfuture, amorralteixe, animationIsaac, Anthousai, Artmasterrich, athenspublic, bdunis4, beetleyourstrulynever, bigmanjoe, BMacZero, carmsie, colinbf423, corkscr3w, danhelbling, DemonicElectronic, dethrok, Dnab55, dr19, draftcraft, edzie777, Emma7073, escortmarius, FreethinkerAnon, genel, Glitchedtones, glitterglass, Gorky173, gprosser, harrietniamh, ingudios, Insestanyricarda, j1987, jackjames_tomknevitt, jameswrowles, jankooiker, JarredGibb, jimmyfisher, joedeshon, Joedozer, Johnnyfarmer, Jonnyhoff91, jsbarrett, kellyconidi, KieranKeegan, Kodack, kougloff, LampEight, Locky_bee, MadamVicious, Magnesus, mainswor, Marissrar, MatthewWong, michorvath, mlsulli, morganpurkis, NaturesTemper, netaj, NHumphrey, niamhd00145229, nick121087, nikviolinist97, nitsuga94, Oddworld, organicmanpl, p0lter, PauloSilva1, pbharri, Phil25, piedoom, plasterbrain, PureAudioNinja, ragamuffin, Reitanna, Rocotilos, Roxis_Boy, RutgerMuller, samplecat, SamuelGremaud, Sevin7, singingmonk02, Snake16547, SoundCollectah, SoundProject123456789, SteveOShore, stomachache, Stroms, taure, TeamKill3r, thedapperdan, TheDJoe93, theshuggie, Timmeh515, tollbooth, Tomoyo Ichijouji, voho, wadaltmon, WarcakeStudios, WhiteLineFever, Yin_Yang_Jake007, Yoyodaman234, zehmx, zinzan_101
+
+[b]Textures, CC0[/b]
+Poly Haven and ambientCG."

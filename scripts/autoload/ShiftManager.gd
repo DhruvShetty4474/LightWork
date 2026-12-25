@@ -105,6 +105,10 @@ func set_disturbance(kind: StringName, is_active: bool) -> void:
 		EventBus.disturbance_changed.emit(kind, after > 0)
 
 
+func is_disturbed(kind: StringName) -> bool:
+	return _disturbances.get(kind, 0) > 0
+
+
 func read_note(note: RuleNoteData) -> void:
 	if not discovered_notes.has(note):
 		discovered_notes.append(note)

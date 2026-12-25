@@ -1,16 +1,21 @@
 shader_type spatial;
-render_mode diffuse_lambert, specular_disabled;
+render_mode diffuse_burley, specular_schlick_ggx;
 
 #include "res://assets/shaders/entity_common.gdshaderinc"
 
 void vertex() {
 	local_position = vec3(UV, 0.0);
-	POSITION = snap(PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0));
 }
 
 void fragment() {
 	vec3 colour = surface(COLOR.rgb);
-	float noise = tv_static(FRAGCOORD.xy, TIME);
+	float near = detail_fade(-VERTEX.z);
+	if (near > 0.0 && relief > 0.0) {
+		NORMAL = bumped(NORMAL, VERTEX, relief * near);
+	}
+	float noise = static_amount > 0.0 ? tv_static(FRAGCOORD.xy, TIME) : 0.0;
 	ALBEDO = mix(colour, vec3(noise), static_amount);
-	EMISSION = colour * (glow + 0.03) + vec3(noise * noise) * static_amount * 0.8;
+	ROUGHNESS = mix(roughness, 0.16, wet_patches());
+	SPECULAR = 0.45;
+	EMISSION = colour * (glow + 0.012) + vec3(noise * noise) * static_amount * 0.8;
 }

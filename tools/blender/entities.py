@@ -160,64 +160,9 @@ def teeth(c, width, count, h, depth=.012, col=BONE, up=False, curve=.5, jag=0.0,
     return q
 
 
-def last_clerk():
-    sk, sh, ap = (.62, .68, .66), (.32, .4, .42), (.55, .5, .36)
-    torso = [ell((0, 0, 1.27), (.15, .095, .2), col=sh, k=.05), cap((-.14, -.02, 1.4), (.14, -.02, 1.4), .05, col=sh, k=.05),
-             ell((0, -.01, 1.05), (.12, .08, .16), col=sh, k=.05), cap((-.07, 0, .95), (.07, 0, .95), .08, col=(.12, .13, .15), k=.03),
-             # apron, stained
-             box((0, .085, 1.06), (.125, .02, .28), .015, col=ap, k=.01), box((0, .1, .74), (.15, .012, .14), .01, col=ap, k=.02),
-             *mirror(lambda s: [cap((s * .1, .09, 1.32), (s * .06, .02, 1.46), .011, col=ap, k=.005)]),
-             ell((.03, .12, .98), (.07, .05, .1), op="paint", col=BLOOD, k=.03), ell((-.05, .12, .74), (.05, .05, .13), op="paint", col=(.2, .05, .04), k=.03),
-             box((.06, .118, 1.24), (.035, .006, .014), .002, col=(.85, .85, .8), k=.002),
-             box((.06, .125, 1.24), (.028, .006, .003), .001, op="paint", col=DARK, k=.002, R=rot(0, 12))]
-    c = (.035, .06, 1.6)
-    head = [*chain([(0, -.02, 1.42), (-.02, -.01, 1.5), (.02, .03, 1.53)], [.042, .034, .036], col=sk, k=.015),
-            ell((-.035, .005, 1.49), .018, col=(.4, .3, .35), k=.01),            # the break in the neck
-            *skull(c, sk, socket=.027), ell((c[0], c[1] - .03, c[2] + .05), (.08, .085, .08), col=(.1, .09, .08), k=.006),
-            *mirror(lambda s: [cap((c[0] + s * .031, .15, c[2] - .02), (c[0] + s * .035, .14, c[2] - .1), .008, .003, op="paint", col=DARK, k=.004)]),
-            ell((c[0], c[1] + .065, c[2] - .085), (.028, .04, .028), op="sub", col=BLOOD, k=.01),
-            *teeth((c[0], c[1] + .072, c[2] - .062), .022, 7, .009)]
-    jaw = [*chain([(c[0] - .05, .06, c[2] - .07), (c[0] - .03, .12, c[2] - .145), (c[0] + .03, .12, c[2] - .15), (c[0] + .05, .06, c[2] - .07)], [.011, .014, .014, .011], col=sk),
-           ell((c[0], .1, c[2] - .148), (.034, .035, .015), col=sk), *teeth((c[0], .126, c[2] - .132), .022, 6, .009, up=True)]
-    parts = [part("Torso", torso, (0, 0, .95), tris=900), part("Head", head, (0, -.02, 1.44), "Torso", .006, 1300),
-             part("Jaw", jaw, (c[0], .06, c[2] - .07), "Head", .005, 350),
-             part("Eyes", mirror(lambda s: [ell((c[0] + s * .031, c[1] + .062, c[2]), .006, col=(.75, .95, 1), mat="glow")]), c, "Head", .0018, 90, grime=0)]
-    for s, n in ((-1, "L"), (1, "R")):
-        sh_, el, wr = (s * .17, -.02, 1.39), (s * .215, -.02, 1.11), (s * .2, .09, .87)
-        parts += [part("Arm" + n, [cap(sh_, el, .045, .038, col=sh), cap((s * .2, -.02, 1.2), el, .03, .024, col=sk)], sh_, "Torso", tris=220),
-                  part("Fore" + n, [cap(el, wr, .027, .018, col=sk), *hand(wr, s, sk, "body", .095, .0075)], el, "Arm" + n, .006, 460),
-                  part("Leg" + n, [cap((s * .08, 0, .93), (s * .08, .01, .5), .07, .045, col=(.12, .13, .15))], (s * .08, 0, .93), "Torso", tris=170),
-                  part("Shin" + n, [cap((s * .08, .01, .5), (s * .07, -.03, .1), .045, .03, col=(.12, .13, .15)), cap((s * .07, -.03, .09), (s * .07, .05, .015), .03, .018, col=(.08, .07, .07))], (s * .08, .01, .5), "Leg" + n, .01, 220)]
-    return parts
-
-
-def long_arm():
-    sk, bk = (.6, .55, .5), (.09, .085, .09)
-    torso = [*chain([(0, -.02, 1.32), (0, -.08, 1.6), (0, -.09, 1.85), (0, -.02, 2.14)], [.075, .06, .085, .07], col=bk, k=.05),
-             *ribs((0, 0, 2.08), .135, .12, (.13, .12, .13), 8, .05, .012), cap((-.19, -.03, 2.14), (.19, -.03, 2.14), .04, col=bk, k=.05),
-             *[ell((0, -.13 - .02 * math.sin(i), 1.5 + i * .075), (.016, .024, .02), col=(.16, .14, .14), k=.012) for i in range(9)],
-             cap((-.08, 0, 1.31), (.08, 0, 1.31), .062, col=bk, k=.04)]
-    c = (0, .11, 2.44)
-    head = [*chain([(0, -.03, 2.14), (0, .0, 2.26), (0, .07, 2.36)], [.045, .032, .038], col=bk, k=.03),
-            *skull(c, sk, 1.12, socket=.03, stretch=1.3),
-            # the smile: ear to ear, split past the cheeks
-            *chain([(-.088, c[1] + .012, c[2] - .03), (-.055, c[1] + .075, c[2] - .078), (0, c[1] + .095, c[2] - .092), (.055, c[1] + .075, c[2] - .078), (.088, c[1] + .012, c[2] - .03)], [.012, .022, .026, .022, .012], op="sub", col=BLOOD, k=.006),
-            *teeth((0, c[1] + .083, c[2] - .074), .07, 15, .02, curve=.75, thick=1.1), *teeth((0, c[1] + .08, c[2] - .118), .062, 14, .02, up=True, curve=.75, thick=1.1),
-            *[cap((x, c[1] + .06, c[2] + .1), (x * 1.5, c[1] - .05, c[2] - .12 - abs(x)), .007, .003, col=DARK, k=.004) for x in (-.06, -.045, .05, .065)]]
-    parts = [part("Torso", torso, (0, 0, 1.31), tris=1700, rough=.006), part("Head", head, (0, -.02, 2.2), "Torso", .006, 2000),
-             part("Eyes", mirror(lambda s: [ell((s * .035, c[1] + .07, c[2]), .009, col=(1, .97, .85), mat="glow")]), c, "Head", .0025, 90, grime=0)]
-    for s, n in ((-1, "L"), (1, "R")):
-        a, b, e, w = (s * .2, -.03, 2.14), (s * .33, -.12, 1.42), (s * .33, -.12, 1.42), (s * .3, .1, .62)
-        claws = [ell((w[0], w[1], w[2] - .06), (.022, .05, .075), col=bk, k=.02)]
-        for i in range(5):
-            y, o = w[1] - .05 + i * .026, (i - 2) * .02
-            claws += limb([(w[0], y, w[2] - .1), (w[0] + s * .012, y + o * .6, w[2] - .25), (w[0] - s * .02, y + o + .02, w[2] - .4), (w[0] - s * .05, y + o + .05, w[2] - .52)], [.013, .012, .01, .002], (.2, .17, .17), .006, .35)
-        parts += [part("Arm" + n, limb([a, (s * .28, -.07, 1.78), b], [.04, .03, .034], bk), a, "Torso", tris=300, rough=.004),
-                  part("Fore" + n, limb([e, (s * .33, -.01, 1.0), w], [.034, .025, .022], bk) + claws, e, "Arm" + n, .0085, 1000)]
-        h, k_, f = (s * .08, 0, 1.31), (s * .13, .09, .72), (s * .1, -.05, .06)
-        parts += [part("Leg" + n, limb([h, (s * .12, .05, 1.0), k_], [.055, .042, .038], bk), h, "Torso", tris=250),
-                  part("Shin" + n, limb([k_, (s * .12, .0, .4), f], [.038, .028, .022], bk) + [cap(f, (s * .12, .17, .02), .024, .014, col=bk)], k_, "Leg" + n, tris=300)]
-    return parts
+def grain(col, scale, level=.6, k=.12, seed=3):
+    """Paints streaks or blotches over everything added so far. `scale` may differ per axis."""
+    return _p(lambda p: level - noise(p, np.array(scale, float), seed), (0, 0, 0), (0, 0, 0), col, "paint", k, "body")
 
 
 def mannequin():
@@ -243,64 +188,6 @@ def mannequin():
         h, k_, a = (s * .085, 0, .93), (s * .09, .01, .52), (s * .09, -.02, .1)
         parts += [part("Leg" + n, [ell(h, .072, col=j, k=.002), cap((s * .086, 0, .86), (s * .09, .01, .59), .072, .05, col=p, k=.003)], h, "Torso", .01, 260, grime=.5),
                   part("Shin" + n, [ell(k_, .049, col=j, k=.002), cap((s * .09, .005, .46), (s * .09, -.015, .15), .05, .032, col=p, k=.003), ell(a, .033, col=j, k=.002), cap((s * .09, -.03, .04), (s * .095, .12, .025), .034, .024, col=p, k=.01)], k_, "Leg" + n, .009, 340)]
-    return parts
-
-
-def shelf_crawler():
-    f, r, b = (.34, .17, .15), (.45, .16, .13), (.6, .5, .4)
-    spine = [(0, .38, .42), (0, .15, .5), (0, -.12, .5), (0, -.38, .44), (0, -.62, .34)]
-    torso = [*chain(spine, [.075, .125, .115, .09, .05], col=f, k=.05),
-             *[ell((0, .34 - i * .085, .6 - .018 * abs(i - 2.5) ** 1.5), (.017, .022, .03), col=b, k=.012) for i in range(11)],
-             *[q for i in range(7) for s in (-1, 1) for q in chain([(0, .3 - i * .09, .56 - .01 * abs(i - 2)), (s * .11, .3 - i * .09, .53), (s * .135, .32 - i * .09, .43), (s * .07, .34 - i * .09, .35)], [.01, .013, .012, .008], col=b if i % 3 == 1 else r, k=.012)],
-             ell((0, .0, .36), (.07, .3, .045), op="sub", col=BLOOD, k=.03),
-             *chain([(0, -.62, .34), (.03, -.78, .26), (-.02, -.92, .2)], [.045, .025, .006], col=f, k=.03)]
-    c = (0, .6, .43)
-    head = [*chain([(0, .36, .42), (0, .47, .47), (0, .55, .45)], [.06, .045, .05], col=f, k=.03), ell(c, (.085, .12, .078), col=f, k=.03), ell((0, .55, .49), (.07, .1, .05), col=r, k=.03),
-            *mirror(lambda s: [ell((s * .05, .695, .465), (.024, .03, .018), op="sub", col=DARK, k=.012), ell((s * .078, .65, .45), (.014, .016, .012), op="sub", col=DARK, k=.008)]),
-            ell((0, .72, .4), (.058, .1, .035), op="sub", col=BLOOD, k=.01), *teeth((0, .715, .425), .05, 11, .034, curve=.9, jag=.4)]
-    jaw = [*mirror(lambda s: chain([(s * .07, .57, .4), (s * .06, .67, .355), (s * .012, .735, .35)], [.02, .017, .012], col=f, k=.01)), ell((0, .67, .345), (.05, .06, .012), col=BLOOD, k=.01), *teeth((0, .735, .352), .045, 10, .036, up=True, curve=.9, jag=.4)]
-    parts = [part("Torso", torso, (0, -.1, .45), voxel=.0105, tris=2600, rough=.008, rough_scale=30), part("Head", head, (0, .42, .44), "Torso", .0065, 1400, rough=.004, rough_scale=40),
-             part("Jaw", jaw, (0, .57, .4), "Head", .0055, 600),
-             part("Eyes", mirror(lambda s: [ell((s * .05, .69, .465), .014, col=(1, .62, .12), mat="glow"), ell((s * .077, .652, .45), .007, col=(1, .62, .12), mat="glow")]), c, "Head", .003, 160, grime=0)]
-    # human arms, used as legs
-    for i, y in enumerate((.26, -.08, -.42)):
-        for s, n in ((-1, "L"), (1, "R")):
-            z = .45 - i * .02
-            a, e, w = (s * .1, y, z), (s * .36, y + .06 - i * .06, .66 - i * .05), (s * .5, y + .12 - i * .1, .07)
-            fingers = [q for t in range(4) for q in chain([w, (w[0] + s * .05, w[1] + (t - 1.5) * .035 + .03, .035), (w[0] + s * .085, w[1] + (t - 1.5) * .06 + .05, .006)], [.017, .011, .003], col=r if t % 2 else f, k=.008)]
-            parts += [part("Arm%s%d" % (n, i), limb([a, ((a[0] + e[0]) / 2, (a[1] + e[1]) / 2, z + .13), e], [.042, .034, .03], f), a, "Torso", tris=230, rough=.006),
-                      part("Fore%s%d" % (n, i), limb([e, ((e[0] + w[0]) / 2 + s * .02, (e[1] + w[1]) / 2, .36), w], [.03, .022, .019], f) + fingers, e, "Arm%s%d" % (n, i), .009, 420)]
-    return parts
-
-
-def stock_thing():
-    k_, k2, fl, tp = (.5, .37, .23), (.4, .28, .17), (.38, .2, .17), (.62, .56, .42)
-
-    def crate(c, half, R, col=k_):
-        c, R = np.array(c), np.array(R)
-        out = [box(c, half, .012, col=col, k=.012, R=R)]
-        out.append(box(c, (.025, half[1] * 1.05, half[2] * 1.05), .001, op="paint", col=tp, k=.004, R=R))
-        out.append(box(c + R @ np.array([half[0] * .4, half[1], half[2] * .5]), (half[0] * .35, .03, .012), .001, op="paint", col=DARK, k=.004, R=R))
-        return out
-    torso = [ell((0, 0, 1.4), (.42, .29, .44), col=fl, k=.1), ell((0, .03, 1.02), (.36, .27, .32), col=fl, k=.1), cap((-.38, -.05, 1.74), (.38, -.05, 1.74), .16, col=fl, k=.1),
-             *crate((-.16, .19, 1.52), (.23, .15, .2), rot(6, 10, 12)), *crate((.22, .17, 1.22), (.2, .16, .24), rot(-8, -9, -14), k2), *crate((-.2, .15, 1.02), (.2, .16, .17), rot(4, -6, 20), k2),
-             *crate((.3, -.12, 1.7), (.23, .22, .19), rot(10, 18, 5)), *crate((-.34, -.14, 1.78), (.22, .2, .16), rot(-14, -16, 25), k2), *crate((.05, -.27, 1.35), (.32, .16, .36), rot(5, 3, -4)),
-             ell((.02, .33, 1.38), (.09, .2, .13), op="sub", col=BLOOD, k=.03), *teeth((.02, .285, 1.47), .07, 7, .09, curve=.3, jag=.5), *teeth((.02, .285, 1.29), .06, 6, .08, up=True, curve=.3, jag=.5)]
-    c = (0, .2, 1.99)
-    head = [cap((0, .02, 1.75), (0, .14, 1.93), .11, .09, col=fl, k=.05), *crate((0, .16, 2.05), (.18, .18, .17), rot(6, -7, 4)),
-            box((0, .35, 2.03), (.125, .15, .1), .01, op="sub", col=(.05, .02, .02), k=.01, R=rot(6, -7, 4)), ell((0, .2, 2.0), (.09, .1, .09), col=fl, k=.02),
-            ell((0, .29, 1.965), (.04, .03, .02), op="sub", col=DARK, k=.01),
-            box((-.2, .3, 2.22), (.09, .1, .008), .004, col=k2, k=.01, R=rot(35, 40)), box((.2, .3, 2.2), (.09, .1, .008), .004, col=k2, k=.01, R=rot(20, -50))]
-    parts = [part("Torso", torso, (0, 0, 1.0), voxel=.018, tris=2600, rough=.014, rough_scale=14, grime=.6), part("Head", head, (0, .05, 1.8), "Torso", .012, 1100, rough=.006, grime=.5),
-             part("Eyes", mirror(lambda s: [ell((s * .038, .29, 2.02), .014, col=(1, .12, .06), mat="glow")]), c, "Head", .004, 90, grime=0)]
-    for s, n in ((-1, "L"), (1, "R")):
-        a, e, w = (s * .5, -.02, 1.68), (s * .66, 0, 1.12), (s * .62, .14, .62)
-        fing = [q for t in range(4) for q in limb([(w[0], w[1] - .07 + t * .055, .55), (w[0], w[1] - .08 + t * .065, .42), (w[0] - s * .04, w[1] - .06 + t * .07, .31)], [.036, .03, .016], fl, .015, .2)]
-        parts += [part("Arm" + n, [cap(a, e, .16, .12, col=fl, k=.05), *crate((s * .6, 0, 1.42), (.15, .17, .15), rot(12, s * 14, 8), k2)], a, "Torso", .018, 600, rough=.012, grime=.6),
-                  part("Fore" + n, [cap(e, w, .12, .1, col=fl, k=.04), *crate((s * .65, .06, .9), (.13, .15, .13), rot(-15, s * 5, 20)), ell((w[0], w[1], .6), (.08, .12, .1), col=fl, k=.04), *fing], e, "Arm" + n, .015, 900, rough=.01, grime=.6)]
-        h, kn = (s * .2, 0, .9), (s * .23, .04, .46)
-        parts += [part("Leg" + n, [cap(h, kn, .17, .13, col=fl, k=.05)], h, "Torso", .02, 280, rough=.014, grime=.6),
-                  part("Shin" + n, [cap(kn, (s * .23, 0, .14), .13, .11, col=fl, k=.04), *crate((s * .23, .03, .15), (.16, .2, .148), rot(0, 0, s * 8), k2)], kn, "Leg" + n, .018, 420, rough=.008, grime=.6)]
     return parts
 
 
@@ -379,4 +266,5 @@ CUSTOMERS = {"customer_man": dict(), "customer_woman": dict(head_kw=dict(hair="l
              "customer_trucker": dict(head_kw=dict(hair="none", beard=True, cap_on=True), belly=.055, slim=1.1), "customer_hood": dict(head_kw=dict(hair="none", hood=True), slim=.95)}
 CAST = {k: (lambda kw=kw: person(**kw)) for k, kw in CUSTOMERS.items()}
 CAST.update({k + "_long": (lambda kw=kw: person(long_arms=True, **kw)) for k, kw in CUSTOMERS.items()})
-CAST.update(last_clerk=last_clerk, long_arm=long_arm, mannequin=mannequin, shelf_crawler=shelf_crawler, stock_thing=stock_thing, dead_channel=dead_channel, wet_child=wet_child, window_woman=window_woman)
+# The four monsters are in monsters.py.
+CAST.update(mannequin=mannequin, dead_channel=dead_channel, wet_child=wet_child, window_woman=window_woman)

@@ -1,54 +1,26 @@
-[gd_scene format=3 uid="uid://w0rfrpelhthq"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://chjqkxo6rq154" path="res://scenes/interactables/ActionProp.gd" id="1"]
-[ext_resource type="Script" uid="uid://08norrclhcrn" path="res://scripts/components/Interactable.gd" id="2"]
-
-[sub_resource type="StandardMaterial3D" id="m0"]
-albedo_color = Color(0.15, 0.1, 0.08, 1)
-
-[sub_resource type="BoxMesh" id="b0"]
-material = SubResource("m0")
-size = Vector3(0.16, 0.03, 0.16)
-
-[sub_resource type="StandardMaterial3D" id="m1"]
-albedo_color = Color(0.75, 0.6, 0.25, 1)
-
-[sub_resource type="BoxMesh" id="b1"]
-material = SubResource("m1")
-size = Vector3(0.12, 0.06, 0.12)
-
-[sub_resource type="StandardMaterial3D" id="m2"]
-albedo_color = Color(0.8, 0.8, 0.75, 1)
-
-[sub_resource type="BoxMesh" id="b2"]
-material = SubResource("m2")
-size = Vector3(0.03, 0.03, 0.03)
+[ext_resource type="Script" path="res://scenes/interactables/ActionProp.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/components/Interactable.gd" id="inter"]
+[ext_resource type="PackedScene" path="res://assets/models/station/bell.glb" id="3"]
 
 [sub_resource type="BoxShape3D" id="shape"]
-size = Vector3(0.24, 0.2, 0.24)
+size = Vector3(0.2, 0.18, 0.2)
 
-[node name="CounterBell" type="StaticBody3D" unique_id=211735987]
+[node name="CounterBell" type="StaticBody3D"]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1")
 action = &"ring_bell"
+sound = &"bell"
 
-[node name="Part0" type="MeshInstance3D" parent="." unique_id=253739088]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
-mesh = SubResource("b0")
+[node name="Model" parent="." instance=ExtResource("3")]
 
-[node name="Part1" type="MeshInstance3D" parent="." unique_id=1288348280]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-mesh = SubResource("b1")
-
-[node name="Part2" type="MeshInstance3D" parent="." unique_id=716715946]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, 0)
-mesh = SubResource("b2")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1649498046]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
 shape = SubResource("shape")
 
-[node name="Interactable" type="Node" parent="." unique_id=1473794526]
-script = ExtResource("2")
+[node name="Interactable" type="Node" parent="."]
+script = ExtResource("inter")
 prompt_text = "Ring the bell"
+cooldown = 0.6

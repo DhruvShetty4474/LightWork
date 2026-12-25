@@ -36,12 +36,18 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _turn(direction: int) -> void:
 	var last: int = ceili(_pages.size() / 2.0) - 1
+	var before: int = _spread
 	_spread = clampi(_spread + direction, 0, last)
+	if _spread != before:
+		AudioManager.play_ui(&"page")
 	for side: int in 2:
 		var index: int = _spread * 2 + side
 		_write(texts[side], _pages[index] if index < _pages.size() else "")
 		(papers[side].material as ShaderMaterial).set_shader_parameter("page_seed", index * 7.3 + 1.0)
-	hint.text = "[A] / [D] Turn page   %d/%d        [E] Close" % [_spread + 1, last + 1]
+	hint.text = "[%s] / [%s] Turn page   %d/%d        [%s] Close" % [
+		Settings.key_name(&"move_left"), Settings.key_name(&"move_right"), _spread + 1, last + 1,
+		Settings.key_name(&"interact")
+	]
 
 
 ## Shrinks the writing until the page fits, as anyone running out of paper would.
@@ -64,6 +70,7 @@ func _open(pages: Array[String], font: Font, font_size: int, cover_color: Color,
 	for paper: ColorRect in papers:
 		(paper.material as ShaderMaterial).set_shader_parameter("stain", stain)
 	root.show()
+	AudioManager.play_ui(&"book_open")
 	_turn(0)
 
 

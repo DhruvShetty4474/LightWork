@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SoundData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/SoundData.gd" id="data"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/coin_1.wav" id="s0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/coin_2.wav" id="s1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/coin_3.wav" id="s2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/coin_4.wav" id="s3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/coin_5.wav" id="s4"]
+
+[resource]
+script = ExtResource("data")
+id = &"coin"
+streams = Array[AudioStream]([ExtResource("s0"), ExtResource("s1"), ExtResource("s2"), ExtResource("s3"), ExtResource("s4")])
+bus = &"SFX"
+volume_db = -9.0

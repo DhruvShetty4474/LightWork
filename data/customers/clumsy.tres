@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CustomerProfile" format=3]
+
+[ext_resource type="Script" path="res://data/schema/CustomerProfile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"clumsy"
+personality = "Drops things"
+weight = 0.6
+walk_speed = 1.3
+min_items = 1
+max_items = 3
+budget = 20
+likes = Array[StringName]([&"orange_juice", &"tea", &"drink"])
+inspect_seconds = 1.4
+change_mind_chance = 0.12
+drop_chance = 0.4
+tidy_chance = 0.7
+fuel_chance = 0.05
+patience = 85.0
+queue_patience = 110.0
+payment = 0

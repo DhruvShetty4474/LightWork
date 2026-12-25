@@ -12,74 +12,75 @@ extends Node3D
 @export var clearings: Array[Rect2] = []
 ## Only trees the player can reach get collision.
 @export var reachable: Rect2 = Rect2(-16, -17, 32, 34)
-@export var trunk_material: Material
-@export var leaf_material: Material
+## Models to pick from. Each may hold several meshes.
+@export var trees: Array[PackedScene] = []
+## The forest is drawn in squares this wide, so that what is behind the player costs nothing.
+@export var chunk_size: float = 21.0
 
 
 func _ready() -> void:
-	var trees: Array[Transform3D] = _scatter()
-	var trunk: CylinderMesh = _cone(0.13, 0.2, 3.0)
-	_add_layer(trees, trunk, trunk_material, 1.5)
-	_add_layer(trees, _cone(0.0, 1.7, 2.8), leaf_material, 3.6)
-	_add_layer(trees, _cone(0.0, 1.3, 2.4), leaf_material, 5.0)
-	_add_layer(trees, _cone(0.0, 0.85, 2.0), leaf_material, 6.3)
+	var spots: Array[Transform3D] = _scatter()
+	var chunks: Dictionary[Vector3i, Array] = {}
+	for i: int in spots.size():
+		var cell: Vector2 = Vector2(spots[i].origin.x, spots[i].origin.z) / chunk_size
+		var key: Vector3i = Vector3i(floori(cell.x), floori(cell.y), i % trees.size())
+		if not chunks.has(key):
+			chunks[key] = []
+		chunks[key].append(spots[i])
+	for kind: int in trees.size():
+		var model: Node = trees[kind].instantiate()
+		for part: Node in model.find_children("*", "MeshInstance3D"):
+			for key: Vector3i in chunks:
+				if key.z == kind:
+					_add_layer(chunks[key], (part as MeshInstance3D).mesh)
+		model.free()
 	if not Engine.is_editor_hint():
-		_add_collision(trees)
+		_add_collision(spots)
 
 
 func _scatter() -> Array[Transform3D]:
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = forest_seed
-	var trees: Array[Transform3D] = []
+	var placed: Array[Transform3D] = []
 	for attempt: int in tree_count * 10:
-		if trees.size() >= tree_count:
+		if placed.size() >= tree_count:
 			break
 		var spot: Vector2 = area.position + Vector2(rng.randf(), rng.randf()) * area.size
-		if not _is_free(spot, trees):
+		if not _is_free(spot, placed):
 			continue
 		var size: float = rng.randf_range(0.8, 1.45)
 		var tree_basis: Basis = Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * size)
-		trees.append(Transform3D(tree_basis, Vector3(spot.x, -0.05, spot.y)))
-	return trees
+		placed.append(Transform3D(tree_basis, Vector3(spot.x, -0.05, spot.y)))
+	return placed
 
 
-func _is_free(spot: Vector2, trees: Array[Transform3D]) -> bool:
+func _is_free(spot: Vector2, placed: Array[Transform3D]) -> bool:
 	for clearing: Rect2 in clearings:
 		if clearing.has_point(spot):
 			return false
-	for tree: Transform3D in trees:
+	for tree: Transform3D in placed:
 		if Vector2(tree.origin.x, tree.origin.z).distance_to(spot) < min_spacing:
 			return false
 	return true
 
 
-func _cone(top: float, bottom: float, height: float) -> CylinderMesh:
-	var mesh: CylinderMesh = CylinderMesh.new()
-	mesh.top_radius = top
-	mesh.bottom_radius = bottom
-	mesh.height = height
-	mesh.radial_segments = 6
-	mesh.rings = 1
-	return mesh
-
-
-func _add_layer(trees: Array[Transform3D], mesh: Mesh, material: Material, height: float) -> void:
+func _add_layer(spots: Array, mesh: Mesh) -> void:
 	var multimesh: MultiMesh = MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	multimesh.mesh = mesh
-	multimesh.instance_count = trees.size()
-	for i: int in trees.size():
-		multimesh.set_instance_transform(i, trees[i].translated_local(Vector3.UP * height))
+	multimesh.instance_count = spots.size()
+	for i: int in spots.size():
+		multimesh.set_instance_transform(i, spots[i] as Transform3D)
 	var instance: MultiMeshInstance3D = MultiMeshInstance3D.new()
 	instance.multimesh = multimesh
-	instance.material_override = material
+	instance.layers = RoomLayers.OUTSIDE
 	add_child(instance)
 
 
-func _add_collision(trees: Array[Transform3D]) -> void:
+func _add_collision(spots: Array[Transform3D]) -> void:
 	var body: StaticBody3D = StaticBody3D.new()
 	add_child(body)
-	for tree: Transform3D in trees:
+	for tree: Transform3D in spots:
 		if not reachable.has_point(Vector2(tree.origin.x, tree.origin.z)):
 			continue
 		var cylinder: CylinderShape3D = CylinderShape3D.new()

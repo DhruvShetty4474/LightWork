@@ -13,6 +13,18 @@
 [ext_resource type="AudioStream" path="res://assets/audio/entities/wet_child_attack.wav" id="snd_attack"]
 [ext_resource type="Script" path="res://data/schema/VoiceData.gd" id="voice"]
 [ext_resource type="Resource" path="res://data/voices/wet_child.tres" id="v_wet_child"]
+[ext_resource type="Script" path="res://scripts/components/abilities/ProductAbility.gd" id="ab_p"]
+[ext_resource type="Resource" path="res://data/products/candy.tres" id="gift"]
+
+[sub_resource type="Resource" id="abx0"]
+script = ExtResource("ab_p")
+trick = 7
+gift = ExtResource("gift")
+limit = 3
+min_gap = 6.0
+max_gap = 12.0
+what = "It leaves sweets on the floor, for somebody."
+sound = &"place_bag"
 
 [sub_resource type="Resource" id="ab0"]
 script = ExtResource("ab_dist")
@@ -43,7 +55,7 @@ speed = 1.0
 
 [sub_resource type="Resource" id="f0"]
 script = ExtResource("f")
-text = "Child-sized. Black hair, hanging as if soaked."
+text = "A mul gwishin, a drowned child. Festive hanbok gone grey with silt, soaked black hair, arms too long."
 
 [sub_resource type="Resource" id="f1"]
 script = ExtResource("f")
@@ -91,7 +103,7 @@ unidentified_name = "A small figure"
 category = 2
 appearance = SubResource("look")
 behaviour = SubResource("beh")
-abilities = Array[ExtResource("base")]([SubResource("ab0")])
+abilities = Array[ExtResource("base")]([SubResource("ab0"), SubResource("abx0")])
 facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResource("f2"), SubResource("f3"), SubResource("f4")])
 variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
 identify_text = "There are no children here after midnight, whatever you see."

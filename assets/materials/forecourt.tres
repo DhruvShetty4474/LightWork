@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/ground.gdshader" id="0"]
+[ext_resource type="Texture2D" path="res://assets/textures/surfaces/concrete.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/surfaces/concrete_n.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/surfaces/concrete_r.jpg" id="3"]
+
+[resource]
+resource_name = "forecourt"
+shader = ExtResource("0")
+shader_parameter/albedo_tex = ExtResource("1")
+shader_parameter/normal_tex = ExtResource("2")
+shader_parameter/rough_tex = ExtResource("3")
+shader_parameter/tint = Color(1.02, 0.99, 0.94, 1)
+shader_parameter/repeat_metres = 3.4
+shader_parameter/relief = 1.0
+shader_parameter/cracks = 0.35
+shader_parameter/stains = 0.8
+shader_parameter/puddles = 0.34
+shader_parameter/wetness = 0.0

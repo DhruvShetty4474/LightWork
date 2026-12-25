@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SoundData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/SoundData.gd" id="data"]
+[ext_resource type="AudioStream" path="res://assets/audio/loops/dread.ogg" id="s0"]
+
+[resource]
+script = ExtResource("data")
+id = &"dread"
+streams = Array[AudioStream]([ExtResource("s0")])
+bus = &"Horror"
+volume_db = -15.0
+fade_in_seconds = 6.0
+fade_out_seconds = 8.0
+is_loop = true

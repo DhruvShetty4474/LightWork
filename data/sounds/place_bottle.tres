@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SoundData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/SoundData.gd" id="data"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/place_bottle_1.wav" id="s0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/place_bottle_2.wav" id="s1"]
+
+[resource]
+script = ExtResource("data")
+id = &"place_bottle"
+streams = Array[AudioStream]([ExtResource("s0"), ExtResource("s1")])
+bus = &"SFX"
+volume_db = -9.0
+priority = 3
+max_distance = 8.0

@@ -1,17 +1,20 @@
 [gd_scene format=3 uid="uid://bf7hxv4yrjapm"]
 
 [ext_resource type="Script" uid="uid://bdvrg85ta2wfs" path="res://scenes/player/Player.gd" id="1"]
-[ext_resource type="AudioStream" path="res://assets/audio/footstep.wav" id="2"]
+[ext_resource type="Script" path="res://scenes/player/Flashlight.gd" id="5"]
+[ext_resource type="Script" path="res://scenes/player/Hands.gd" id="6"]
+[ext_resource type="Script" path="res://scenes/player/Nerves.gd" id="7"]
 [ext_resource type="Script" path="res://scenes/npcs/EntityVisual.gd" id="3"]
 [ext_resource type="Resource" path="res://data/clerk_look.tres" id="4"]
 
 [sub_resource type="CapsuleShape3D" id="body"]
+resource_local_to_scene = true
 radius = 0.3
 height = 1.75
 
 [node name="Player" type="CharacterBody3D" unique_id=1033941111 groups=["player"]]
 collision_layer = 2
-collision_mask = 9
+collision_mask = 25
 script = ExtResource("1")
 body_look = ExtResource("4")
 
@@ -25,8 +28,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1706002754]
 current = true
 fov = 70.0
-near = 0.03
-far = 60.0
+near = 0.04
+far = 420.0
 
 [node name="Flashlight" type="SpotLight3D" parent="Head/Camera3D" unique_id=1274330068]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.15, 0)
@@ -36,14 +39,17 @@ light_energy = 7.0
 shadow_enabled = true
 spot_range = 14.0
 spot_angle = 28.0
+script = ExtResource("5")
 
 [node name="InteractRay" type="RayCast3D" parent="Head/Camera3D" unique_id=934580269]
 target_position = Vector3(0, 0, -2.8)
 collision_mask = 5
 
-[node name="Footstep" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("2")
-volume_db = -14.0
+[node name="Hands" type="Node3D" parent="Head/Camera3D"]
+script = ExtResource("6")
+
+[node name="Nerves" type="Node" parent="."]
+script = ExtResource("7")
 
 [node name="Body" type="Node3D" parent="."]
 script = ExtResource("3")

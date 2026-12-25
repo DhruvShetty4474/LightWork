@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/interactables/Door.gd" id="door_gd"]
+[ext_resource type="Script" path="res://scripts/components/Interactable.gd" id="inter"]
+[ext_resource type="Script" path="res://scenes/interactables/ShelfUnit.gd" id="unit"]
+[ext_resource type="PackedScene" path="res://assets/models/station/fridge_case_open.glb" id="case"]
+[ext_resource type="PackedScene" path="res://assets/models/station/fridge_door.glb" id="door"]
+
+[sub_resource type="BoxShape3D" id="side"]
+size = Vector3(0.022, 1.92, 0.45)
+
+[sub_resource type="BoxShape3D" id="shelf"]
+size = Vector3(0.756, 0.02, 0.46)
+
+[sub_resource type="BoxShape3D" id="base"]
+size = Vector3(0.8, 0.2, 0.56)
+
+[sub_resource type="BoxShape3D" id="top"]
+size = Vector3(0.8, 0.04, 0.45)
+
+[sub_resource type="BoxShape3D" id="fshape"]
+size = Vector3(0.78, 1.92, 0.05)
+
+[node name="Fridge" type="Node3D"]
+
+[node name="Case" parent="." instance=ExtResource("case")]
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Base" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.33)
+shape = SubResource("base")
+
+[node name="SideL" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39, 1.16, -0.37)
+shape = SubResource("side")
+
+[node name="SideR" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39, 1.16, -0.37)
+shape = SubResource("side")
+
+[node name="Top" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.11, -0.37)
+shape = SubResource("top")
+
+[node name="Shelf1" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.208, -0.35)
+shape = SubResource("shelf")
+
+[node name="Shelf2" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.599, -0.35)
+shape = SubResource("shelf")
+
+[node name="Shelf3" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.989, -0.35)
+shape = SubResource("shelf")
+
+[node name="Shelf4" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.379, -0.35)
+shape = SubResource("shelf")
+
+[node name="Shelf5" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.738, -0.35)
+shape = SubResource("shelf")
+
+[node name="Shelves" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.575)
+script = ExtResource("unit")
+shelf_type = &"cold"
+length = 0.74
+depth = 0.46
+bays = 1
+tiers = PackedFloat32Array(0.22, 0.611, 1.001, 1.391, 1.75)
+top_clearance = 0.31
+is_lit = true
+
+[node name="Door" type="AnimatableBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39, 0.2, 0)
+collision_layer = 4
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("door_gd")
+open_angle_degrees = 80.0
+opens_to_front = true
+open_sound = &"fridge_open"
+close_sound = &"fridge_close"
+closes_after = 12.0
+
+[node name="Model" parent="Door" instance=ExtResource("door")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39, 0.96, 0)
+shape = SubResource("fshape")
+
+[node name="Interactable" type="Node" parent="Door"]
+script = ExtResource("inter")
+prompt_text = "Open door"

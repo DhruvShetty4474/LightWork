@@ -26,10 +26,24 @@ signal house_rule_broken(rule: HouseRule)
 signal zone_occupied(rule: ForbiddenZoneRule, is_occupied: bool)
 signal disturbance_changed(kind: StringName, is_active: bool)
 
+# Products and stock
+signal shelf_changed(shelf: ProductShelf)
+signal box_changed(box: StockBox)
+signal product_used(product: ProductData)
+signal product_broken(product: ProductData)
+signal spill_made
+signal held_changed(text: String)
+
+# Checkout
+signal checkout_changed(state: int)
+signal sale_completed(total: int)
+
 # Entities
 signal entity_observed(entity: EntityData, trigger: StringName)
 signal encounter_ended(encounter: Encounter)
 signal diary_updated
+## An entity did something to the store. what is written for the diary.
+signal entity_meddled(entity: EntityData, what: String, product: ProductData)
 
 # Reading: any of the opened signals locks the player until reading_closed
 signal note_discovered(note: RuleNoteData)
@@ -43,6 +57,9 @@ signal prompt_changed(text: String)
 signal message_shown(text: String)
 signal subtitle_shown(text: String)
 signal stamina_changed(ratio: float)
+signal battery_changed(ratio: float, is_on: bool)
+signal fear_changed(fear: float)
+signal pause_changed(is_paused: bool)
 signal camera_switched(camera_label: String)
 
 @warning_ignore_restore("unused_signal")

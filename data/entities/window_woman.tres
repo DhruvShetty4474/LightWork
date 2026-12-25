@@ -13,8 +13,17 @@
 [ext_resource type="AudioStream" path="res://assets/audio/entities/window_woman_attack.wav" id="snd_attack"]
 [ext_resource type="Script" path="res://data/schema/VoiceData.gd" id="voice"]
 [ext_resource type="Resource" path="res://data/voices/window_woman.tres" id="v_window_woman"]
-[ext_resource type="AudioStream" path="res://assets/audio/door.wav" id="bang"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/door_metal_close_2.wav" id="bang"]
 [ext_resource type="Script" uid="uid://bdh16r3qchuka" path="res://scripts/components/abilities/TeleportAbility.gd" id="ab_tele"]
+[ext_resource type="Script" path="res://scripts/components/abilities/DoorAbility.gd" id="ab_d"]
+
+[sub_resource type="Resource" id="abx0"]
+script = ExtResource("ab_d")
+reach = 11.5
+limit = 4
+min_gap = 7.0
+max_gap = 14.0
+what = "The doors near the window open when it breathes."
 
 [sub_resource type="Resource" id="ab0"]
 script = ExtResource("ab_dist")
@@ -44,7 +53,7 @@ bang_sound = ExtResource("bang")
 
 [sub_resource type="Resource" id="f0"]
 script = ExtResource("f")
-text = "A tall woman in white. Her hair covers her face."
+text = "A cheonyeo gwishin: a woman who died unmarried. White burial hanbok, long loose hair over her face, blood down her front. No feet."
 
 [sub_resource type="Resource" id="f1"]
 script = ExtResource("f")
@@ -92,7 +101,7 @@ unidentified_name = "A woman outside"
 category = 2
 appearance = SubResource("look")
 behaviour = SubResource("beh")
-abilities = Array[ExtResource("base")]([SubResource("ab0"), SubResource("ab1")])
+abilities = Array[ExtResource("base")]([SubResource("ab0"), SubResource("ab1"), SubResource("abx0")])
 facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResource("f2"), SubResource("f3"), SubResource("f4")])
 variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
 identify_text = "Someone may stand outside the front window. She is not waiting for us to open."

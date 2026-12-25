@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CustomerProfile" format=3]
+
+[ext_resource type="Script" path="res://data/schema/CustomerProfile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"commuter"
+personality = "In a hurry"
+weight = 1.2
+walk_speed = 1.6
+min_items = 1
+max_items = 2
+budget = 14
+likes = Array[StringName]([&"coffee_can", &"sandwich", &"energy_bar"])
+inspect_seconds = 0.8
+change_mind_chance = 0.05
+drop_chance = 0.03
+tidy_chance = 0.4
+fuel_chance = 0.25
+patience = 60.0
+queue_patience = 70.0
+payment = 1

@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/ground.gdshader" id="0"]
+[ext_resource type="Texture2D" path="res://assets/textures/surfaces/pavement.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/surfaces/pavement_n.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/surfaces/pavement_r.jpg" id="3"]
+
+[resource]
+resource_name = "pavement"
+shader = ExtResource("0")
+shader_parameter/albedo_tex = ExtResource("1")
+shader_parameter/normal_tex = ExtResource("2")
+shader_parameter/rough_tex = ExtResource("3")
+shader_parameter/tint = Color(1, 0.98, 0.95, 1)
+shader_parameter/repeat_metres = 2.4
+shader_parameter/relief = 1.0
+shader_parameter/cracks = 0.15
+shader_parameter/stains = 0.5
+shader_parameter/puddles = 0.18
+shader_parameter/wetness = 0.0

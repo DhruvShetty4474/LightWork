@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/station/car_pickup.glb" id="1"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(5.3, 0.88, 1.94)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(1.06, 0.69, 1.552)
+
+[node name="CarPickup" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+
+[node name="Body" type="StaticBody3D" parent="."]
+metadata/surface = &"metal"
+
+[node name="Shape1" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0)
+shape = SubResource("s0")
+
+[node name="Shape2" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 1.445, 0)
+shape = SubResource("s1")

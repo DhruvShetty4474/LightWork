@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/products.png" id="albedo"]
+
+[resource]
+resource_name = "products"
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 1)
+albedo_texture = ExtResource("albedo")
+texture_filter = 5
+metallic = 0.0
+metallic_specular = 0.5
+roughness = 0.4

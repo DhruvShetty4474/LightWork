@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ProductData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/ProductData.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/products/coffee_can.res" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"coffee_can"
+display_name = "Iced Coffee"
+brand = "NIGHTHAWK"
+category = &"drink"
+description = "Cold. Bitter. Honest."
+price = 3
+mesh = ExtResource("2")
+size = Vector3(0.054, 0.145, 0.054)
+label_cell = 36
+is_round = true
+weight = 0.25
+handling = &"can"
+is_fragile = false
+shelf_type = &"cold"
+is_stackable = false
+box_quantity = 24
+use = 2
+uses = 1
+buy_weight = 1.4

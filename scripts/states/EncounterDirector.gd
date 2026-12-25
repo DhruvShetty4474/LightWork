@@ -5,6 +5,7 @@ extends Node3D
 const ENTITY_SCENE: PackedScene = preload("res://scenes/npcs/Entity.tscn")
 const HUMAN_PAY: int = 4
 const HANDLED_PAY: int = 15
+const EMPTY_HANDED_COST: int = 2
 
 var active: Array[Encounter] = []
 
@@ -38,14 +39,20 @@ func start_encounter(planned: PlannedEncounter) -> Encounter:
 	return encounter
 
 
-## One customer and one haunting at a time, and never two with clashing instructions.
+## Never too many at once, and never a customer and a haunting with clashing instructions.
+## Customers can't clash with each other: only the one at the till is being dealt with.
 func _can_start(planned: PlannedEncounter) -> bool:
+	var is_customer: bool = planned.entity.is_customer()
+	var alike: int = 0
 	for encounter: Encounter in active:
-		if encounter.get_data().is_customer() == planned.entity.is_customer():
+		if encounter.get_data().is_customer() == is_customer:
+			alike += 1
+			if not planned.entity.is_human() and encounter.get_data() == planned.entity:
+				return false
+		elif encounter.planned.variant.conflicts_with(planned.variant):
 			return false
-		if encounter.planned.variant.conflicts_with(planned.variant):
-			return false
-	return true
+	var shift: ShiftData = ShiftManager.shift
+	return alike < (shift.max_customers_inside if is_customer else shift.max_active_hauntings)
 
 
 func _on_shift_started() -> void:
@@ -91,6 +98,8 @@ func _on_player_action(action: StringName, target: Node) -> void:
 
 func _on_encounter_finished(encounter: Encounter) -> void:
 	active.erase(encounter)
+	if encounter.get_data().is_customer():
+		Checkout.find(get_tree()).finish(encounter.entity, encounter.last_action == Responses.SERVE)
 	var data: EntityData = encounter.get_data()
 	_send_away(encounter)
 	ShiftManager.end_anomaly(data.id)
@@ -98,7 +107,7 @@ func _on_encounter_finished(encounter: Encounter) -> void:
 		if encounter.outcome == Encounter.Outcome.HANDLED:
 			ShiftManager.add_pay(HUMAN_PAY)
 		elif encounter.outcome == Encounter.Outcome.LEFT:
-			EventBus.message_shown.emit("The customer gives up and leaves.")
+			_explain_leaving(encounter.entity)
 		return
 	EventBus.encounter_ended.emit(encounter)
 	match encounter.outcome:
@@ -127,6 +136,16 @@ func _send_away(encounter: Encounter) -> void:
 		else:
 			entity.sounds.give_up()
 	entity.leave()
+
+
+func _explain_leaving(customer: Entity) -> void:
+	if customer.gave_up_because == &"nothing":
+		ShiftManager.add_pay(-EMPTY_HANDED_COST)
+		EventBus.message_shown.emit("They couldn't find anything. The shelves need filling.  -$%d" % EMPTY_HANDED_COST)
+	elif customer.gave_up_because == &"queue":
+		EventBus.message_shown.emit("Somebody in the queue has had enough.")
+	else:
+		EventBus.message_shown.emit("The customer gives up and leaves.")
 
 
 func _describe_failure(encounter: Encounter) -> String:

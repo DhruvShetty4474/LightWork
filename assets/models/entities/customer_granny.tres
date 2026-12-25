@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/body.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/entities/customer_granny_c.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/entities/customer_granny_n.webp" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/entities/customer_granny_r.webp" id="4"]
+
+[resource]
+resource_name = "body"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/albedo_map = ExtResource("2")
+shader_parameter/normal_map = ExtResource("3")
+shader_parameter/surface_map = ExtResource("4")
+shader_parameter/top_tint = Color(0.47, 0.32, 0.5, 1)
+shader_parameter/hair_tint = Color(0.56, 0.55, 0.545, 1)
+metadata/top_choices = PackedColorArray(0.47, 0.32, 0.5, 1, 0.6, 0.27, 0.26, 1, 0.28, 0.46, 0.46, 1, 0.66, 0.45, 0.28, 1)
+metadata/hair_choices = PackedColorArray(0.56, 0.55, 0.545, 1, 0.26, 0.21, 0.19, 1, 0.78, 0.775, 0.76, 1)

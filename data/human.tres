@@ -10,6 +10,13 @@
 [ext_resource type="PackedScene" path="res://assets/models/entities/customer_woman.glb" id="body_customer_woman"]
 [ext_resource type="PackedScene" path="res://assets/models/entities/customer_trucker.glb" id="body_customer_trucker"]
 [ext_resource type="PackedScene" path="res://assets/models/entities/customer_hood.glb" id="body_customer_hood"]
+[ext_resource type="PackedScene" path="res://assets/models/entities/customer_student.glb" id="body_customer_student"]
+[ext_resource type="PackedScene" path="res://assets/models/entities/customer_bangs.glb" id="body_customer_bangs"]
+[ext_resource type="PackedScene" path="res://assets/models/entities/customer_glasses.glb" id="body_customer_glasses"]
+[ext_resource type="PackedScene" path="res://assets/models/entities/customer_silver.glb" id="body_customer_silver"]
+[ext_resource type="PackedScene" path="res://assets/models/entities/customer_granny.glb" id="body_customer_granny"]
+[ext_resource type="PackedScene" path="res://assets/models/entities/customer_elder.glb" id="body_customer_elder"]
+[ext_resource type="PackedScene" path="res://assets/models/entities/customer_runner.glb" id="body_customer_runner"]
 [ext_resource type="Script" path="res://data/schema/VoiceData.gd" id="voice"]
 [ext_resource type="Resource" path="res://data/voices/reader_118.tres" id="v_reader_118"]
 [ext_resource type="Resource" path="res://data/voices/reader_4441.tres" id="v_reader_4441"]
@@ -23,7 +30,7 @@
 
 [sub_resource type="Resource" id="look"]
 script = ExtResource("a")
-bodies = Array[PackedScene]([ExtResource("body_customer_man"), ExtResource("body_customer_woman"), ExtResource("body_customer_trucker"), ExtResource("body_customer_hood")])
+bodies = Array[PackedScene]([ExtResource("body_customer_man"), ExtResource("body_customer_woman"), ExtResource("body_customer_trucker"), ExtResource("body_customer_hood"), ExtResource("body_customer_student"), ExtResource("body_customer_bangs"), ExtResource("body_customer_glasses"), ExtResource("body_customer_silver"), ExtResource("body_customer_granny"), ExtResource("body_customer_elder"), ExtResource("body_customer_runner")])
 step_pitch = 1.0
 random_clothes = true
 

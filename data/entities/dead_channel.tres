@@ -14,6 +14,13 @@
 [ext_resource type="AudioStream" path="res://assets/audio/entities/dead_channel_attack.wav" id="snd_attack"]
 [ext_resource type="Script" path="res://data/schema/VoiceData.gd" id="voice"]
 [ext_resource type="Resource" path="res://data/voices/dead_channel.tres" id="v_dead_channel"]
+[ext_resource type="Script" path="res://scripts/components/abilities/DoorAbility.gd" id="ab_d"]
+
+[sub_resource type="Resource" id="abx0"]
+script = ExtResource("ab_d")
+reach = 40.0
+limit = 4
+what = "Doors move that nobody on the cameras is near."
 
 [sub_resource type="Resource" id="ab0"]
 script = ExtResource("ab_dist")
@@ -92,7 +99,7 @@ display_name = "Dead Channel"
 unidentified_name = "A figure in the static"
 appearance = SubResource("look")
 behaviour = SubResource("beh")
-abilities = Array[ExtResource("base")]([SubResource("ab0"), SubResource("ab1")])
+abilities = Array[ExtResource("base")]([SubResource("ab0"), SubResource("ab1"), SubResource("abx0")])
 facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResource("f2"), SubResource("f3"), SubResource("f4")])
 variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
 identify_text = "If the cameras fill with static, look for the one who stands inside it."

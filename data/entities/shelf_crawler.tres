@@ -12,6 +12,18 @@
 [ext_resource type="AudioStream" path="res://assets/audio/entities/shelf_crawler_attack.wav" id="snd_attack"]
 [ext_resource type="Script" path="res://data/schema/VoiceData.gd" id="voice"]
 [ext_resource type="Resource" path="res://data/voices/shelf_crawler.tres" id="v_shelf_crawler"]
+[ext_resource type="Script" path="res://scripts/components/abilities/ProductAbility.gd" id="ab_p"]
+
+[sub_resource type="Resource" id="abx0"]
+script = ExtResource("ab_p")
+trick = 0
+reach = 2.6
+amount = 3
+limit = 5
+min_gap = 4.0
+max_gap = 8.0
+what = "It climbs through the shelves, and everything comes off."
+sound = &"rattle"
 
 [sub_resource type="Resource" id="look"]
 script = ExtResource("a")
@@ -34,7 +46,7 @@ speed = 1.8
 
 [sub_resource type="Resource" id="f0"]
 script = ExtResource("f")
-text = "Long, low, with too many legs. Two amber eyes."
+text = "Somebody bent over backwards, running on four hands. The head hangs upside down, smiling. The belly is open and the ribs stand up like a trap."
 
 [sub_resource type="Resource" id="f1"]
 script = ExtResource("f")
@@ -78,13 +90,14 @@ avoid_text = "Keep your light off it. It will follow the beam home."
 script = ExtResource("d")
 id = &"shelf_crawler"
 display_name = "The Shelf Crawler"
+abilities = Array[ExtResource("base")]([SubResource("abx0")])
 unidentified_name = "Something low to the floor"
 category = 3
 appearance = SubResource("look")
 behaviour = SubResource("beh")
 facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResource("f2"), SubResource("f3"), SubResource("f4")])
 variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
-identify_text = "Something lives under the bottom shelves. You will see its eyes first."
+identify_text = "Something lives under the bottom shelves. If a face down there is upside down, it can feel you moving."
 consequence_text = "It eats from the feet up."
 danger_delay = 6.0
 loop_sound = ExtResource("snd_loop")

@@ -11,6 +11,8 @@ const REACTION_SECONDS: float = 2.5
 const MISTAKE_SECONDS: float = 1.5
 ## An entity nobody has noticed turns dangerous anyway after this long.
 const UNNOTICED_SECONDS: float = 25.0
+## Patience won back each time the clerk gets on with it.
+const ATTENTION_SECONDS: float = 7.0
 const CONTACT_DISTANCE: float = 1.1
 const CLOSE_DISTANCE: float = 4.5
 
@@ -48,6 +50,11 @@ func tick(delta: float) -> void:
 		return
 	_age += delta
 	entity.tick(_player, delta, is_dangerous)
+	if entity.gave_up_because != &"":
+		_finish(Outcome.LEFT)
+		return
+	if entity.was_attended():
+		_notice_age = maxf(_notice_age - ATTENTION_SECONDS, 0.0)
 	_update_observations(delta)
 	if is_noticed:
 		_notice_age += delta
@@ -68,6 +75,11 @@ func handle_action(action: StringName, target: Node) -> bool:
 		_finish(Outcome.VIOLATED)
 		return true
 	return false
+
+
+## People wait as long as their nature lets them. Other things keep their own time.
+func get_patience() -> float:
+	return entity.profile.patience if get_data().is_human() else get_data().patience
 
 
 func get_observed() -> Array[StringName]:
@@ -128,7 +140,7 @@ func _judge_held_responses(delta: float) -> void:
 func _update_danger() -> void:
 	var data: EntityData = get_data()
 	if data.is_customer():
-		if is_noticed and _notice_age >= data.patience:
+		if is_noticed and _notice_age >= get_patience():
 			if planned.variant.correct == Responses.IGNORE:
 				_finish(Outcome.HANDLED)
 			else:

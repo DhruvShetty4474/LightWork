@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SoundData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/SoundData.gd" id="data"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/door_metal_open_1.wav" id="s0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/door_metal_open_2.wav" id="s1"]
+
+[resource]
+script = ExtResource("data")
+id = &"door_metal_open"
+streams = Array[AudioStream]([ExtResource("s0"), ExtResource("s1")])
+bus = &"SFX"
+volume_db = -6.0
+priority = 6
+max_distance = 26.0

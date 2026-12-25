@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/foliage.gdshader" id="0"]
+[ext_resource type="Texture2D" path="res://assets/textures/surfaces/needles.png" id="1"]
+
+[resource]
+resource_name = "needles"
+shader = ExtResource("0")
+shader_parameter/albedo_tex = ExtResource("1")
+shader_parameter/tint = Color(0.62, 0.68, 0.58, 1)
+shader_parameter/sway = 0.02

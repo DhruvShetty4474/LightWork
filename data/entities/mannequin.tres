@@ -10,6 +10,16 @@
 [ext_resource type="AudioStream" path="res://assets/audio/entities/mannequin_loop.wav" id="snd_loop"]
 [ext_resource type="AudioStream" path="res://assets/audio/entities/mannequin_alert.wav" id="snd_alert"]
 [ext_resource type="AudioStream" path="res://assets/audio/entities/mannequin_attack.wav" id="snd_attack"]
+[ext_resource type="Script" path="res://scripts/components/abilities/ProductAbility.gd" id="ab_p"]
+
+[sub_resource type="Resource" id="abx0"]
+script = ExtResource("ab_p")
+trick = 2
+reach = 0.0
+limit = 4
+min_gap = 6.0
+max_gap = 11.0
+what = "Whole shelves have changed places."
 
 [sub_resource type="Resource" id="look"]
 script = ExtResource("a")
@@ -68,6 +78,7 @@ avoid_text = "Do not ring the bell. It knows what that means."
 script = ExtResource("d")
 id = &"mannequin"
 display_name = "The Display Model"
+abilities = Array[ExtResource("base")]([SubResource("abx0")])
 unidentified_name = "A shop dummy"
 appearance = SubResource("look")
 behaviour = SubResource("beh")

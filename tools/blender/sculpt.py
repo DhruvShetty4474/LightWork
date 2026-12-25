@@ -224,7 +224,7 @@ def export(model, folder):
         o.select_set(True)
     path = os.path.join(folder, model + ".glb")
     logging.getLogger("io_scene_gltf2").setLevel(logging.ERROR)
-    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, export_animations=False,
+    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, use_active_scene=True, export_animations=False,
                               export_vertex_color="ACTIVE", export_texcoords=False, export_yup=True)
     root.location = old
     tris = sum(len(p.vertices) - 2 for o in obs if o.type == "MESH" for p in o.data.polygons)

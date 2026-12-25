@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ProductData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/ProductData.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/products/engine_oil.res" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"engine_oil"
+display_name = "Engine Oil"
+brand = "TORQUE"
+category = &"auto"
+description = "5W-30."
+price = 14
+mesh = ExtResource("2")
+size = Vector3(0.12, 0.25, 0.075)
+label_cell = 43
+is_round = false
+weight = 1.0
+handling = &"jug"
+is_fragile = false
+shelf_type = &"auto"
+is_stackable = false
+box_quantity = 8
+use = 6
+uses = 1
+buy_weight = 0.9

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/items/Product.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/components/Interactable.gd" id="2"]
+
+[node name="Product" type="RigidBody3D"]
+script = ExtResource("1")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+visibility_range_end = 26.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+
+[node name="Interactable" type="Node" parent="."]
+script = ExtResource("2")

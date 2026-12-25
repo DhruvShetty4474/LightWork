@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CustomerProfile" format=3]
+
+[ext_resource type="Script" path="res://data/schema/CustomerProfile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"elderly"
+personality = "Reads every label"
+weight = 0.7
+walk_speed = 0.85
+min_items = 1
+max_items = 3
+budget = 18
+likes = Array[StringName]([&"biscuits", &"tea", &"mints", &"soap"])
+inspect_seconds = 4.2
+change_mind_chance = 0.2
+drop_chance = 0.05
+tidy_chance = 0.9
+fuel_chance = 0.05
+patience = 130.0
+queue_patience = 160.0
+payment = 2

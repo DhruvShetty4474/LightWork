@@ -11,7 +11,7 @@
 
 [resource]
 script = ExtResource("v")
-bodies = Array[StringName]([&"customer_woman"])
+bodies = Array[StringName]([&"customer_woman", &"customer_granny", &"customer_runner"])
 greet = Array[AudioStream]([ExtResource("1"), ExtResource("2"), ExtResource("3")])
 thanks = Array[AudioStream]([ExtResource("4"), ExtResource("5")])
 refused = Array[AudioStream]([ExtResource("6")])

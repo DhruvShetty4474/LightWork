@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SoundData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/SoundData.gd" id="data"]
+[ext_resource type="AudioStream" path="res://assets/audio/loops/crickets.ogg" id="s0"]
+
+[resource]
+script = ExtResource("data")
+id = &"crickets"
+streams = Array[AudioStream]([ExtResource("s0")])
+bus = &"Environment"
+volume_db = -20.0
+is_loop = true

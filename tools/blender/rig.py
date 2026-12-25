@@ -137,7 +137,7 @@ def rig(model, folder):
         return arm, body
     path = os.path.join(folder, model + ".glb")
     logging.getLogger("io_scene_gltf2").setLevel(logging.ERROR)
-    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, export_animations=False,
+    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, use_active_scene=True, export_animations=False,
                               export_vertex_color="ACTIVE", export_texcoords=True, export_yup=True, export_skins=True)
     return "%s: %d bones, %d surfaces, %d verts, %d KB" % (model, len(bones), len(body.data.materials), len(body.data.vertices), os.path.getsize(path) // 1024)
 

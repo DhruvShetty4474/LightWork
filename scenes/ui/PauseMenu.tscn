@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/PauseMenu.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.055, 0.06, 0.065, 0.97)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.32, 0.3, 1)
+content_margin_left = 28.0
+content_margin_top = 22.0
+content_margin_right = 28.0
+content_margin_bottom = 22.0
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+script = ExtResource("1")
+
+[node name="Root" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Dim" type="ColorRect" parent="Root"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="Panel" type="PanelContainer" parent="Root"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -340.0
+offset_top = -290.0
+offset_right = 340.0
+offset_bottom = 290.0
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Rows" type="VBoxContainer" parent="Root/Panel"]
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Root/Panel/Rows"]
+theme_override_font_sizes/font_size = 30
+text = "On your break"
+
+[node name="Tabs" type="TabContainer" parent="Root/Panel/Rows"]
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="Sound" type="ScrollContainer" parent="Root/Panel/Rows/Tabs"]
+
+[node name="Rows" type="GridContainer" parent="Root/Panel/Rows/Tabs/Sound"]
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="Graphics" type="ScrollContainer" parent="Root/Panel/Rows/Tabs"]
+
+[node name="Rows" type="GridContainer" parent="Root/Panel/Rows/Tabs/Graphics"]
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="Game" type="ScrollContainer" parent="Root/Panel/Rows/Tabs"]
+
+[node name="Rows" type="GridContainer" parent="Root/Panel/Rows/Tabs/Game"]
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="Keys" type="ScrollContainer" parent="Root/Panel/Rows/Tabs"]
+
+[node name="Rows" type="GridContainer" parent="Root/Panel/Rows/Tabs/Keys"]
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="Credits" type="RichTextLabel" parent="Root/Panel/Rows/Tabs"]
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+
+[node name="Buttons" type="HBoxContainer" parent="Root/Panel/Rows"]
+theme_override_constants/separation = 12
+
+[node name="Resume" type="Button" parent="Root/Panel/Rows/Buttons"]
+size_flags_horizontal = 3
+text = "Back to work"
+
+[node name="Restart" type="Button" parent="Root/Panel/Rows/Buttons"]
+size_flags_horizontal = 3
+text = "Start another night"
+
+[node name="Quit" type="Button" parent="Root/Panel/Rows/Buttons"]
+size_flags_horizontal = 3
+text = "Quit"

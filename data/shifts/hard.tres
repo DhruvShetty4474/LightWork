@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="ShiftData" format=3]
+
+[ext_resource type="Script" uid="uid://ojiicykdlasm" path="res://data/schema/ShiftData.gd" id="1"]
+[ext_resource type="Resource" uid="uid://cujqf2mnpaybb" path="res://data/human.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+human = ExtResource("2")
+title = "Bad night"
+min_entities = 5
+max_entities = 8
+min_extra_house_rules = 2
+max_extra_house_rules = 4
+min_customers = 12
+max_customers = 17
+max_customers_inside = 4
+customer_gap = 11
+max_hauntings = 13
+haunting_gap = 17
+max_active_hauntings = 2
+min_intensity = 1.05
+max_intensity = 1.6
+disguise_weight = 1.4
+meddling = 1.6
+empty_shelf_chance = 0.18
+min_shelf_fill = 0.2
+min_events = 6
+max_events = 11

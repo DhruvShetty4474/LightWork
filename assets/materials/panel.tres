@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/surfaces/panel.jpg" id="albedo"]
+[ext_resource type="Texture2D" path="res://assets/textures/surfaces/panel_n.jpg" id="normal"]
+[ext_resource type="Texture2D" path="res://assets/textures/surfaces/panel_r.jpg" id="roughness"]
+
+[resource]
+resource_name = "panel"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.72, 0.72, 0.73, 1)
+albedo_texture = ExtResource("albedo")
+roughness_texture = ExtResource("roughness")
+normal_enabled = true
+normal_texture = ExtResource("normal")
+normal_scale = 1.0
+roughness_texture_channel = 0
+texture_filter = 5
+metallic = 0.0
+metallic_specular = 0.35
+roughness = 0.9

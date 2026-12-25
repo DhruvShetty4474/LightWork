@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/interactables/Door.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/components/Interactable.gd" id="inter"]
+[ext_resource type="PackedScene" path="res://assets/models/station/door_steel.glb" id="3"]
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(1.08, 2.16, 0.06)
+
+[node name="DoorSteel" type="AnimatableBody3D"]
+collision_layer = 5
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("1")
+open_sound = &"door_metal_open"
+close_sound = &"door_metal_close"
+
+[node name="Model" parent="." instance=ExtResource("3")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.1, 0)
+shape = SubResource("shape")
+
+[node name="Interactable" type="Node" parent="."]
+script = ExtResource("inter")
+prompt_text = "Open door"

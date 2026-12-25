@@ -12,6 +12,25 @@
 [ext_resource type="AudioStream" path="res://assets/audio/entities/stock_thing_attack.wav" id="snd_attack"]
 [ext_resource type="Script" path="res://data/schema/VoiceData.gd" id="voice"]
 [ext_resource type="Resource" path="res://data/voices/stock_thing.tres" id="v_stock_thing"]
+[ext_resource type="Script" path="res://scripts/components/abilities/ProductAbility.gd" id="ab_p"]
+
+[sub_resource type="Resource" id="abx0"]
+script = ExtResource("ab_p")
+trick = 8
+limit = 3
+min_gap = 6.0
+max_gap = 12.0
+what = "It drags the boxes out of the storage room."
+
+[sub_resource type="Resource" id="abx1"]
+script = ExtResource("ab_p")
+trick = 4
+reach = 3.5
+limit = 4
+min_gap = 5.0
+max_gap = 9.0
+what = "It eats what is on the shelves, wrapper and all."
+sound = &"eat"
 
 [sub_resource type="Resource" id="look"]
 script = ExtResource("a")
@@ -20,7 +39,7 @@ idle_clips = Array[StringName]([&"idle_drunk"])
 walk_clips = Array[StringName]([&"walk_old"])
 step_pitch = 0.4
 height = 2.2
-light_color = Color(1, 0.12, 0.05, 1)
+light_color = Color(0.85, 0.75, 0.6, 1)
 light_energy = 1.2
 light_range = 4.5
 light_flicker = 0.2
@@ -35,7 +54,7 @@ speed = 0.9
 
 [sub_resource type="Resource" id="f0"]
 script = ExtResource("f")
-text = "Fills the doorway. Made of the same stuff as the boxes, or wearing it."
+text = "A pallet of people under stretch film, walking. Four of them have torn their way out as far as the neck. Its head is one of our cartons, and the carton has teeth."
 
 [sub_resource type="Resource" id="f1"]
 script = ExtResource("f")
@@ -46,7 +65,7 @@ text = "Keeps to the storage room until it notices you, then walks. It never run
 script = ExtResource("f")
 field = 2
 learned_by = &"close"
-text = "It smells of wet cardboard."
+text = "The four faces look wherever they like, until it is angry. Then they all look at you."
 
 [sub_resource type="Resource" id="f3"]
 script = ExtResource("f")
@@ -80,6 +99,7 @@ avoid_text = "Do not ring the bell. It will think you need serving."
 script = ExtResource("d")
 id = &"stock_thing"
 display_name = "The Stockman"
+abilities = Array[ExtResource("base")]([SubResource("abx0"), SubResource("abx1")])
 unidentified_name = "Something large"
 category = 3
 appearance = SubResource("look")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TidyRule" format=3]
+
+[ext_resource type="Script" path="res://data/schema/house_rules/TidyRule.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+checks_floor = false
+id = &"full_shelves"
+text = "Keep the shelves filled from the storage room. No more than six may stand empty on the hour."
+pay_penalty = 6
+broken_message = "Too many empty shelves. It comes out of your pay."

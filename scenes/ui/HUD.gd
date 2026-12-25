@@ -2,8 +2,7 @@ class_name HUD
 extends CanvasLayer
 ## Displays shift state, prompts, messages and loose notes. Books live in BookUI.
 
-## Customers are voiced. Turn this on to show their words as well.
-@export var show_subtitles: bool = false
+const LOW_BATTERY: float = 0.2
 
 var _fades: Dictionary[Label, Tween] = {}
 
@@ -12,6 +11,9 @@ var _fades: Dictionary[Label, Tween] = {}
 @onready var prompt_label: Label = $Root/Prompt
 @onready var stamina_bar: ColorRect = $Root/Stamina
 @onready var stamina_fill: ColorRect = $Root/Stamina/Fill
+@onready var battery_label: Label = $Root/Battery
+@onready var held_label: Label = $Root/Held
+@onready var fear_shade: ColorRect = $Root/Fear
 @onready var note_panel: Panel = $Root/Note
 @onready var note_text: Label = $Root/Note/Text
 @onready var subtitle_label: Label = $Root/Subtitle
@@ -30,9 +32,16 @@ func _ready() -> void:
 	EventBus.prompt_changed.connect(func(text: String) -> void: prompt_label.text = text)
 	EventBus.subtitle_shown.connect(_on_subtitle_shown)
 	EventBus.message_shown.connect(func(text: String) -> void: _show(message_label, text))
-	EventBus.diary_updated.connect(func() -> void: _show(diary_label, "Diary updated  [Tab]"))
+	EventBus.diary_updated.connect(func() -> void: _show(diary_label, "Diary updated  [%s]" % Settings.key_name(&"diary")))
+	# It sits where an open book has its page numbers.
+	EventBus.rule_book_opened.connect(diary_label.hide)
+	EventBus.diary_opened.connect(diary_label.hide)
+	EventBus.reading_closed.connect(diary_label.show)
 	EventBus.player_hurt.connect(_on_player_hurt)
 	EventBus.stamina_changed.connect(_on_stamina_changed)
+	EventBus.held_changed.connect(func(text: String) -> void: held_label.text = text)
+	EventBus.battery_changed.connect(_on_battery_changed)
+	EventBus.fear_changed.connect(_on_fear_changed)
 	EventBus.note_opened.connect(_on_note_opened)
 	EventBus.reading_closed.connect(note_panel.hide)
 
@@ -48,7 +57,7 @@ func _show(label: Label, text: String) -> void:
 
 
 func _on_subtitle_shown(text: String) -> void:
-	if show_subtitles:
+	if Settings.show_subtitles:
 		_show(subtitle_label, '"%s"' % text)
 
 
@@ -66,7 +75,7 @@ func _on_shift_started() -> void:
 
 func _on_shift_ended(survived: bool) -> void:
 	ending_label.text = (
-		("6:00 AM\nSHIFT COMPLETE" if survived else "YOU'RE FIRED") + "\n\n[E] Work another night"
+		("6:00 AM\nSHIFT COMPLETE" if survived else "YOU'RE FIRED") + "\n\n[%s] Work another night" % Settings.key_name(&"interact")
 	)
 	ending_label.show()
 
@@ -85,6 +94,17 @@ func _on_stamina_changed(ratio: float) -> void:
 	stamina_fill.anchor_right = ratio
 
 
+## Only shown while the flashlight is on, or when it is nearly dead.
+func _on_battery_changed(ratio: float, is_on: bool) -> void:
+	battery_label.visible = is_on or ratio < LOW_BATTERY
+	battery_label.text = "LIGHT %d%%" % ceili(ratio * 100.0)
+	battery_label.modulate = Color(1.0, 0.35, 0.25) if ratio < LOW_BATTERY else Color.WHITE
+
+
+func _on_fear_changed(fear: float) -> void:
+	(fear_shade.material as ShaderMaterial).set_shader_parameter(&"strength", fear)
+
+
 func _on_note_opened(note: RuleNoteData) -> void:
-	note_text.text = "%s\n\n%s\n\n[E] Put away" % [note.title, note.body]
+	note_text.text = "%s\n\n%s\n\n[%s] Put away" % [note.title, note.body, Settings.key_name(&"interact")]
 	note_panel.show()

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ProductData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/ProductData.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/products/cookies.res" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"cookies"
+display_name = "Choc Cookies"
+brand = "MORNLEY"
+category = &"food"
+description = "Fourteen in a tray."
+price = 4
+mesh = ExtResource("2")
+size = Vector3(0.19, 0.14, 0.06)
+label_cell = 6
+is_round = false
+weight = 0.3
+handling = &"box"
+is_fragile = false
+shelf_type = &"dry"
+is_stackable = true
+box_quantity = 12
+use = 1
+uses = 1
+buy_weight = 1.1

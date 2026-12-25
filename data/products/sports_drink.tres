@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ProductData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/ProductData.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/products/sports_drink.res" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"sports_drink"
+display_name = "Sports Drink"
+brand = "SUMMIT"
+category = &"drink"
+description = "Blue flavour."
+price = 3
+mesh = ExtResource("2")
+size = Vector3(0.075, 0.21, 0.075)
+label_cell = 38
+is_round = true
+weight = 0.6
+handling = &"bottle"
+is_fragile = false
+shelf_type = &"cold"
+is_stackable = false
+box_quantity = 15
+use = 2
+uses = 1
+buy_weight = 1.0

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TidyRule" format=3]
+
+[ext_resource type="Script" path="res://data/schema/house_rules/TidyRule.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+checks_floor = true
+id = &"clean_floor"
+text = "Whatever lands on the floor, put it back. Mop what spills. On the hour, somebody checks."
+pay_penalty = 6
+broken_message = "The floor is a mess. It comes out of your pay."

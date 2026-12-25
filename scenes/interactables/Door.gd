@@ -7,9 +7,15 @@ extends AnimatableBody3D
 @export var swing_seconds: float = 0.5
 ## Always swing toward local +Z, like a fridge door.
 @export var opens_to_front: bool = false
-@export var panel_material: Material
+@export var open_sound: StringName = &"door_open"
+@export var close_sound: StringName = &"door_close"
+## Swings shut by itself after this many seconds. 0 stays open.
+@export var closes_after: float = 0.0
 
 const GROUP: StringName = &"doors"
+## Fridges and the like.
+const CASE_GROUP: StringName = &"case_doors"
+const DOORWAY: Vector3 = Vector3(0.55, 1.1, 0.0)
 const DOORWAY_RADIUS: float = 0.6
 
 var is_open: bool = false
@@ -17,28 +23,48 @@ var is_open: bool = false
 var _closed_yaw: float = 0.0
 var _doorway: Vector3 = Vector3.ZERO
 var _tween: Tween
+var _until_close: float = 0.0
 
-@onready var panel: MeshInstance3D = $Panel
 @onready var interactable: Interactable = $Interactable
-@onready var sound: AudioStreamPlayer3D = $Sound
 
 
 func _ready() -> void:
 	_closed_yaw = rotation.y
-	_doorway = panel.global_position
-	if panel_material != null:
-		panel.material_override = panel_material
+	_doorway = to_global(DOORWAY)
+	set_process(false)
 	interactable.interacted.connect(func(player: Node3D) -> void: _swing(player.global_position))
 	# Doors that block a doorway, unlike fridge doors, sit on the World layer.
-	if get_collision_layer_value(1):
-		add_to_group(GROUP)
+	add_to_group(GROUP if get_collision_layer_value(1) else CASE_GROUP)
+
+
+func _process(delta: float) -> void:
+	_until_close -= delta
+	if _until_close <= 0.0:
+		close()
+
+
+func get_doorway() -> Vector3:
+	return _doorway
 
 
 ## Opens the door if a path passes through its doorway.
 func open_for(from: Vector3, next_point: Vector3) -> void:
-	var doorway: Vector3 = _doorway - next_point
-	if not is_open and Vector2(doorway.x, doorway.z).length() < DOORWAY_RADIUS:
+	var gap: Vector3 = _doorway - next_point
+	if not is_open and Vector2(gap.x, gap.z).length() < DOORWAY_RADIUS:
 		_swing(from)
+
+
+## from is where whoever opens it stands. Without it the door swings to the front.
+func open(from: Vector3 = Vector3.INF) -> void:
+	if is_open:
+		_until_close = closes_after
+	else:
+		_swing(to_global(Vector3.BACK) if from == Vector3.INF else from)
+
+
+func close() -> void:
+	if is_open:
+		_swing(_doorway)
 
 
 func _swing(from: Vector3) -> void:
@@ -49,8 +75,10 @@ func _swing(from: Vector3) -> void:
 		if opens_to_front:
 			side = -1.0
 		yaw += deg_to_rad(open_angle_degrees) * side
+	_until_close = closes_after
+	set_process(is_open and closes_after > 0.0)
 	interactable.prompt_text = "Close door" if is_open else "Open door"
-	sound.play()
+	AudioManager.play_at(open_sound if is_open else close_sound, _doorway)
 	if _tween != null:
 		_tween.kill()
 	_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)

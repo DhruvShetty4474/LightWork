@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/body.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/entities/window_woman_c.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/entities/window_woman_n.webp" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/entities/window_woman_r.webp" id="4"]
+
+[resource]
+resource_name = "body"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/albedo_map = ExtResource("2")
+shader_parameter/normal_map = ExtResource("3")
+shader_parameter/surface_map = ExtResource("4")
+shader_parameter/hair_tint = Color(0.12, 0.11, 0.115, 1)
+metadata/hair_choices = PackedColorArray(0.12, 0.11, 0.115, 1)

@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "headlamp"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.8, 0.83, 0.84, 1)
+metallic = 0.0
+metallic_specular = 0.7
+roughness = 0.05

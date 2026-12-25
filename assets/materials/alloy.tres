@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/surfaces/metal_n.jpg" id="normal"]
+[ext_resource type="Texture2D" path="res://assets/textures/surfaces/metal_r.jpg" id="roughness"]
+
+[resource]
+resource_name = "alloy"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.62, 0.63, 0.65, 1)
+roughness_texture = ExtResource("roughness")
+normal_enabled = true
+normal_texture = ExtResource("normal")
+normal_scale = 0.35
+roughness_texture_channel = 0
+texture_filter = 5
+metallic = 0.85
+metallic_specular = 0.5
+roughness = 0.3
+clearcoat_enabled = true
+clearcoat = 1.0
+clearcoat_roughness = 0.06

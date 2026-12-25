@@ -10,7 +10,7 @@ const LAYER_CAMERA_ONLY: int = 2
 const LAYER_EYE_ONLY: int = 4
 const CLOTHES: Array[Color] = [
 	Color(0.25, 0.3, 0.42), Color(0.42, 0.2, 0.2), Color(0.25, 0.36, 0.27),
-	Color(0.45, 0.4, 0.3), Color(0.2, 0.2, 0.22), Color(0.4, 0.4, 0.45)
+	Color(0.14, 0.33, 0.35), Color(0.2, 0.2, 0.22), Color(0.4, 0.4, 0.45)
 ]
 const TROUSERS: Array[Color] = [Color(0.16, 0.19, 0.28), Color(0.2, 0.18, 0.15), Color(0.12, 0.12, 0.13)]
 const SKIN: Array[Color] = [
@@ -18,6 +18,13 @@ const SKIN: Array[Color] = [
 ]
 const HAIR: Array[Color] = [Color(0.08, 0.07, 0.06), Color(0.3, 0.2, 0.12), Color(0.5, 0.48, 0.45)]
 const EYE_GLOW: float = 4.0
+## Where a ghost's body starts to break up on its way to the floor, in metres.
+const FADE_HEIGHT: float = 0.45
+## How far eyes turn in their sockets, in radians, sideways and up or down.
+const EYE_LIMIT: Vector2 = Vector2(0.42, 0.24)
+const BLINK_SECONDS: float = 0.16
+## How far loose hair can trail behind, in metres.
+const HAIR_REACH: float = 0.14
 const ATTACK_LIGHT: Color = Color(1.0, 0.25, 0.15)
 const BLEND_SECONDS: float = 0.35
 ## How far a neck turns, in radians.
@@ -51,7 +58,25 @@ var _twitch_timer: float = 1.0
 var _reach: float = 0.0
 var _lunge: float = 0.0
 var _was_walking: bool = false
+var _layer: int = LAYER_BOTH
 var _is_attacking: bool = false
+var _necks: int = 0
+## -1 for a head that hangs upside down.
+var _jaw_way: float = 1.0
+## How closely the extra heads are watching you, 0 to 1.
+var _attention: float = 0.0
+## Materials painted in tools/bodies, one for each surface.
+var _skins: Array[ShaderMaterial] = []
+var _faces: Array[MeshInstance3D] = []
+var _blink: float = 0.0
+var _blink_timer: float = randf_range(0.5, 4.0)
+var _eye_aim: Vector2 = Vector2.ZERO
+var _eye_drift: Vector2 = Vector2.ZERO
+var _eye_timer: float = 0.0
+var _mouth: float = 0.0
+var _strands: ShaderMaterial
+var _hair_at: Vector3 = Vector3.ZERO
+var _hair_speed: Vector3 = Vector3.ZERO
 
 @onready var light: OmniLight3D = $Light
 
@@ -70,15 +95,25 @@ func build(appearance: EntityAppearance) -> void:
 	var body: Node3D = scene.instantiate() as Node3D
 	add_child(body)
 	if appearance.random_clothes:
-		body.scale = Vector3.ONE * randf_range(0.95, 1.05)
+		body.scale = Vector3.ONE * randf_range(0.97, 1.03)
+	var choices: Dictionary[StringName, Color] = {}
 	for node: Node in body.find_children("*", "MeshInstance3D", true, false):
 		var part: MeshInstance3D = node as MeshInstance3D
 		part.extra_cull_margin = 1.0
 		for surface: int in part.mesh.get_surface_count():
-			var slot: StringName = part.mesh.surface_get_material(surface).resource_name
-			part.set_surface_override_material(surface, _get_material(slot))
+			var source: Material = part.mesh.surface_get_material(surface)
+			if source is ShaderMaterial:
+				part.set_surface_override_material(surface, _dress(source as ShaderMaterial, choices))
+			else:
+				part.set_surface_override_material(surface, _get_material(source.resource_name))
+		if part.find_blend_shape_by_name(&"Blink") >= 0:
+			_faces.append(part)
 	_skeleton = body.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	_skeleton.motion_scale = _skeleton.get_bone_rest(_bone(&"Hips")).origin.y
+	if _has_bone(&"Jaw") and _skeleton.get_bone_global_rest(_bone(&"Jaw")).origin.y > get_rest_height(&"Eyes"):
+		_jaw_way = -1.0
+	while _has_bone(StringName("Neck%d" % _necks)):
+		_necks += 1
 	_animator = AnimationPlayer.new()
 	_animator.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	_skeleton.get_parent().add_child(_animator)
@@ -93,6 +128,10 @@ func build(appearance: EntityAppearance) -> void:
 			_animator.advance(randf() * MOTION.get_animation(_idle).length)
 
 
+func get_rest_height(bone: StringName) -> float:
+	return _skeleton.get_bone_global_rest(_bone(bone)).origin.y
+
+
 func has_body() -> bool:
 	return _skeleton != null
 
@@ -102,6 +141,9 @@ func get_face() -> Vector3:
 
 
 func set_lit(is_lit: bool) -> void:
+	if _look.eyes_glow_when_lit:
+		for skin: ShaderMaterial in _skins:
+			skin.set_shader_parameter("glow", EYE_GLOW if is_lit else 0.0)
 	if _look.eyes_glow_when_lit and _materials.has(&"eye"):
 		_materials[&"eye"].set_shader_parameter("glow", EYE_GLOW if is_lit else 0.0)
 		# Bright enough to wash out the pupils.
@@ -114,8 +156,32 @@ func set_visibility(to_eye: bool, to_camera: bool) -> void:
 		layer = LAYER_CAMERA_ONLY
 	elif not to_camera:
 		layer = LAYER_EYE_ONLY
-	for node: Node in find_children("*", "VisualInstance3D", true, false):
-		(node as VisualInstance3D).layers = layer
+	_layer = layer
+	match_layers(self)
+
+
+## A body only the cameras see needn't cost a shadow every frame.
+func set_casts_shadow(casts: bool) -> void:
+	for node: Node in find_children("*", "GeometryInstance3D", true, false):
+		(node as GeometryInstance3D).cast_shadow = (
+			GeometryInstance3D.SHADOW_CASTING_SETTING_ON if casts else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		)
+
+
+## Shows something to the same eyes and cameras as the entity itself.
+func match_layers(part: Node) -> void:
+	for node: Node in part.find_children("*", "VisualInstance3D", true, false):
+		(node as VisualInstance3D).layers = _layer
+
+
+## A point that follows a bone, for things to be held at. Null when there is no such bone.
+func attach(bone: StringName) -> BoneAttachment3D:
+	if _skeleton == null or not _has_bone(bone):
+		return null
+	var point: BoneAttachment3D = BoneAttachment3D.new()
+	point.bone_name = String(bone)
+	_skeleton.add_child(point)
+	return point
 
 
 ## Plays a clip once over everything else. Returns how long it takes.
@@ -184,6 +250,9 @@ func _process(delta: float) -> void:
 		_bend(&"ArmR", Vector3(1.0 * _reach, 0.0, 0.0))
 		_bend(&"ForeR", Vector3(0.35 * _reach, 0.0, 0.0))
 	_move_head(step)
+	_move_face(step)
+	_move_necks(step)
+	_swing_hair(step)
 
 
 func _update_light() -> void:
@@ -240,17 +309,12 @@ func _crawl() -> void:
 
 
 func _move_head(step: float) -> void:
-	var head: Transform3D = _skeleton.get_bone_global_pose(_bone(&"Head"))
 	var target: Quaternion = Quaternion.IDENTITY
 	var point: Vector3 = look_point
 	if _look.random_clothes:
 		point = _glance_around(step)
 	if point != Vector3.ZERO and (is_dangerous or not _look.ignores_player):
-		var forward: Vector3 = head.basis * _skeleton.get_bone_global_rest(_bone(&"Head")).basis.inverse() * Vector3.FORWARD
-		var to: Vector3 = (_skeleton.global_transform.affine_inverse() * point - head.origin).normalized()
-		if to.z < 0.3 and forward.dot(to) > -0.9:
-			target = Quaternion(forward.normalized(), to)
-			target = Quaternion.IDENTITY.slerp(target, minf(1.0, NECK_LIMIT / maxf(target.get_angle(), 0.01)))
+		target = _turn_towards(&"Head", point)
 	_gaze = _gaze.slerp(target, 1.0 - exp(-step * (4.0 if _look.random_clothes else 7.0)))
 	_turn(&"Head", _gaze)
 	var extra: Vector3 = Vector3(0.0, 0.0, _look.head_tilt) + _twitch * 0.5
@@ -262,14 +326,93 @@ func _move_head(step: float) -> void:
 	if not _has_bone(&"Jaw"):
 		return
 	var gape: float = 0.05 + 0.04 * sin(_time * 2.0)
+	if _look.random_clothes:
+		# People keep their mouths shut until they speak, a syllable at a time.
+		var syllable: float = maxf(sin(_time * 19.0) * 0.6 + sin(_time * 7.3) * 0.6, 0.0) if is_talking else 0.0
+		_mouth = lerpf(_mouth, syllable * 0.12, minf(step * 22.0, 1.0))
+		gape = _mouth
 	if _is_attacking:
 		gape = 0.6
-	elif is_talking:
+	elif is_talking and not _look.random_clothes:
 		gape = 0.15 + 0.15 * sin(_time * 17.0)
 	elif _look.motion == EntityAppearance.Motion.CRAWLING:
 		gape = maxf(sin(_time * 9.0), 0.0) * (0.35 if is_dangerous else 0.12)
 	_skeleton.reset_bone_pose(_bone(&"Jaw"))
-	_bend(&"Jaw", Vector3(-gape, 0.0, 0.0))
+	_bend(&"Jaw", Vector3(-gape * _jaw_way, 0.0, 0.0))
+
+
+## Eyes get there before the head does, never rest on one spot, and blink.
+func _move_face(step: float) -> void:
+	_blink_timer -= step
+	if _blink_timer <= 0.0:
+		_blink_timer = randf_range(1.8, 6.0) if randf() > 0.15 else 0.3
+		_blink = BLINK_SECONDS
+	_blink = maxf(_blink - step, 0.0)
+	var closed: float = sin(_blink / BLINK_SECONDS * PI)
+	for face: MeshInstance3D in _faces:
+		face.set_blend_shape_value(face.find_blend_shape_by_name(&"Blink"), closed)
+	if not _has_bone(&"EyeL"):
+		return
+	_eye_timer -= step
+	if _eye_timer <= 0.0:
+		_eye_timer = randf_range(0.25, 1.6)
+		_eye_drift = Vector2(randf_range(-0.07, 0.07), randf_range(-0.04, 0.03))
+	var aim: Vector2 = Vector2.ZERO
+	var point: Vector3 = _glance if _glance != Vector3.ZERO and not is_talking else look_point
+	if point != Vector3.ZERO and (is_dangerous or not _look.ignores_player):
+		var head: Transform3D = _skeleton.global_transform * _skeleton.get_bone_global_pose(_bone(&"Head"))
+		var eyes: Vector3 = _skeleton.global_transform * _skeleton.get_bone_global_pose(_bone(&"Eyes")).origin
+		var to: Vector3 = (head.basis.inverse() * (point - eyes)).normalized()
+		# Bones keep Blender's axes: y is ahead and z is up.
+		aim = Vector2(atan2(-to.x, to.y), asin(clampf(to.z, -1.0, 1.0)))
+	aim = (aim + _eye_drift).clamp(-EYE_LIMIT, EYE_LIMIT)
+	_eye_aim = _eye_aim.lerp(aim, minf(step * 28.0, 1.0))
+	var turn: Quaternion = Quaternion(Vector3.BACK, _eye_aim.x) * Quaternion(Vector3.RIGHT, _eye_aim.y)
+	for bone: StringName in [&"EyeL", &"EyeR"]:
+		_skeleton.set_bone_pose_rotation(_bone(bone), turn)
+
+
+## Long hair sets off after the head does, and goes on a little when it stops.
+func _swing_hair(step: float) -> void:
+	if _strands == null:
+		return
+	var head: Vector3 = get_face()
+	if head.distance_squared_to(_hair_at) > 1.0:
+		_hair_at = head
+		_hair_speed = Vector3.ZERO
+	var part: float = minf(step, 0.03)
+	_hair_speed += ((head - _hair_at) * 70.0 - _hair_speed * 7.0) * part
+	_hair_at += _hair_speed * part
+	_strands.set_shader_parameter("drift", (_hair_at - head).limit_length(HAIR_REACH))
+
+
+## How far a bone has to turn to face a point, within what a neck allows.
+func _turn_towards(bone: StringName, point: Vector3) -> Quaternion:
+	var pose: Transform3D = _skeleton.get_bone_global_pose(_bone(bone))
+	var forward: Vector3 = pose.basis * _skeleton.get_bone_global_rest(_bone(bone)).basis.inverse() * Vector3.FORWARD
+	var to: Vector3 = (_skeleton.global_transform.affine_inverse() * point - pose.origin).normalized()
+	if to.z >= 0.3 or forward.dot(to) <= -0.9:
+		return Quaternion.IDENTITY
+	var turn: Quaternion = Quaternion(forward.normalized(), to)
+	return Quaternion.IDENTITY.slerp(turn, minf(1.0, NECK_LIMIT / maxf(turn.get_angle(), 0.01)))
+
+
+## Extra heads drift about like eels in a current, until they have all seen you.
+func _move_necks(step: float) -> void:
+	_attention = move_toward(_attention, 1.0 if is_dangerous or _is_attacking else 0.0, step)
+	for index: int in _necks:
+		var time: float = _time * (0.8 + index * 0.13) + index * 2.3
+		var neck: StringName = StringName("Neck%d" % index)
+		var face: StringName = StringName("Face%d" % index)
+		_skeleton.reset_bone_pose(_bone(neck))
+		_skeleton.reset_bone_pose(_bone(face))
+		_bend(neck, Vector3(sin(time) * 0.16, sin(time * 0.7) * 0.22, sin(time * 0.9) * 0.1))
+		var point: Vector3 = global_transform * Vector3(sin(time * 0.6 + 2.0) * 1.8, 1.4 + sin(time * 1.2) * 0.5, -3.0)
+		if look_point != Vector3.ZERO:
+			point = point.lerp(look_point, _attention)
+		_turn(face, _turn_towards(face, point))
+		if _is_attacking:
+			_bend(face, Vector3(randf_range(-0.15, 0.15), randf_range(-0.15, 0.15), 0.0))
 
 
 ## People meet your eye, then look at something else for a while.
@@ -335,6 +478,25 @@ func _has_bone(bone: StringName) -> bool:
 	return _bone(bone) >= 0
 
 
+## A copy of a painted material in this body's own colours. Hair and scalp get the same one.
+func _dress(source: ShaderMaterial, choices: Dictionary[StringName, Color]) -> ShaderMaterial:
+	var skin: ShaderMaterial = source.duplicate() as ShaderMaterial
+	for slot: StringName in [&"top", &"bottom", &"hair"]:
+		var list: StringName = StringName("%s_choices" % slot)
+		if source.has_meta(list) and not choices.has(slot):
+			var colours: PackedColorArray = source.get_meta(list) as PackedColorArray
+			choices[slot] = colours[randi() % colours.size()]
+		if choices.has(slot):
+			skin.set_shader_parameter("%s_tint" % slot, choices[slot])
+	if source.resource_name == "body":
+		skin.set_shader_parameter("static_amount", _look.static_amount)
+		skin.set_shader_parameter("fade_height", minf(FADE_HEIGHT, _look.height * 0.26) if _look.alpha < 1.0 else 0.0)
+	else:
+		_strands = skin
+	_skins.append(skin)
+	return skin
+
+
 func _get_material(slot: StringName) -> ShaderMaterial:
 	if _materials.has(slot):
 		return _materials[slot]
@@ -354,8 +516,33 @@ func _get_material(slot: StringName) -> ShaderMaterial:
 			tint = HAIR.pick_random() as Color
 		&"glow":
 			material.set_shader_parameter("glow", EYE_GLOW)
+		&"fur":
+			material.set_shader_parameter("strands", 1.0)
+		&"wrap":
+			# Stretch film: smooth and shiny.
+			_set_surface(material, 0.18, 0.5, 0.25)
+		&"paper":
+			_set_surface(material, 0.9, 0.0, 0.3)
+	match slot:
+		&"skin":
+			_set_surface(material, 0.55, 0.0, 0.35)
+		&"cloth", &"trousers":
+			_set_surface(material, 0.92, 0.0, 0.8)
+			material.set_shader_parameter("weave", 1.0)
+		&"hair", &"fur":
+			_set_surface(material, 0.45, 0.0, 0.6)
+		&"eye", &"glow":
+			_set_surface(material, 0.08, 0.0, 0.0)
+		&"body":
+			_set_surface(material, 0.58, 0.0 if _look.alpha < 1.0 else 0.75, 0.7)
 	if slot == &"body":
 		material.set_shader_parameter("static_amount", _look.static_amount)
 	material.set_shader_parameter("tint", tint)
 	_materials[slot] = material
 	return material
+
+
+func _set_surface(material: ShaderMaterial, roughness: float, wetness: float, relief: float) -> void:
+	material.set_shader_parameter("roughness", roughness)
+	material.set_shader_parameter("wetness", wetness)
+	material.set_shader_parameter("relief", relief)

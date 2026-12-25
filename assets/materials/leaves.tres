@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/foliage.gdshader" id="0"]
+[ext_resource type="Texture2D" path="res://assets/textures/surfaces/leaves.png" id="1"]
+
+[resource]
+resource_name = "leaves"
+shader = ExtResource("0")
+shader_parameter/albedo_tex = ExtResource("1")
+shader_parameter/tint = Color(0.7, 0.72, 0.62, 1)
+shader_parameter/sway = 0.02

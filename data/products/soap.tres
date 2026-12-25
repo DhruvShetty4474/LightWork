@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ProductData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/ProductData.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/products/soap.res" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"soap"
+display_name = "Bar Soap"
+brand = "IVERNE"
+category = &"general"
+description = "Unscented."
+price = 2
+mesh = ExtResource("2")
+size = Vector3(0.1, 0.06, 0.04)
+label_cell = 15
+is_round = false
+weight = 0.12
+handling = &"box"
+is_fragile = false
+shelf_type = &"dry"
+is_stackable = true
+box_quantity = 20
+use = 0
+uses = 1
+buy_weight = 0.5

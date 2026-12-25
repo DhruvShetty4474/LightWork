@@ -1,150 +1,24 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/station/car_sedan.glb" id="1"]
 
-[sub_resource type="BoxMesh" id="unit_box"]
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(4.7, 0.72, 1.8)
 
-[sub_resource type="CylinderMesh" id="unit_cyl"]
-height = 1.0
-radial_segments = 8
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="chrome"]
-albedo_color = Color(0.62, 0.64, 0.66, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="black"]
-albedo_color = Color(0.05, 0.05, 0.055, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="dark"]
-albedo_color = Color(0.11, 0.12, 0.13, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="car"]
-albedo_color = Color(0.2, 0.23, 0.27, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="paper"]
-albedo_color = Color(0.85, 0.82, 0.7, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="red"]
-albedo_color = Color(0.6, 0.1, 0.08, 1)
-roughness = 1.0
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(2.3, 0.46, 1.50)
 
 [node name="ParkedCar" type="Node3D"]
 
-[node name="Body" type="CSGPolygon3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.86)
-use_collision = true
-polygon = PackedVector2Array(-2.1, 0.32, -2.12, 0.78, -2.0, 0.92, 1.0, 0.95, 1.95, 0.82, 2.1, 0.62, 2.1, 0.32)
-depth = 1.72
-material = SubResource("car")
+[node name="Model" parent="." instance=ExtResource("1")]
 
-[node name="Windows" type="CSGPolygon3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.75)
-use_collision = true
-polygon = PackedVector2Array(-1.75, 0.9, -1.15, 1.36, 0.25, 1.36, 1.0, 0.93)
-depth = 1.5
-material = SubResource("black")
+[node name="Body" type="StaticBody3D" parent="."]
+metadata/surface = &"metal"
 
-[node name="Roof" type="CSGPolygon3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.73)
-polygon = PackedVector2Array(-1.2, 1.35, -1.1, 1.42, 0.18, 1.42, 0.3, 1.35)
-depth = 1.46
-material = SubResource("car")
+[node name="Shape1" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.540, 0)
+shape = SubResource("s0")
 
-[node name="Pillar1L" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, 0, 0.06, 0, 0.44, 0, -0.06, 0, 0, -0.58, 1.14, -0.755)
-material_override = SubResource("car")
-mesh = SubResource("unit_cyl")
-
-[node name="Pillar1R" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, 0, 0.06, 0, 0.44, 0, -0.06, 0, 0, -0.58, 1.14, 0.755)
-material_override = SubResource("car")
-mesh = SubResource("unit_cyl")
-
-[node name="Pillar2L" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, 0, 0.06, 0, 0.44, 0, -0.06, 0, 0, 0.2, 1.14, -0.755)
-material_override = SubResource("car")
-mesh = SubResource("unit_cyl")
-
-[node name="Pillar2R" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, 0, 0.06, 0, 0.44, 0, -0.06, 0, 0, 0.2, 1.14, 0.755)
-material_override = SubResource("car")
-mesh = SubResource("unit_cyl")
-
-[node name="Wheel1" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, 0, 0.64, 0.64, 0, 0, 0, 0.2, 0, -1.3, 0.32, -0.78)
-material_override = SubResource("black")
-mesh = SubResource("unit_cyl")
-
-[node name="Hub1" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, 0, 0.3, 0.3, 0, 0, 0, 0.22, 0, -1.3, 0.32, -0.78)
-material_override = SubResource("chrome")
-mesh = SubResource("unit_cyl")
-
-[node name="Wheel2" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, 0, 0.64, 0.64, 0, 0, 0, 0.2, 0, -1.3, 0.32, 0.78)
-material_override = SubResource("black")
-mesh = SubResource("unit_cyl")
-
-[node name="Hub2" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, 0, 0.3, 0.3, 0, 0, 0, 0.22, 0, -1.3, 0.32, 0.78)
-material_override = SubResource("chrome")
-mesh = SubResource("unit_cyl")
-
-[node name="Wheel3" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, 0, 0.64, 0.64, 0, 0, 0, 0.2, 0, 1.3, 0.32, -0.78)
-material_override = SubResource("black")
-mesh = SubResource("unit_cyl")
-
-[node name="Hub3" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, 0, 0.3, 0.3, 0, 0, 0, 0.22, 0, 1.3, 0.32, -0.78)
-material_override = SubResource("chrome")
-mesh = SubResource("unit_cyl")
-
-[node name="Wheel4" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, 0, 0.64, 0.64, 0, 0, 0, 0.2, 0, 1.3, 0.32, 0.78)
-material_override = SubResource("black")
-mesh = SubResource("unit_cyl")
-
-[node name="Hub4" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, 0, 0.3, 0.3, 0, 0, 0, 0.22, 0, 1.3, 0.32, 0.78)
-material_override = SubResource("chrome")
-mesh = SubResource("unit_cyl")
-
-[node name="HeadLight1" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.07, 0, 0, 0, 0.14, 0, 0, 0, 0.36, 2.075, 0.67, -0.6)
-material_override = SubResource("paper")
-mesh = SubResource("unit_box")
-
-[node name="TailLight1" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.08, 0, 0, 0, 0.14, 0, 0, 0, 0.4, -2.09, 0.73, -0.6)
-material_override = SubResource("red")
-mesh = SubResource("unit_box")
-
-[node name="HeadLight2" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.07, 0, 0, 0, 0.14, 0, 0, 0, 0.36, 2.075, 0.67, 0.6)
-material_override = SubResource("paper")
-mesh = SubResource("unit_box")
-
-[node name="TailLight2" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.08, 0, 0, 0, 0.14, 0, 0, 0, 0.4, -2.09, 0.73, 0.6)
-material_override = SubResource("red")
-mesh = SubResource("unit_box")
-
-[node name="BumperFront" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.12, 0, 0, 0, 0.16, 0, 0, 0, 1.68, 2.11, 0.38, 0)
-material_override = SubResource("dark")
-mesh = SubResource("unit_box")
-
-[node name="BumperRear" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.13, 0, 0, 0, 0.16, 0, 0, 0, 1.68, -2.115, 0.38, 0)
-material_override = SubResource("dark")
-mesh = SubResource("unit_box")
-
-[node name="PlateRear" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.03, 0, 0, 0, 0.12, 0, 0, 0, 0.44, -2.185, 0.54, 0)
-material_override = SubResource("paper")
-mesh = SubResource("unit_box")
+[node name="Shape2" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 1.130, 0)
+shape = SubResource("s1")

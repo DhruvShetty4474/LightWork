@@ -1,11 +1,11 @@
-[gd_resource type="Resource" script_class="EntityData" format=3]
+[gd_resource type="Resource" script_class="EntityData" format=3 uid="uid://bsm5jxhkbxg8x"]
 
-[ext_resource type="Script" path="res://data/schema/EntityData.gd" id="d"]
-[ext_resource type="Script" path="res://data/schema/EntityAppearance.gd" id="a"]
-[ext_resource type="Script" path="res://data/schema/EntityFact.gd" id="f"]
-[ext_resource type="Script" path="res://data/schema/EntityVariant.gd" id="v"]
-[ext_resource type="Script" path="res://scripts/states/behaviours/CustomerBehaviour.gd" id="b"]
-[ext_resource type="Script" path="res://data/schema/EntityAbility.gd" id="base"]
+[ext_resource type="Script" uid="uid://c2wbs476ilico" path="res://data/schema/EntityAppearance.gd" id="a"]
+[ext_resource type="Script" uid="uid://bq1s3y7hdb3d2" path="res://scripts/states/behaviours/CustomerBehaviour.gd" id="b"]
+[ext_resource type="Script" uid="uid://s5p5ciclvdxm" path="res://data/schema/EntityAbility.gd" id="base"]
+[ext_resource type="Script" uid="uid://bi3excqa3eybt" path="res://data/schema/EntityData.gd" id="d"]
+[ext_resource type="Script" uid="uid://fdcl218d3iej" path="res://data/schema/EntityFact.gd" id="f"]
+[ext_resource type="Script" uid="uid://cpvks7krv5npd" path="res://data/schema/EntityVariant.gd" id="v"]
 
 [sub_resource type="Resource" id="look"]
 script = ExtResource("a")
@@ -19,7 +19,6 @@ speed = 1.7
 
 [sub_resource type="Resource" id="f0"]
 script = ExtResource("f")
-field = 0
 learned_by = &"close"
 text = "Its hands hang down past its knees."
 
@@ -71,11 +70,9 @@ unidentified_name = "A customer with long arms"
 category = 4
 appearance = SubResource("look")
 behaviour = SubResource("beh")
-abilities = Array[ExtResource("base")]([])
 facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResource("f2"), SubResource("f3"), SubResource("f4")])
 variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
 lines = Array[String](["Just these, thanks.", "Don't get up.", "Could you pass me that? Never mind.", "Cold tonight."])
 identify_text = "Look at every customer's hands as they walk in, before the counter hides them. They should not hang below the knee."
 consequence_text = "It can reach over the counter. It can reach a long way over the counter."
-patience = 40.0
 max_encounters = 3

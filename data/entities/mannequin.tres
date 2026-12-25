@@ -1,11 +1,11 @@
-[gd_resource type="Resource" script_class="EntityData" format=3]
+[gd_resource type="Resource" script_class="EntityData" format=3 uid="uid://cglpc7kxxrffy"]
 
-[ext_resource type="Script" path="res://data/schema/EntityData.gd" id="d"]
-[ext_resource type="Script" path="res://data/schema/EntityAppearance.gd" id="a"]
-[ext_resource type="Script" path="res://data/schema/EntityFact.gd" id="f"]
-[ext_resource type="Script" path="res://data/schema/EntityVariant.gd" id="v"]
-[ext_resource type="Script" path="res://scripts/states/behaviours/StalkerBehaviour.gd" id="b"]
-[ext_resource type="Script" path="res://data/schema/EntityAbility.gd" id="base"]
+[ext_resource type="Script" uid="uid://c2wbs476ilico" path="res://data/schema/EntityAppearance.gd" id="a"]
+[ext_resource type="Script" uid="uid://csjuxi07ybb18" path="res://scripts/states/behaviours/StalkerBehaviour.gd" id="b"]
+[ext_resource type="Script" uid="uid://s5p5ciclvdxm" path="res://data/schema/EntityAbility.gd" id="base"]
+[ext_resource type="Script" uid="uid://bi3excqa3eybt" path="res://data/schema/EntityData.gd" id="d"]
+[ext_resource type="Script" uid="uid://fdcl218d3iej" path="res://data/schema/EntityFact.gd" id="f"]
+[ext_resource type="Script" uid="uid://cpvks7krv5npd" path="res://data/schema/EntityVariant.gd" id="v"]
 
 [sub_resource type="Resource" id="look"]
 script = ExtResource("a")
@@ -21,8 +21,6 @@ speed = 1.5
 
 [sub_resource type="Resource" id="f0"]
 script = ExtResource("f")
-field = 0
-learned_by = &"seen"
 text = "Pale, jointed, no face. We don't sell clothes."
 
 [sub_resource type="Resource" id="f1"]
@@ -64,13 +62,10 @@ script = ExtResource("d")
 id = &"mannequin"
 display_name = "The Display Model"
 unidentified_name = "A shop dummy"
-category = 1
 appearance = SubResource("look")
 behaviour = SubResource("beh")
-abilities = Array[ExtResource("base")]([])
 facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResource("f2"), SubResource("f3")])
 variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
-lines = Array[String]([])
 identify_text = "This store does not own a mannequin. If you see one, it moves when you are not looking."
 consequence_text = "If it reaches you, it will need your place in the window."
 danger_delay = 5.0

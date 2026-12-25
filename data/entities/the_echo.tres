@@ -1,17 +1,17 @@
-[gd_resource type="Resource" script_class="EntityData" format=3]
+[gd_resource type="Resource" script_class="EntityData" format=3 uid="uid://bnq3bwyod1dxu"]
 
-[ext_resource type="Script" path="res://data/schema/EntityData.gd" id="d"]
-[ext_resource type="Script" path="res://data/schema/EntityAppearance.gd" id="a"]
-[ext_resource type="Script" path="res://data/schema/EntityFact.gd" id="f"]
-[ext_resource type="Script" path="res://data/schema/EntityVariant.gd" id="v"]
-[ext_resource type="Script" path="res://scripts/states/behaviours/CustomerBehaviour.gd" id="b"]
-[ext_resource type="Script" path="res://data/schema/EntityAbility.gd" id="base"]
+[ext_resource type="Script" uid="uid://c2wbs476ilico" path="res://data/schema/EntityAppearance.gd" id="a"]
+[ext_resource type="Script" uid="uid://bq1s3y7hdb3d2" path="res://scripts/states/behaviours/CustomerBehaviour.gd" id="b"]
+[ext_resource type="Script" uid="uid://s5p5ciclvdxm" path="res://data/schema/EntityAbility.gd" id="base"]
+[ext_resource type="Script" uid="uid://bi3excqa3eybt" path="res://data/schema/EntityData.gd" id="d"]
+[ext_resource type="Script" uid="uid://fdcl218d3iej" path="res://data/schema/EntityFact.gd" id="f"]
+[ext_resource type="Script" uid="uid://cpvks7krv5npd" path="res://data/schema/EntityVariant.gd" id="v"]
 
 [sub_resource type="Resource" id="look"]
 script = ExtResource("a")
 random_clothes = true
-features = Array[StringName]([&"tilted_head"])
 glides = true
+features = Array[StringName]([&"tilted_head"])
 
 [sub_resource type="Resource" id="beh"]
 script = ExtResource("b")
@@ -20,7 +20,6 @@ speed = 1.7
 
 [sub_resource type="Resource" id="f0"]
 script = ExtResource("f")
-field = 0
 learned_by = &"close"
 text = "Its head leans to one side and never straightens."
 
@@ -72,11 +71,9 @@ unidentified_name = "A customer with a tilted head"
 category = 4
 appearance = SubResource("look")
 behaviour = SubResource("beh")
-abilities = Array[ExtResource("base")]([])
 facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResource("f2"), SubResource("f3"), SubResource("f4")])
 variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
 lines = Array[String](["Just. These. Thanks.", "Quiet tonight huh. Quiet tonight huh.", "Do you ever get. In here. Alone?", "Keep the. Keep the. Keep the."])
 identify_text = "People bob when they walk. If a customer glides in with its head on one side, listen to how it talks."
 consequence_text = "It will go home and speak to your family in your voice."
-patience = 40.0
 max_encounters = 3

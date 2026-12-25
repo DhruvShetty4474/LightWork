@@ -1,12 +1,16 @@
-[gd_resource type="Resource" script_class="EntityData" format=3]
+[gd_resource type="Resource" script_class="EntityData" format=3 uid="uid://c5vbc4jhswicj"]
 
-[ext_resource type="Script" path="res://data/schema/EntityData.gd" id="d"]
-[ext_resource type="Script" path="res://data/schema/EntityAppearance.gd" id="a"]
-[ext_resource type="Script" path="res://data/schema/EntityFact.gd" id="f"]
-[ext_resource type="Script" path="res://data/schema/EntityVariant.gd" id="v"]
-[ext_resource type="Script" path="res://scripts/states/behaviours/StalkerBehaviour.gd" id="b"]
-[ext_resource type="Script" path="res://data/schema/EntityAbility.gd" id="base"]
-[ext_resource type="Script" path="res://scripts/components/abilities/TeleportAbility.gd" id="ab_tele"]
+[ext_resource type="Script" uid="uid://c2wbs476ilico" path="res://data/schema/EntityAppearance.gd" id="a"]
+[ext_resource type="Script" uid="uid://bdh16r3qchuka" path="res://scripts/components/abilities/TeleportAbility.gd" id="ab_tele"]
+[ext_resource type="Script" uid="uid://csjuxi07ybb18" path="res://scripts/states/behaviours/StalkerBehaviour.gd" id="b"]
+[ext_resource type="Script" uid="uid://s5p5ciclvdxm" path="res://data/schema/EntityAbility.gd" id="base"]
+[ext_resource type="Script" uid="uid://bi3excqa3eybt" path="res://data/schema/EntityData.gd" id="d"]
+[ext_resource type="Script" uid="uid://fdcl218d3iej" path="res://data/schema/EntityFact.gd" id="f"]
+[ext_resource type="Script" uid="uid://cpvks7krv5npd" path="res://data/schema/EntityVariant.gd" id="v"]
+
+[sub_resource type="Resource" id="ab0"]
+script = ExtResource("ab_tele")
+interval = 9.0
 
 [sub_resource type="Resource" id="look"]
 script = ExtResource("a")
@@ -19,17 +23,10 @@ features = Array[StringName]([&"long_arms", &"wide_smile"])
 
 [sub_resource type="Resource" id="beh"]
 script = ExtResource("b")
-spawn_group = &"spawn_aisle"
 speed = 2.1
-
-[sub_resource type="Resource" id="ab0"]
-script = ExtResource("ab_tele")
-interval = 9.0
 
 [sub_resource type="Resource" id="f0"]
 script = ExtResource("f")
-field = 0
-learned_by = &"seen"
 text = "Its head is almost at the ceiling. Its hands are almost at the floor."
 
 [sub_resource type="Resource" id="f1"]
@@ -83,7 +80,6 @@ behaviour = SubResource("beh")
 abilities = Array[ExtResource("base")]([SubResource("ab0")])
 facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResource("f2"), SubResource("f3"), SubResource("f4")])
 variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
-lines = Array[String]([])
 identify_text = "If something stands taller than the shelves, it is not a customer."
 consequence_text = "It only needs to reach you once."
 danger_delay = 4.0

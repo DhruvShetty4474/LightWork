@@ -1,16 +1,15 @@
-[gd_resource type="Resource" script_class="EntityData" format=3]
+[gd_resource type="Resource" script_class="EntityData" format=3 uid="uid://cujqf2mnpaybb"]
 
-[ext_resource type="Script" path="res://data/schema/EntityData.gd" id="d"]
-[ext_resource type="Script" path="res://data/schema/EntityAppearance.gd" id="a"]
-[ext_resource type="Script" path="res://data/schema/EntityFact.gd" id="f"]
-[ext_resource type="Script" path="res://data/schema/EntityVariant.gd" id="v"]
-[ext_resource type="Script" path="res://scripts/states/behaviours/CustomerBehaviour.gd" id="b"]
-[ext_resource type="Script" path="res://data/schema/EntityAbility.gd" id="base"]
+[ext_resource type="Script" uid="uid://c2wbs476ilico" path="res://data/schema/EntityAppearance.gd" id="a"]
+[ext_resource type="Script" uid="uid://bq1s3y7hdb3d2" path="res://scripts/states/behaviours/CustomerBehaviour.gd" id="b"]
+[ext_resource type="Script" uid="uid://s5p5ciclvdxm" path="res://data/schema/EntityAbility.gd" id="base"]
+[ext_resource type="Script" uid="uid://bi3excqa3eybt" path="res://data/schema/EntityData.gd" id="d"]
+[ext_resource type="Script" uid="uid://fdcl218d3iej" path="res://data/schema/EntityFact.gd" id="f"]
+[ext_resource type="Script" uid="uid://cpvks7krv5npd" path="res://data/schema/EntityVariant.gd" id="v"]
 
 [sub_resource type="Resource" id="look"]
 script = ExtResource("a")
 random_clothes = true
-features = Array[StringName]([])
 
 [sub_resource type="Resource" id="beh"]
 script = ExtResource("b")
@@ -22,8 +21,6 @@ script = ExtResource("v")
 correct = &"serve"
 hold_seconds = 0.0
 forbidden = Array[StringName]([&"refuse"])
-do_text = ""
-avoid_text = ""
 
 [resource]
 script = ExtResource("d")
@@ -33,10 +30,6 @@ unidentified_name = "Customer"
 category = 0
 appearance = SubResource("look")
 behaviour = SubResource("beh")
-abilities = Array[ExtResource("base")]([])
-facts = Array[ExtResource("f")]([])
 variants = Array[ExtResource("v")]([SubResource("v0")])
 lines = Array[String](["Just these, thanks.", "Quiet tonight, huh?", "Do you have a bathroom?", "Long shift?", "Pack of the menthols.", "Is it always this cold in here?", "Keep the change.", "My car's making a noise again.", "You look tired.", "Do you ever get scared in here alone?"])
-identify_text = ""
-consequence_text = ""
 patience = 45.0

@@ -1,12 +1,16 @@
-[gd_resource type="Resource" script_class="EntityData" format=3]
+[gd_resource type="Resource" script_class="EntityData" format=3 uid="uid://1yxbw2g44cw"]
 
-[ext_resource type="Script" path="res://data/schema/EntityData.gd" id="d"]
-[ext_resource type="Script" path="res://data/schema/EntityAppearance.gd" id="a"]
-[ext_resource type="Script" path="res://data/schema/EntityFact.gd" id="f"]
-[ext_resource type="Script" path="res://data/schema/EntityVariant.gd" id="v"]
-[ext_resource type="Script" path="res://scripts/states/behaviours/StaticBehaviour.gd" id="b"]
-[ext_resource type="Script" path="res://data/schema/EntityAbility.gd" id="base"]
-[ext_resource type="Script" path="res://scripts/components/abilities/DisturbanceAbility.gd" id="ab_dist"]
+[ext_resource type="Script" uid="uid://c2wbs476ilico" path="res://data/schema/EntityAppearance.gd" id="a"]
+[ext_resource type="Script" uid="uid://clqmghesgpocl" path="res://scripts/components/abilities/DisturbanceAbility.gd" id="ab_dist"]
+[ext_resource type="Script" uid="uid://bouymq4ncl4vg" path="res://scripts/states/behaviours/StaticBehaviour.gd" id="b"]
+[ext_resource type="Script" uid="uid://s5p5ciclvdxm" path="res://data/schema/EntityAbility.gd" id="base"]
+[ext_resource type="Script" uid="uid://bi3excqa3eybt" path="res://data/schema/EntityData.gd" id="d"]
+[ext_resource type="Script" uid="uid://fdcl218d3iej" path="res://data/schema/EntityFact.gd" id="f"]
+[ext_resource type="Script" uid="uid://cpvks7krv5npd" path="res://data/schema/EntityVariant.gd" id="v"]
+
+[sub_resource type="Resource" id="ab0"]
+script = ExtResource("ab_dist")
+kind = &"flashlight"
 
 [sub_resource type="Resource" id="look"]
 script = ExtResource("a")
@@ -20,20 +24,13 @@ features = Array[StringName]([&"long_hair"])
 script = ExtResource("b")
 spawn_group = &"spawn_window"
 
-[sub_resource type="Resource" id="ab0"]
-script = ExtResource("ab_dist")
-kind = &"flashlight"
-
 [sub_resource type="Resource" id="f0"]
 script = ExtResource("f")
-field = 0
-learned_by = &"seen"
 text = "A tall woman in white. Her hair covers her face."
 
 [sub_resource type="Resource" id="f1"]
 script = ExtResource("f")
 field = 1
-learned_by = &"seen"
 text = "Stands at the front window. She never comes to the door."
 
 [sub_resource type="Resource" id="f2"]
@@ -45,7 +42,6 @@ text = "The glass fogs on our side."
 [sub_resource type="Resource" id="f3"]
 script = ExtResource("f")
 field = 3
-learned_by = &"seen"
 text = "Flashlights choke when she is near."
 
 [sub_resource type="Resource" id="f4"]
@@ -81,8 +77,6 @@ behaviour = SubResource("beh")
 abilities = Array[ExtResource("base")]([SubResource("ab0")])
 facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResource("f2"), SubResource("f3"), SubResource("f4")])
 variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
-lines = Array[String]([])
 identify_text = "Someone may stand outside the front window. She is not waiting for us to open."
 consequence_text = "If she learns your face, she will use it."
-patience = 40.0
 earliest_hour = 1

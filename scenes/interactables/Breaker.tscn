@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://eb1i7mksgfe8"]
 
-[ext_resource type="Script" path="res://scenes/interactables/ActionProp.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/components/Interactable.gd" id="2"]
+[ext_resource type="Script" uid="uid://chjqkxo6rq154" path="res://scenes/interactables/ActionProp.gd" id="1"]
+[ext_resource type="Script" uid="uid://08norrclhcrn" path="res://scripts/components/Interactable.gd" id="2"]
 
 [sub_resource type="StandardMaterial3D" id="m0"]
 albedo_color = Color(0.35, 0.37, 0.36, 1)
@@ -20,24 +20,24 @@ size = Vector3(0.08, 0.2, 0.08)
 [sub_resource type="BoxShape3D" id="shape"]
 size = Vector3(0.45, 0.6, 0.2)
 
-[node name="Breaker" type="StaticBody3D"]
+[node name="Breaker" type="StaticBody3D" unique_id=902496754]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1")
 action = &"breaker"
 
-[node name="Part0" type="MeshInstance3D" parent="."]
+[node name="Part0" type="MeshInstance3D" parent="." unique_id=77736592]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.05)
 mesh = SubResource("b0")
 
-[node name="Part1" type="MeshInstance3D" parent="."]
+[node name="Part1" type="MeshInstance3D" parent="." unique_id=198995674]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.13)
 mesh = SubResource("b1")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=211305008]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
 shape = SubResource("shape")
 
-[node name="Interactable" type="Node" parent="."]
+[node name="Interactable" type="Node" parent="." unique_id=958877287]
 script = ExtResource("2")
 prompt_text = "Throw the breaker"

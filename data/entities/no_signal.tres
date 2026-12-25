@@ -1,30 +1,28 @@
-[gd_resource type="Resource" script_class="EntityData" format=3]
+[gd_resource type="Resource" script_class="EntityData" format=3 uid="uid://c0pht5xx56f2e"]
 
-[ext_resource type="Script" path="res://data/schema/EntityData.gd" id="d"]
-[ext_resource type="Script" path="res://data/schema/EntityAppearance.gd" id="a"]
-[ext_resource type="Script" path="res://data/schema/EntityFact.gd" id="f"]
-[ext_resource type="Script" path="res://data/schema/EntityVariant.gd" id="v"]
-[ext_resource type="Script" path="res://scripts/states/behaviours/CustomerBehaviour.gd" id="b"]
-[ext_resource type="Script" path="res://data/schema/EntityAbility.gd" id="base"]
-[ext_resource type="Script" path="res://scripts/components/abilities/VisibilityAbility.gd" id="ab_vis"]
+[ext_resource type="Script" uid="uid://c2wbs476ilico" path="res://data/schema/EntityAppearance.gd" id="a"]
+[ext_resource type="Script" uid="uid://bsiodk1f2n2uo" path="res://scripts/components/abilities/VisibilityAbility.gd" id="ab_vis"]
+[ext_resource type="Script" uid="uid://bq1s3y7hdb3d2" path="res://scripts/states/behaviours/CustomerBehaviour.gd" id="b"]
+[ext_resource type="Script" uid="uid://s5p5ciclvdxm" path="res://data/schema/EntityAbility.gd" id="base"]
+[ext_resource type="Script" uid="uid://bi3excqa3eybt" path="res://data/schema/EntityData.gd" id="d"]
+[ext_resource type="Script" uid="uid://fdcl218d3iej" path="res://data/schema/EntityFact.gd" id="f"]
+[ext_resource type="Script" uid="uid://cpvks7krv5npd" path="res://data/schema/EntityVariant.gd" id="v"]
+
+[sub_resource type="Resource" id="ab0"]
+script = ExtResource("ab_vis")
+visible_to_camera = false
 
 [sub_resource type="Resource" id="look"]
 script = ExtResource("a")
 random_clothes = true
-features = Array[StringName]([])
 
 [sub_resource type="Resource" id="beh"]
 script = ExtResource("b")
 spawn_group = &"spawn_customer"
 speed = 1.7
 
-[sub_resource type="Resource" id="ab0"]
-script = ExtResource("ab_vis")
-visible_to_camera = false
-
 [sub_resource type="Resource" id="f0"]
 script = ExtResource("f")
-field = 0
 learned_by = &"handled"
 text = "Ordinary to look at. There is nothing to notice."
 
@@ -82,5 +80,5 @@ variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
 lines = Array[String](["Pack of the menthols.", "You can see me, right?", "Long shift?", "Just these, thanks."])
 identify_text = "Check the ENTRANCE and AISLES cameras while a customer waits. If the monitor shows nobody, believe the monitor."
 consequence_text = "You will stop showing up on the cameras too."
-patience = 25.0
 max_encounters = 3
+patience = 25.0

@@ -1,63 +1,22 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://kkqo1bpfgof7"]
 
-[ext_resource type="Script" path="res://scenes/main/StoreMain.gd" id="main"]
-[ext_resource type="Resource" path="res://data/shifts/shift_01.tres" id="shift"]
-[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="player"]
-[ext_resource type="PackedScene" path="res://scenes/main/AutoDoor.tscn" id="door"]
-[ext_resource type="Script" path="res://scenes/main/StoreLights.gd" id="lights"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/CounterDrawer.tscn" id="drawer"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/CounterBell.tscn" id="bell"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/Breaker.tscn" id="breaker"]
-[ext_resource type="Script" path="res://scripts/states/EncounterDirector.gd" id="director"]
-[ext_resource type="Script" path="res://scenes/npcs/NavGrid.gd" id="nav"]
+[ext_resource type="PackedScene" uid="uid://w0rfrpelhthq" path="res://scenes/interactables/CounterBell.tscn" id="bell"]
 [ext_resource type="PackedScene" path="res://scenes/ui/BookUI.tscn" id="book"]
+[ext_resource type="PackedScene" uid="uid://eb1i7mksgfe8" path="res://scenes/interactables/Breaker.tscn" id="breaker"]
+[ext_resource type="PackedScene" uid="uid://cwsp2wsdbcjj3" path="res://scenes/cctv/CCTVCamera.tscn" id="cam"]
+[ext_resource type="Script" uid="uid://co0hrc2vxjtm4" path="res://scripts/states/EncounterDirector.gd" id="director"]
+[ext_resource type="PackedScene" uid="uid://bw63fkq1omc88" path="res://scenes/main/AutoDoor.tscn" id="door"]
+[ext_resource type="PackedScene" uid="uid://xjp1phrvuijx" path="res://scenes/interactables/CounterDrawer.tscn" id="drawer"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/RuleNote.tscn" id="note"]
-[ext_resource type="PackedScene" path="res://scenes/cctv/CCTVCamera.tscn" id="cam"]
-[ext_resource type="PackedScene" path="res://scenes/cctv/CCTVMonitor.tscn" id="mon"]
-[ext_resource type="Shader" path="res://assets/shaders/psx_surface.gdshader" id="psx"]
-[ext_resource type="Shader" path="res://assets/shaders/psx_post.gdshader" id="post"]
-
-[sub_resource type="StandardMaterial3D" id="floor"]
-albedo_color = Color(0.36, 0.37, 0.34, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="wall"]
-albedo_color = Color(0.5, 0.5, 0.44, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="ceil"]
-albedo_color = Color(0.28, 0.28, 0.27, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="asphalt"]
-albedo_color = Color(0.3, 0.3, 0.31, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="glass"]
-transparency = 1
-albedo_color = Color(0.35, 0.5, 0.55, 0.18)
-
-[sub_resource type="ShaderMaterial" id="shelf"]
-shader = ExtResource("psx")
-shader_parameter/albedo = Color(0.42, 0.44, 0.46, 1)
-
-[sub_resource type="ShaderMaterial" id="counter"]
-shader = ExtResource("psx")
-shader_parameter/albedo = Color(0.36, 0.22, 0.14, 1)
-
-[sub_resource type="ShaderMaterial" id="box"]
-shader = ExtResource("psx")
-shader_parameter/albedo = Color(0.45, 0.33, 0.2, 1)
-
-[sub_resource type="BoxShape3D" id="counter_zone"]
-size = Vector3(5, 2, 2.6)
-
-[sub_resource type="BoxShape3D" id="backroom_zone"]
-size = Vector3(7.8, 2, 4.9)
-
-[sub_resource type="ShaderMaterial" id="post_mat"]
-shader = ExtResource("post")
+[ext_resource type="Script" uid="uid://topc74sa65g5" path="res://scenes/main/StoreLights.gd" id="lights"]
+[ext_resource type="Script" uid="uid://cv1swruprbmvr" path="res://scenes/main/StoreMain.gd" id="main"]
+[ext_resource type="PackedScene" uid="uid://bl4dmmklnee0o" path="res://scenes/cctv/CCTVMonitor.tscn" id="mon"]
+[ext_resource type="Script" uid="uid://b6gdl0xmnv68j" path="res://scenes/npcs/NavGrid.gd" id="nav"]
+[ext_resource type="PackedScene" uid="uid://bsgqhs48epq2" path="res://scenes/interactables/RuleNote.tscn" id="note"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="player"]
+[ext_resource type="Shader" uid="uid://cupbdfhp0k4qi" path="res://assets/shaders/psx_post.gdshader" id="post"]
+[ext_resource type="Shader" uid="uid://c2fs5dlnvf4g0" path="res://assets/shaders/psx_surface.gdshader" id="psx"]
+[ext_resource type="Resource" path="res://data/shifts/shift_01.tres" id="shift"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -69,398 +28,443 @@ fog_enabled = true
 fog_light_color = Color(0.02, 0.025, 0.035, 1)
 fog_density = 0.045
 
-[node name="StoreMain" type="Node3D"]
+[sub_resource type="StandardMaterial3D" id="floor"]
+albedo_color = Color(0.36, 0.37, 0.34, 1)
+
+[sub_resource type="StandardMaterial3D" id="ceil"]
+albedo_color = Color(0.28, 0.28, 0.27, 1)
+
+[sub_resource type="StandardMaterial3D" id="wall"]
+albedo_color = Color(0.5, 0.5, 0.44, 1)
+
+[sub_resource type="StandardMaterial3D" id="glass"]
+transparency = 1
+albedo_color = Color(0.35, 0.5, 0.55, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="asphalt"]
+albedo_color = Color(0.3, 0.3, 0.31, 1)
+
+[sub_resource type="ShaderMaterial" id="counter"]
+render_priority = 0
+shader = ExtResource("psx")
+shader_parameter/albedo = Color(0.36, 0.22, 0.14, 1)
+shader_parameter/snap_resolution = Vector2(320, 180)
+
+[sub_resource type="ShaderMaterial" id="shelf"]
+render_priority = 0
+shader = ExtResource("psx")
+shader_parameter/albedo = Color(0.42, 0.44, 0.46, 1)
+shader_parameter/snap_resolution = Vector2(320, 180)
+
+[sub_resource type="ShaderMaterial" id="box"]
+render_priority = 0
+shader = ExtResource("psx")
+shader_parameter/albedo = Color(0.45, 0.33, 0.2, 1)
+shader_parameter/snap_resolution = Vector2(320, 180)
+
+[sub_resource type="BoxShape3D" id="counter_zone"]
+size = Vector3(5, 2, 2.6)
+
+[sub_resource type="BoxShape3D" id="backroom_zone"]
+size = Vector3(7.8, 2, 4.9)
+
+[sub_resource type="ShaderMaterial" id="post_mat"]
+shader = ExtResource("post")
+shader_parameter/color_steps = 32.0
+shader_parameter/pixel_size = 2.0
+
+[node name="StoreMain" type="Node3D" unique_id=1228862947]
 script = ExtResource("main")
 shift = ExtResource("shift")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=731864608]
 environment = SubResource("env")
 
-[node name="Building" type="Node3D" parent="."]
+[node name="Building" type="Node3D" parent="." unique_id=438100839]
 
-[node name="Aisles" type="Node3D" parent="."]
-
-[node name="Backroom" type="Node3D" parent="."]
-
-[node name="Lights" type="Node3D" parent="."]
-script = ExtResource("lights")
-
-[node name="CCTV" type="Node3D" parent="."]
-
-[node name="Notes" type="Node3D" parent="."]
-
-[node name="Floor" type="CSGBox3D" parent="Building"]
+[node name="Floor" type="CSGBox3D" parent="Building" unique_id=1494721803]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 use_collision = true
 size = Vector3(16, 0.2, 12)
 material = SubResource("floor")
 
-[node name="Ceiling" type="CSGBox3D" parent="Building"]
+[node name="Ceiling" type="CSGBox3D" parent="Building" unique_id=449726918]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
 use_collision = true
 size = Vector3(16, 0.2, 12)
 material = SubResource("ceil")
 
-[node name="WallLeft" type="CSGBox3D" parent="Building"]
+[node name="WallLeft" type="CSGBox3D" parent="Building" unique_id=16378092]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 1.6, 0)
 use_collision = true
 size = Vector3(0.2, 3.2, 12.4)
 material = SubResource("wall")
 
-[node name="WallRight" type="CSGBox3D" parent="Building"]
+[node name="WallRight" type="CSGBox3D" parent="Building" unique_id=91823588]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 1.6, 0)
 use_collision = true
 size = Vector3(0.2, 3.2, 12.4)
 material = SubResource("wall")
 
-[node name="WallBackLeft" type="CSGBox3D" parent="Building"]
+[node name="WallBackLeft" type="CSGBox3D" parent="Building" unique_id=282374688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3, 1.6, -6.1)
 use_collision = true
 size = Vector3(1.4, 3.2, 0.2)
 material = SubResource("wall")
 
-[node name="WallBackRight" type="CSGBox3D" parent="Building"]
+[node name="WallBackRight" type="CSGBox3D" parent="Building" unique_id=980273145]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.6, -6.1)
 use_collision = true
 size = Vector3(13.4, 3.2, 0.2)
 material = SubResource("wall")
 
-[node name="WallBackLintel" type="CSGBox3D" parent="Building"]
+[node name="WallBackLintel" type="CSGBox3D" parent="Building" unique_id=536099758]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.7, -6.1)
 use_collision = true
 size = Vector3(1.2, 1, 0.2)
 material = SubResource("wall")
 
-[node name="SillLeft" type="CSGBox3D" parent="Building"]
+[node name="SillLeft" type="CSGBox3D" parent="Building" unique_id=81309736]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.4, 6.1)
 use_collision = true
 size = Vector3(9, 0.8, 0.2)
 material = SubResource("wall")
 
-[node name="SillRight" type="CSGBox3D" parent="Building"]
+[node name="SillRight" type="CSGBox3D" parent="Building" unique_id=329469176]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.4, 6.1)
 use_collision = true
 size = Vector3(5, 0.8, 0.2)
 material = SubResource("wall")
 
-[node name="Header" type="CSGBox3D" parent="Building"]
+[node name="Header" type="CSGBox3D" parent="Building" unique_id=1080366781]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, 6.1)
 use_collision = true
 size = Vector3(16, 0.7, 0.2)
 material = SubResource("wall")
 
-[node name="GlassLeft" type="CSGBox3D" parent="Building"]
-cast_shadow = 0
+[node name="GlassLeft" type="CSGBox3D" parent="Building" unique_id=1041332183]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1.65, 6.1)
+cast_shadow = 0
 use_collision = true
 collision_layer = 8
 size = Vector3(9, 1.7, 0.05)
 material = SubResource("glass")
 
-[node name="GlassRight" type="CSGBox3D" parent="Building"]
-cast_shadow = 0
+[node name="GlassRight" type="CSGBox3D" parent="Building" unique_id=812235727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.65, 6.1)
+cast_shadow = 0
 use_collision = true
 collision_layer = 8
 size = Vector3(5, 1.7, 0.05)
 material = SubResource("glass")
 
-[node name="FrontDoor" parent="Building" instance=ExtResource("door")]
+[node name="FrontDoor" parent="Building" unique_id=2143242763 instance=ExtResource("door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 6.1)
 
-[node name="ParkingLot" type="CSGBox3D" parent="Building"]
+[node name="ParkingLot" type="CSGBox3D" parent="Building" unique_id=1947624399]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 12.2)
 use_collision = true
 size = Vector3(24, 0.2, 12)
 material = SubResource("asphalt")
 
-[node name="Counter" type="CSGBox3D" parent="Building"]
+[node name="Counter" type="CSGBox3D" parent="Building" unique_id=1500205442]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, 3)
 use_collision = true
 size = Vector3(4, 1, 0.8)
 material = SubResource("counter")
 
-[node name="Shelf1" type="CSGBox3D" parent="Aisles"]
+[node name="Aisles" type="Node3D" parent="." unique_id=1621702618]
+
+[node name="Shelf1" type="CSGBox3D" parent="Aisles" unique_id=1692452106]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.9, -1.25)
 use_collision = true
 size = Vector3(0.35, 1.8, 5)
 material = SubResource("shelf")
 
-[node name="Shelf1Tier1" type="CSGBox3D" parent="Aisles"]
+[node name="Shelf1Tier1" type="CSGBox3D" parent="Aisles" unique_id=696639622]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.3, -1.25)
 use_collision = true
 size = Vector3(1, 0.08, 5)
 material = SubResource("shelf")
 
-[node name="Shelf1Tier2" type="CSGBox3D" parent="Aisles"]
+[node name="Shelf1Tier2" type="CSGBox3D" parent="Aisles" unique_id=1367534813]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.85, -1.25)
 use_collision = true
 size = Vector3(1, 0.08, 5)
 material = SubResource("shelf")
 
-[node name="Shelf1Tier3" type="CSGBox3D" parent="Aisles"]
+[node name="Shelf1Tier3" type="CSGBox3D" parent="Aisles" unique_id=2100800825]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.4, -1.25)
 use_collision = true
 size = Vector3(1, 0.08, 5)
 material = SubResource("shelf")
 
-[node name="Shelf2" type="CSGBox3D" parent="Aisles"]
+[node name="Shelf2" type="CSGBox3D" parent="Aisles" unique_id=109560814]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.9, -1.25)
 use_collision = true
 size = Vector3(0.35, 1.8, 5)
 material = SubResource("shelf")
 
-[node name="Shelf2Tier1" type="CSGBox3D" parent="Aisles"]
+[node name="Shelf2Tier1" type="CSGBox3D" parent="Aisles" unique_id=1619415379]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.3, -1.25)
 use_collision = true
 size = Vector3(1, 0.08, 5)
 material = SubResource("shelf")
 
-[node name="Shelf2Tier2" type="CSGBox3D" parent="Aisles"]
+[node name="Shelf2Tier2" type="CSGBox3D" parent="Aisles" unique_id=336395459]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.85, -1.25)
 use_collision = true
 size = Vector3(1, 0.08, 5)
 material = SubResource("shelf")
 
-[node name="Shelf2Tier3" type="CSGBox3D" parent="Aisles"]
+[node name="Shelf2Tier3" type="CSGBox3D" parent="Aisles" unique_id=2074785469]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 1.4, -1.25)
 use_collision = true
 size = Vector3(1, 0.08, 5)
 material = SubResource("shelf")
 
-[node name="Shelf3" type="CSGBox3D" parent="Aisles"]
+[node name="Shelf3" type="CSGBox3D" parent="Aisles" unique_id=1201019252]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0.9, -1.25)
 use_collision = true
 size = Vector3(0.35, 1.8, 5)
 material = SubResource("shelf")
 
-[node name="Shelf3Tier1" type="CSGBox3D" parent="Aisles"]
+[node name="Shelf3Tier1" type="CSGBox3D" parent="Aisles" unique_id=1343827522]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0.3, -1.25)
 use_collision = true
 size = Vector3(1, 0.08, 5)
 material = SubResource("shelf")
 
-[node name="Shelf3Tier2" type="CSGBox3D" parent="Aisles"]
+[node name="Shelf3Tier2" type="CSGBox3D" parent="Aisles" unique_id=445567361]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0.85, -1.25)
 use_collision = true
 size = Vector3(1, 0.08, 5)
 material = SubResource("shelf")
 
-[node name="Shelf3Tier3" type="CSGBox3D" parent="Aisles"]
+[node name="Shelf3Tier3" type="CSGBox3D" parent="Aisles" unique_id=396633547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 1.4, -1.25)
 use_collision = true
 size = Vector3(1, 0.08, 5)
 material = SubResource("shelf")
 
-[node name="Floor" type="CSGBox3D" parent="Backroom"]
+[node name="Backroom" type="Node3D" parent="." unique_id=549112664]
+
+[node name="Floor" type="CSGBox3D" parent="Backroom" unique_id=1578848928]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.1, -8.7)
 use_collision = true
 size = Vector3(8, 0.2, 5.4)
 material = SubResource("floor")
 
-[node name="Ceiling" type="CSGBox3D" parent="Backroom"]
+[node name="Ceiling" type="CSGBox3D" parent="Backroom" unique_id=2091816549]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.3, -8.7)
 use_collision = true
 size = Vector3(8, 0.2, 5.4)
 material = SubResource("ceil")
 
-[node name="WallLeft" type="CSGBox3D" parent="Backroom"]
+[node name="WallLeft" type="CSGBox3D" parent="Backroom" unique_id=1090438279]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 1.6, -8.7)
 use_collision = true
 size = Vector3(0.2, 3.2, 5.4)
 material = SubResource("wall")
 
-[node name="WallRight" type="CSGBox3D" parent="Backroom"]
+[node name="WallRight" type="CSGBox3D" parent="Backroom" unique_id=1190473164]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.6, -8.7)
 use_collision = true
 size = Vector3(0.2, 3.2, 5.4)
 material = SubResource("wall")
 
-[node name="WallBack" type="CSGBox3D" parent="Backroom"]
+[node name="WallBack" type="CSGBox3D" parent="Backroom" unique_id=1914089355]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.6, -11.3)
 use_collision = true
 size = Vector3(8, 3.2, 0.2)
 material = SubResource("wall")
 
-[node name="StockBox1" type="CSGBox3D" parent="Backroom"]
+[node name="StockBox1" type="CSGBox3D" parent="Backroom" unique_id=545100754]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.4, -10.4)
 use_collision = true
 size = Vector3(0.8, 0.8, 0.8)
 material = SubResource("box")
 
-[node name="StockBox2" type="CSGBox3D" parent="Backroom"]
+[node name="StockBox2" type="CSGBox3D" parent="Backroom" unique_id=414358164]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 1.1, -10.4)
 use_collision = true
 size = Vector3(0.6, 0.6, 0.6)
 material = SubResource("box")
 
-[node name="StockBox3" type="CSGBox3D" parent="Backroom"]
+[node name="StockBox3" type="CSGBox3D" parent="Backroom" unique_id=461449191]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 0.35, -10.5)
 use_collision = true
 size = Vector3(0.7, 0.7, 0.7)
 material = SubResource("box")
 
-[node name="StockBox4" type="CSGBox3D" parent="Backroom"]
+[node name="StockBox4" type="CSGBox3D" parent="Backroom" unique_id=1729585864]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3, 0.4, -10.4)
 use_collision = true
 size = Vector3(0.8, 0.8, 0.8)
 material = SubResource("box")
 
-[node name="Counter" type="OmniLight3D" parent="Lights"]
+[node name="Lights" type="Node3D" parent="." unique_id=352850484]
+script = ExtResource("lights")
+
+[node name="Counter" type="OmniLight3D" parent="Lights" unique_id=223536018]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.9, 3.6)
 light_color = Color(0.85, 1, 0.92, 1)
 light_energy = 1.3
-omni_range = 7
+omni_range = 7.0
 
-[node name="AislesLeft" type="OmniLight3D" parent="Lights"]
+[node name="AislesLeft" type="OmniLight3D" parent="Lights" unique_id=914934905]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 2.9, -1.2)
 light_color = Color(0.85, 1, 0.92, 1)
 light_energy = 1.2
-omni_range = 7
 shadow_enabled = true
+omni_range = 7.0
 
-[node name="AislesRight" type="OmniLight3D" parent="Lights"]
+[node name="AislesRight" type="OmniLight3D" parent="Lights" unique_id=1172239798]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 2.9, -1.2)
 light_color = Color(0.85, 1, 0.92, 1)
 light_energy = 0.7
-omni_range = 6
+omni_range = 6.0
 
-[node name="Backroom" type="OmniLight3D" parent="Lights"]
+[node name="Backroom" type="OmniLight3D" parent="Lights" unique_id=1021433494]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.8, -8.7)
 light_color = Color(1, 0.8, 0.55, 1)
 light_energy = 0.5
-omni_range = 5.5
 shadow_enabled = true
+omni_range = 5.5
 
-[node name="Street" type="OmniLight3D" parent="Lights"]
+[node name="Street" type="OmniLight3D" parent="Lights" unique_id=1521020581]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 5, 11)
 light_color = Color(1, 0.65, 0.3, 1)
 light_energy = 5.0
-omni_range = 13
 shadow_enabled = true
+omni_range = 13.0
 
-[node name="Cam1" parent="CCTV" instance=ExtResource("cam")]
+[node name="CCTV" type="Node3D" parent="." unique_id=344936540]
+
+[node name="Cam1" parent="CCTV" unique_id=655607798 instance=ExtResource("cam")]
 transform = Transform3D(0.707107, -0.160197, 0.688721, 0, 0.973999, 0.226553, -0.707107, -0.160197, 0.688721, 7.6, 2.9, 5.6)
-camera_index = 1
 camera_label = "AISLES"
 
-[node name="Cam2" parent="CCTV" instance=ExtResource("cam")]
+[node name="Cam2" parent="CCTV" unique_id=97142382 instance=ExtResource("cam")]
 transform = Transform3D(0.571494, -0.282277, 0.770529, 0, 0.938975, 0.343986, -0.820606, -0.196586, 0.536618, -0.4, 2.9, -6.6)
 camera_index = 2
 camera_label = "BACKROOM"
 
-[node name="Cam3" parent="CCTV" instance=ExtResource("cam")]
+[node name="Cam3" parent="CCTV" unique_id=1780834602 instance=ExtResource("cam")]
 transform = Transform3D(-0.741204, 0.097526, -0.664157, 0, 0.98939, 0.145284, 0.671279, 0.107685, -0.73334, -7.6, 2.9, -5.6)
 camera_index = 3
 camera_label = "ENTRANCE"
 
-[node name="Cam4" parent="CCTV" instance=ExtResource("cam")]
+[node name="Cam4" parent="CCTV" unique_id=929747760 instance=ExtResource("cam")]
 transform = Transform3D(-1, 0, 0, 0, 0.880994, 0.473127, 0, 0.473127, -0.880994, 2, 2.9, 6.6)
 camera_index = 4
 camera_label = "OUTSIDE"
 
-[node name="Monitor" parent="CCTV" instance=ExtResource("mon")]
+[node name="Monitor" parent="CCTV" unique_id=608183614 instance=ExtResource("mon")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1, 2.95)
 
-[node name="BackroomNote" parent="Notes" instance=ExtResource("note")]
+[node name="Notes" type="Node3D" parent="." unique_id=898056637]
+
+[node name="BackroomNote" parent="Notes" unique_id=1284611059 instance=ExtResource("note")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 1.45, -11.19)
 
-[node name="DoorNote" parent="Notes" instance=ExtResource("note")]
+[node name="DoorNote" parent="Notes" unique_id=1755833730 instance=ExtResource("note")]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 2, 0.01, 5.6)
 
-[node name="Player" parent="." instance=ExtResource("player")]
+[node name="Player" parent="." unique_id=975169223 instance=ExtResource("player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.05, 4.6)
 
-[node name="Props" type="Node3D" parent="."]
+[node name="Props" type="Node3D" parent="." unique_id=415267385]
 
-[node name="Drawer" parent="Props" instance=ExtResource("drawer")]
+[node name="Drawer" parent="Props" unique_id=1256910895 instance=ExtResource("drawer")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 0.78, 3.4)
 
-[node name="Bell" parent="Props" instance=ExtResource("bell")]
+[node name="Bell" parent="Props" unique_id=348481670 instance=ExtResource("bell")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 1, 3.1)
 
-[node name="Breaker" parent="Props" instance=ExtResource("breaker")]
+[node name="Breaker" parent="Props" unique_id=424329689 instance=ExtResource("breaker")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 1.4, -5.98)
 
-[node name="Zones" type="Node3D" parent="."]
+[node name="Zones" type="Node3D" parent="." unique_id=561703291]
 
-[node name="CounterZone" type="Area3D" parent="Zones" groups=["counter_zone"]]
+[node name="CounterZone" type="Area3D" parent="Zones" unique_id=1383383739 groups=["counter_zone"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 1, 4.7)
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Zones/CounterZone"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zones/CounterZone" unique_id=656465971]
 shape = SubResource("counter_zone")
 
-[node name="BackroomZone" type="Area3D" parent="Zones" groups=["backroom_zone"]]
+[node name="BackroomZone" type="Area3D" parent="Zones" unique_id=1418822429 groups=["backroom_zone"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, -8.75)
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Zones/BackroomZone"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zones/BackroomZone" unique_id=748622504]
 shape = SubResource("backroom_zone")
 
-[node name="SpawnPoints" type="Node3D" parent="."]
+[node name="SpawnPoints" type="Node3D" parent="." unique_id=540929237]
 
-[node name="spawn_customer_1" type="Marker3D" parent="SpawnPoints" groups=["spawn_customer"]]
+[node name="spawn_customer_1" type="Marker3D" parent="SpawnPoints" unique_id=678837730 groups=["spawn_customer"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 12)
 
-[node name="customer_spot_1" type="Marker3D" parent="SpawnPoints" groups=["customer_spot"]]
+[node name="customer_spot_1" type="Marker3D" parent="SpawnPoints" unique_id=1449674437 groups=["customer_spot"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, 1.9)
 
-[node name="spawn_aisle_1" type="Marker3D" parent="SpawnPoints" groups=["spawn_aisle"]]
+[node name="spawn_aisle_1" type="Marker3D" parent="SpawnPoints" unique_id=1263042908 groups=["spawn_aisle"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0, -5)
 
-[node name="spawn_aisle_2" type="Marker3D" parent="SpawnPoints" groups=["spawn_aisle"]]
+[node name="spawn_aisle_2" type="Marker3D" parent="SpawnPoints" unique_id=526967286 groups=["spawn_aisle"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0, -5)
 
-[node name="spawn_aisle_3" type="Marker3D" parent="SpawnPoints" groups=["spawn_aisle"]]
+[node name="spawn_aisle_3" type="Marker3D" parent="SpawnPoints" unique_id=1007569757 groups=["spawn_aisle"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, -5)
 
-[node name="spawn_aisle_4" type="Marker3D" parent="SpawnPoints" groups=["spawn_aisle"]]
+[node name="spawn_aisle_4" type="Marker3D" parent="SpawnPoints" unique_id=455158120 groups=["spawn_aisle"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, -3.5)
 
-[node name="spawn_aisle_5" type="Marker3D" parent="SpawnPoints" groups=["spawn_aisle"]]
+[node name="spawn_aisle_5" type="Marker3D" parent="SpawnPoints" unique_id=997831682 groups=["spawn_aisle"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0, 3)
 
-[node name="spawn_backroom_1" type="Marker3D" parent="SpawnPoints" groups=["spawn_backroom"]]
+[node name="spawn_backroom_1" type="Marker3D" parent="SpawnPoints" unique_id=2068577635 groups=["spawn_backroom"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -9)
 
-[node name="spawn_backroom_2" type="Marker3D" parent="SpawnPoints" groups=["spawn_backroom"]]
+[node name="spawn_backroom_2" type="Marker3D" parent="SpawnPoints" unique_id=1875327898 groups=["spawn_backroom"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -8.4)
 
-[node name="spawn_window_1" type="Marker3D" parent="SpawnPoints" groups=["spawn_window"]]
+[node name="spawn_window_1" type="Marker3D" parent="SpawnPoints" unique_id=495037069 groups=["spawn_window"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 7.1)
 
-[node name="spawn_window_2" type="Marker3D" parent="SpawnPoints" groups=["spawn_window"]]
+[node name="spawn_window_2" type="Marker3D" parent="SpawnPoints" unique_id=315150853 groups=["spawn_window"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 7.1)
 
-[node name="spawn_haunt_1" type="Marker3D" parent="SpawnPoints" groups=["spawn_haunt"]]
+[node name="spawn_haunt_1" type="Marker3D" parent="SpawnPoints" unique_id=68685960 groups=["spawn_haunt"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0, -3.2)
 
-[node name="spawn_haunt_2" type="Marker3D" parent="SpawnPoints" groups=["spawn_haunt"]]
+[node name="spawn_haunt_2" type="Marker3D" parent="SpawnPoints" unique_id=1871136582 groups=["spawn_haunt"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0, -1)
 
-[node name="spawn_haunt_3" type="Marker3D" parent="SpawnPoints" groups=["spawn_haunt"]]
+[node name="spawn_haunt_3" type="Marker3D" parent="SpawnPoints" unique_id=1645273884 groups=["spawn_haunt"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0, 1.8)
 
-[node name="spawn_haunt_4" type="Marker3D" parent="SpawnPoints" groups=["spawn_haunt"]]
+[node name="spawn_haunt_4" type="Marker3D" parent="SpawnPoints" unique_id=148463569 groups=["spawn_haunt"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, -3.4)
 
-[node name="NavGrid" type="Node3D" parent="."]
+[node name="NavGrid" type="Node3D" parent="." unique_id=766953681]
 script = ExtResource("nav")
 
-[node name="EncounterDirector" type="Node3D" parent="."]
+[node name="EncounterDirector" type="Node3D" parent="." unique_id=1369202968]
 script = ExtResource("director")
 
-[node name="PostProcess" type="CanvasLayer" parent="."]
+[node name="PostProcess" type="CanvasLayer" parent="." unique_id=1399944314]
 
-[node name="Dither" type="ColorRect" parent="PostProcess"]
+[node name="Dither" type="ColorRect" parent="PostProcess" unique_id=1336674197]
 material = SubResource("post_mat")
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="HUD" parent="." instance=ExtResource("hud")]
+[node name="HUD" parent="." unique_id=1072288101 instance=ExtResource("hud")]
 
-[node name="BookUI" parent="." instance=ExtResource("book")]
+[node name="BookUI" parent="." unique_id=836970314 instance=ExtResource("book")]

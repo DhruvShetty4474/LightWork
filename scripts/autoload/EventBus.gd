@@ -40,6 +40,7 @@ signal reading_closed
 signal prompt_changed(text: String)
 signal message_shown(text: String)
 signal subtitle_shown(text: String)
+signal stamina_changed(ratio: float)
 signal camera_switched(camera_label: String)
 
 @warning_ignore_restore("unused_signal")

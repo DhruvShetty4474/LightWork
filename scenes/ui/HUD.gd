@@ -7,6 +7,8 @@ var _fades: Dictionary[Label, Tween] = {}
 @onready var clock_label: Label = $Root/Clock
 @onready var status_label: Label = $Root/Status
 @onready var prompt_label: Label = $Root/Prompt
+@onready var stamina_bar: ColorRect = $Root/Stamina
+@onready var stamina_fill: ColorRect = $Root/Stamina/Fill
 @onready var note_panel: Panel = $Root/Note
 @onready var note_text: Label = $Root/Note/Text
 @onready var subtitle_label: Label = $Root/Subtitle
@@ -27,6 +29,7 @@ func _ready() -> void:
 	EventBus.message_shown.connect(func(text: String) -> void: _show(message_label, text))
 	EventBus.diary_updated.connect(func() -> void: _show(diary_label, "Diary updated  [Tab]"))
 	EventBus.player_hurt.connect(_on_player_hurt)
+	EventBus.stamina_changed.connect(_on_stamina_changed)
 	EventBus.note_opened.connect(_on_note_opened)
 	EventBus.reading_closed.connect(note_panel.hide)
 
@@ -67,6 +70,11 @@ func _on_clock_changed(hour: int, minute: int) -> void:
 func _on_player_hurt() -> void:
 	hurt_flash.color.a = 0.75
 	create_tween().tween_property(hurt_flash, "color:a", 0.0, 1.2)
+
+
+func _on_stamina_changed(ratio: float) -> void:
+	stamina_bar.visible = ratio < 1.0
+	stamina_fill.anchor_right = ratio
 
 
 func _on_note_opened(note: RuleNoteData) -> void:

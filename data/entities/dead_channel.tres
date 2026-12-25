@@ -63,7 +63,7 @@ script = ExtResource("v")
 correct = &"breaker"
 hold_seconds = 0.0
 forbidden = Array[StringName]([&"report"])
-do_text = "Throw the breaker by the backroom door and cut its signal."
+do_text = "Throw the breaker by the staff door and cut its signal."
 avoid_text = "Do not report it. Reports go both ways."
 
 [sub_resource type="Resource" id="v1"]

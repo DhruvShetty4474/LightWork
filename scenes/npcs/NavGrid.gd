@@ -32,6 +32,11 @@ func build() -> void:
 	var query: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
 	query.shape = shape
 	query.collision_mask = 1
+	# Entities open doors themselves, so closed ones don't block a path.
+	var doors: Array[RID] = []
+	for door: Node in get_tree().get_nodes_in_group(Door.GROUP):
+		doors.append((door as Door).get_rid())
+	query.exclude = doors
 	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
 	for x: int in _grid.region.size.x:
 		for y: int in _grid.region.size.y:

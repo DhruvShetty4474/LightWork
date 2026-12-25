@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1")
 id = &"backroom_hours"
-text = "Do not be in the backroom between {from} and {to}. It is in use."
+text = "Do not be in the storage room between {from} and {to}. It is in use."
 is_strike = true
-broken_message = "The backroom is in use. You were told."
+broken_message = "The storage room is in use. You were told."

@@ -3,8 +3,11 @@ extends Node3D
 ## Flickers the store lights on request, and cuts them when the breaker is thrown.
 
 const BLACKOUT_SECONDS: float = 1.5
+## Below this brightness the glowing lamp meshes go out too.
+const PANEL_CUTOFF: float = 0.3
 
 var _energies: Dictionary[Light3D, float] = {}
+var _panels: Array[MeshInstance3D] = []
 var _is_flickering: bool = false
 var _flicker: float = 1.0
 var _hold: float = 0.0
@@ -15,6 +18,8 @@ func _ready() -> void:
 	for child: Node in get_children():
 		if child is Light3D:
 			_energies[child as Light3D] = (child as Light3D).light_energy
+		elif child is MeshInstance3D:
+			_panels.append(child as MeshInstance3D)
 	EventBus.disturbance_changed.connect(_on_disturbance_changed)
 	EventBus.player_action.connect(_on_player_action)
 
@@ -28,6 +33,8 @@ func _process(delta: float) -> void:
 	var level: float = 0.0 if _blackout > 0.0 else _flicker
 	for light: Light3D in _energies:
 		light.light_energy = _energies[light] * level
+	for panel: MeshInstance3D in _panels:
+		panel.visible = level > PANEL_CUTOFF
 
 
 func _on_disturbance_changed(kind: StringName, is_active: bool) -> void:

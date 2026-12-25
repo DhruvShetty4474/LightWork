@@ -2,7 +2,7 @@ class_name ForbiddenZoneRule
 extends HouseRule
 ## Keeps the player out of an Area3D for part of one random hour.
 
-@export var zone_group: StringName = &"backroom_zone"
+@export var zone_group: StringName = &"storage_zone"
 @export var duration_minutes: int = 15
 
 var _hour: int = 3

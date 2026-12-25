@@ -19,8 +19,8 @@ eyes_glow = true
 [sub_resource type="Resource" id="beh"]
 script = ExtResource("b")
 hunt_speed = 1.6
-wander_group = &"spawn_backroom"
-spawn_group = &"spawn_backroom"
+wander_group = &"spawn_storage"
+spawn_group = &"spawn_storage"
 speed = 0.9
 
 [sub_resource type="Resource" id="f0"]
@@ -30,7 +30,7 @@ text = "Fills the doorway. Made of the same stuff as the boxes, or wearing it."
 [sub_resource type="Resource" id="f1"]
 script = ExtResource("f")
 field = 1
-text = "Keeps to the backroom until it notices you, then walks. It never runs."
+text = "Keeps to the storage room until it notices you, then walks. It never runs."
 
 [sub_resource type="Resource" id="f2"]
 script = ExtResource("f")
@@ -76,7 +76,7 @@ appearance = SubResource("look")
 behaviour = SubResource("beh")
 facts = Array[ExtResource("f")]([SubResource("f0"), SubResource("f1"), SubResource("f2"), SubResource("f3"), SubResource("f4")])
 variants = Array[ExtResource("v")]([SubResource("v0"), SubResource("v1")])
-identify_text = "Deliveries do not come at night. If something large comes out of the backroom, it is not a delivery."
+identify_text = "Deliveries do not come at night. If something large comes out of the storage room, it is not a delivery."
 consequence_text = "It will put you away with the rest of the stock."
 danger_delay = 7.0
 patience = 55.0

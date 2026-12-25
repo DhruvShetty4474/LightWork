@@ -46,6 +46,8 @@ func _physics_process(delta: float) -> void:
 		return
 	var step: float = _speed * _speed_scale * delta
 	face(_path[0])
+	for door: Node in get_tree().get_nodes_in_group(Door.GROUP):
+		(door as Door).open_for(global_position, _path[mini(2, _path.size() - 1)])
 	global_position = global_position.move_toward(_path[0], step)
 	if global_position.distance_to(_path[0]) < 0.05:
 		_path.remove_at(0)

@@ -1,0 +1,139 @@
+[gd_scene format=3]
+
+
+[sub_resource type="BoxMesh" id="unit_box"]
+
+[sub_resource type="CylinderMesh" id="unit_cyl"]
+height = 1.0
+radial_segments = 8
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="chrome"]
+albedo_color = Color(0.62, 0.64, 0.66, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="white"]
+albedo_color = Color(0.74, 0.75, 0.73, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="orange"]
+albedo_color = Color(0.9, 0.38, 0.08, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="black"]
+albedo_color = Color(0.05, 0.05, 0.055, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="teal_lit"]
+albedo_color = Color(0.05, 0.42, 0.4, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.05, 0.42, 0.4, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="StandardMaterial3D" id="screen"]
+albedo_color = Color(0.03, 0.09, 0.13, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(0.03, 0.09, 0.13, 1)
+emission_energy_multiplier = 0.6
+
+[node name="AirPump" type="Node3D"]
+
+[node name="Body" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+use_collision = true
+size = Vector3(0.44, 1.35, 0.56)
+material = SubResource("orange")
+
+[node name="Panel" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.01, 0, 0, 0, 0.65, 0, 0, 0, 0.4, 0.225, 0.875, 0)
+material_override = SubResource("white")
+mesh = SubResource("unit_box")
+
+[node name="Gauge" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.01, 0, 0, 0, 0.17, 0, 0, 0, 0.24, 0.235, 1.035, 0)
+material_override = SubResource("screen")
+mesh = SubResource("unit_box")
+
+[node name="Pressure" type="Label3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.245, 1.035, 0)
+pixel_size = 0.00097826
+double_sided = false
+modulate = Color(0.55, 1, 0.9, 1)
+text = "32 PSI"
+font_size = 64
+outline_size = 0
+
+[node name="SignPost" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.06, 0, 0, 0, 0.55, 0, 0, 0, 0.06, 0, 1.625, 0)
+material_override = SubResource("chrome")
+mesh = SubResource("unit_box")
+
+[node name="Sign" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 0.4, 0, 0, 0, 0.7, 0, 2.05, 0)
+material_override = SubResource("teal_lit")
+mesh = SubResource("unit_box")
+
+[node name="SignText1" type="Label3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.055, 2.05, 0)
+pixel_size = 0.0043478
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "AIR"
+font_size = 64
+outline_size = 0
+
+[node name="SignText2" type="Label3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.055, 2.05, 0)
+pixel_size = 0.0043478
+double_sided = false
+modulate = Color(1, 1, 1, 1)
+text = "AIR"
+font_size = 64
+outline_size = 0
+
+[node name="Hose1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 0.036, 0.00203, -0.265625, 0, 0.035943, 0.015, 0, 0.1, 0.867188, 0.3075)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Hose2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 0.036, 0.002735, -0.196875, 0, 0.035896, 0.015, 0, 0.1, 0.635937, 0.3225)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Hose3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 0.036, 0.004186, -0.128125, 0, 0.035756, 0.015, 0, 0.1, 0.473437, 0.3375)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Hose4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 0.036, 0.008818, -0.059375, 0, 0.034903, 0.015, 0, 0.1, 0.379688, 0.3525)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Hose5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 0.036, 0.030528, 0.009375, 0, -0.01908, 0.015, 0, 0.1, 0.354687, 0.3675)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Hose6" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 0.036, 0.006788, 0.078125, 0, -0.035354, 0.015, 0, 0.1, 0.398438, 0.3825)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Hose7" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 0.036, 0.003658, 0.146875, 0, -0.035814, 0.015, 0, 0.1, 0.510938, 0.3975)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Hose8" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 0.036, 0.002498, 0.215625, 0, -0.035913, 0.015, 0, 0.1, 0.692188, 0.4125)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")
+
+[node name="Reel" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 0.28, 0.28, 0, 0, 0, 0.06, 0, 0.1, 1, 0.31)
+material_override = SubResource("black")
+mesh = SubResource("unit_cyl")

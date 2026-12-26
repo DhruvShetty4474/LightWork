@@ -6,6 +6,8 @@ const CELL: float = 0.4
 
 @export var area: Rect2 = Rect2(-8.0, -11.2, 16.0, 24.0)
 @export var agent_radius: float = 0.28
+## Behind the counter. Nobody but the clerk ever finds a way in.
+@export var staff_only: Rect2 = Rect2()
 
 const GROUP: StringName = &"nav_grid"
 ## Things on the floor can be stepped over, but only when there is no way round.
@@ -65,7 +67,7 @@ func build() -> void:
 			var level: float = (hit["position"] as Vector3).y if not hit.is_empty() else 0.0
 			_floors[x + y * _grid.region.size.x] = level
 			query.transform.origin = Vector3(point.x, level + CHEST, point.y)
-			_grid.set_point_solid(Vector2i(x, y), not space.intersect_shape(query, 1).is_empty())
+			_grid.set_point_solid(Vector2i(x, y), staff_only.has_point(point) or not space.intersect_shape(query, 1).is_empty())
 	_close_pockets()
 	is_built = true
 
@@ -139,6 +141,9 @@ func find_path(from: Vector3, to: Vector3) -> PackedVector3Array:
 	var result: PackedVector3Array = []
 	if not is_built:
 		return result
+	# Whoever is after the clerk comes up to the front of the counter, not round the back of the building.
+	if staff_only.has_point(Vector2(to.x, to.z)):
+		to.z = staff_only.end.y + CELL
 	var points: PackedVector2Array = _grid.get_point_path(_nearest_cell(from), _nearest_cell(to))
 	# Cut the corners off the grid, so that nobody walks in zigzags.
 	var here: int = 0

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ChoreData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/ChoreData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"leaves"
+title = "Sweep the forecourt"
+hint = "Leaves again. There was no wind."
+area = 1
+pay = 11

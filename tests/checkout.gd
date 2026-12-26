@@ -42,7 +42,7 @@ func _ring_up(entity: Entity, count: int, pays_cash: bool) -> int:
 	await wait(0.4 * count + 1.0)
 	for item: Product in goods:
 		check(item.global_position.y > 0.85 and item.global_position.y < 1.2, "%s stands on the counter (%.2f)" % [item.data.id, item.global_position.y])
-		var eye: Vector3 = Vector3(clampf(item.global_position.x, -6.45, -4.45), 0.05, -7.45)
+		var eye: Vector3 = Vector3(clampf(item.global_position.x, -6.45, -4.45), 0.05, -9.45)
 		await stand(eye, item.global_position + Vector3.UP * item.data.size.y * 0.5)
 		var seen: String = "nothing" if target() == null else "%s: %s" % [target().get_parent().name, target().get_prompt()]
 		check(seen.contains("Scan"), "%s can be scanned from behind the counter, saw %s" % [item.data.id, seen])

@@ -3,8 +3,11 @@ extends CanvasLayer
 ## Displays shift state, prompts, messages and loose notes. Books live in BookUI.
 
 const LOW_BATTERY: float = 0.2
+const WHISPER_SECONDS: float = 7.0
 
 var _fades: Dictionary[Label, Tween] = {}
+var _whisper: String = ""
+var _whisper_id: int = 0
 
 @onready var clock_label: Label = $Root/Clock
 @onready var status_label: Label = $Root/Status
@@ -12,6 +15,7 @@ var _fades: Dictionary[Label, Tween] = {}
 @onready var stamina_bar: ColorRect = $Root/Stamina
 @onready var stamina_fill: ColorRect = $Root/Stamina/Fill
 @onready var battery_label: Label = $Root/Battery
+@onready var chores_label: RichTextLabel = $Root/Chores
 @onready var held_label: Label = $Root/Held
 @onready var fear_shade: ColorRect = $Root/Fear
 @onready var note_panel: Panel = $Root/Note
@@ -20,6 +24,7 @@ var _fades: Dictionary[Label, Tween] = {}
 @onready var message_label: Label = $Root/Message
 @onready var diary_label: Label = $Root/DiaryToast
 @onready var hurt_flash: ColorRect = $Root/Hurt
+@onready var black: ColorRect = $Root/Black
 @onready var ending_label: Label = $Root/Ending
 
 
@@ -38,12 +43,53 @@ func _ready() -> void:
 	EventBus.diary_opened.connect(diary_label.hide)
 	EventBus.reading_closed.connect(diary_label.show)
 	EventBus.player_hurt.connect(_on_player_hurt)
+	EventBus.caught.connect(_on_caught)
 	EventBus.stamina_changed.connect(_on_stamina_changed)
+	EventBus.chores_changed.connect(_refresh_chores)
+	EventBus.chore_whispered.connect(_on_chore_whispered)
 	EventBus.held_changed.connect(func(text: String) -> void: held_label.text = text)
 	EventBus.battery_changed.connect(_on_battery_changed)
 	EventBus.fear_changed.connect(_on_fear_changed)
 	EventBus.note_opened.connect(_on_note_opened)
 	EventBus.reading_closed.connect(note_panel.hide)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("chores"):
+		chores_label.visible = not chores_label.visible
+
+
+func _refresh_chores() -> void:
+	var list: ChoreList = ChoreList.find(get_tree())
+	if list == null or list.chores.is_empty():
+		chores_label.text = ""
+		return
+	var lines: PackedStringArray = [
+		"[color=#c9c2a8]TO DO  %d/%d   [%s][/color]" % [
+			list.chores.size() - list.count_left(), list.chores.size(), Settings.key_name(&"chores")
+		]
+	]
+	for chore: ChoreData in list.chores:
+		if list.is_done(chore.id):
+			lines.append("[color=#7d7d74][s]%s[/s][/color]" % chore.title)
+			continue
+		var needed: int = list.get_needed(chore.id)
+		lines.append(chore.title + ("  %d/%d" % [list.get_done(chore.id), needed] if needed > 1 else ""))
+	if not _whisper.is_empty():
+		lines.append("%s" % _whisper)
+	chores_label.text = "\n".join(lines)
+
+
+## It is gone again before anybody can show it to somebody else.
+func _on_chore_whispered(text: String) -> void:
+	_whisper = text
+	_whisper_id += 1
+	var id: int = _whisper_id
+	_refresh_chores()
+	await get_tree().create_timer(WHISPER_SECONDS, false).timeout
+	if id == _whisper_id:
+		_whisper = ""
+		_refresh_chores()
 
 
 func _show(label: Label, text: String) -> void:
@@ -70,7 +116,7 @@ func _refresh_status() -> void:
 func _on_shift_started() -> void:
 	ending_label.hide()
 	_refresh_status()
-	_show(message_label, "Read the Rule Book. It's in the counter drawer.")
+	_show(message_label, "The jobs are on your list. The rules are in the counter drawer.")
 
 
 func _on_shift_ended(survived: bool) -> void:
@@ -78,6 +124,7 @@ func _on_shift_ended(survived: bool) -> void:
 		("6:00 AM\nSHIFT COMPLETE" if survived else "YOU'RE FIRED") + "\n\n[%s] Work another night" % Settings.key_name(&"interact")
 	)
 	ending_label.show()
+	chores_label.hide()
 
 
 func _on_clock_changed(hour: int, minute: int) -> void:
@@ -87,6 +134,15 @@ func _on_clock_changed(hour: int, minute: int) -> void:
 func _on_player_hurt() -> void:
 	hurt_flash.color.a = 0.75
 	create_tween().tween_property(hurt_flash, "color:a", 0.0, 1.2)
+
+
+func _on_caught(seconds: float) -> void:
+	black.modulate.a = 1.0
+	black.show()
+	var tween: Tween = create_tween()
+	tween.tween_interval(seconds + 0.6)
+	tween.tween_property(black, "modulate:a", 0.0, 2.5)
+	tween.tween_callback(black.hide)
 
 
 func _on_stamina_changed(ratio: float) -> void:

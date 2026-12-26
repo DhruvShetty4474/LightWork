@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="HouseRule" format=3]
+
+[ext_resource type="Script" path="res://data/schema/HouseRule.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"crickets"
+always = true
+text = "If the crickets stop, get behind the counter and stay there until they start again. If you are too far away, keep your light on it."

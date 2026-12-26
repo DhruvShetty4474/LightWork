@@ -35,6 +35,7 @@ const ACTIONS: Dictionary[StringName, String] = {
 	&"stow_item": "Into or out of the basket",
 	&"flashlight": "Flashlight",
 	&"diary": "Diary",
+	&"chores": "To-do list",
 }
 const DIFFICULTIES: Array[String] = ["Easy", "Normal", "Hard"]
 

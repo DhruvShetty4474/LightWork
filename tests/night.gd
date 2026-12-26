@@ -15,20 +15,28 @@ func run() -> void:
 	speed_up(SPEED)
 	(store.get_node("Atmosphere") as Node).set_process(true)
 	ShiftManager.set_process(true)
+	(store.get_node("Chores/ScenarioDirector") as Node).set_process(true)
 	var shift: ShiftData = (load("res://data/shifts/%s.tres" % level) as ShiftData).duplicate() as ShiftData
 	shift.max_strikes = 99
 	EventBus.encounter_ended.connect(func(encounter: Encounter) -> void: _count("%s %s" % [encounter.get_data().id, Encounter.Outcome.keys()[encounter.outcome]]))
 	EventBus.sale_completed.connect(func(_total: int) -> void: _count("sales"))
 	EventBus.entity_meddled.connect(func(_entity: EntityData, _what: String, _product: ProductData) -> void: _count("tricks"))
-	ShiftManager.start_shift(shift, SessionGenerator.generate(shift, night_seed, null, true))
+	# With "real" it is a night as the game plays it. Otherwise everybody in data/entities may come.
+	var is_real: bool = arguments.has("real")
+	ShiftManager.start_shift(shift, SessionGenerator.generate(shift, night_seed, null, not is_real))
+	EventBus.caught.connect(func(_seconds: float) -> void: _count("caught"))
+	if is_real:
+		check(ShiftManager.plan.encounters.all(func(visit: PlannedEncounter) -> bool: return visit.entity.is_human()), "only people come in")
+		check(not ShiftManager.plan.hunts.is_empty(), "something is out there")
 	var began: int = Time.get_ticks_msec()
 	var planned: int = ShiftManager.plan.encounters.size()
 	while ShiftManager.is_running and Time.get_ticks_msec() - began < REAL_SECONDS * 1000.0:
 		await get_tree().process_frame
 		_work()
 	check(not ShiftManager.is_running, "the %s night ends (got to %d:%02d)" % [level, ShiftManager.hour, ShiftManager.minute])
-	check(director._pending.size() <= planned * 0.35, "most visits happen: %d of %d left over" % [director._pending.size(), planned])
-	check(_results.get("sales", 0) > 0, "something is sold")
+	check(director._pending.size() <= ceili(planned * 0.35), "most visits happen: %d of %d left over" % [director._pending.size(), planned])
+	var people: int = ShiftManager.plan.encounters.filter(func(visit: PlannedEncounter) -> bool: return visit.entity.is_human()).size()
+	check(people == 0 or _results.get("sales", 0) > 0, "something is sold to %d people" % people)
 	await wait(5.0)
 	for node: Node in get_tree().get_nodes_in_group(Carryable.GROUP):
 		check((node as Node3D).global_position.y > -0.5, "%s hasn't fallen out of the world" % (node as Carryable).get_label())

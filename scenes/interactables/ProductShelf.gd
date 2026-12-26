@@ -248,3 +248,4 @@ func _on_item_used(item: Carryable, player: Node3D) -> void:
 	elif add_unit(box.product):
 		AudioManager.play_at(&"place_" + box.product.handling, global_position)
 		box.unpack()
+		EventBus.shelf_restocked.emit(1)

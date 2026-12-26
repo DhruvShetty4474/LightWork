@@ -83,19 +83,19 @@ func _check_storage() -> void:
 	var rule: ForbiddenZoneRule = (load("res://data/house_rules/backroom_hours.tres") as ForbiddenZoneRule).duplicate() as ForbiddenZoneRule
 	rule._hour = 1
 	var zone: OccupiedZone = store.get_node("Zones/StorageZone") as OccupiedZone
-	await stand(Vector3(-5.75, 0.05, -7.45), Vector3(0.0, 1.0, -3.0))
+	await stand(Vector3(-5.75, 0.05, -9.45), Vector3(0.0, 1.0, -3.0))
 	rule.check(59)
-	check(zone._occupant == null, "the storage room is empty before its hour")
+	check(not zone.is_taken, "the storage room is empty before its hour")
 	rule.check(60)
 	await wait_physics(2)
-	check(zone._occupant != null, "and occupied from then on")
+	check(zone.is_taken, "and occupied from then on")
 	var strikes: int = ShiftManager.strikes
 	await stand(Vector3(1.9, 0.05, -10.4), Vector3(4.0, 1.0, -10.4))
 	check(await wait_until(func() -> bool: return ShiftManager.strikes == strikes + 1, 6.0), "walking in is a strike")
 	await wait(2.5)
-	check(zone._occupant == null and not ShiftManager.is_disturbed(&"blackout"), "then it is gone and the lights are back")
+	check(not zone.is_taken and not ShiftManager.is_disturbed(&"blackout"), "then it is gone and the lights are back")
 	ShiftManager.strikes = 0
-	await stand(Vector3(-5.75, 0.05, -7.45), Vector3(0.0, 1.0, -3.0))
+	await stand(Vector3(-5.75, 0.05, -9.45), Vector3(0.0, 1.0, -3.0))
 
 
 func _check_house_rules() -> void:

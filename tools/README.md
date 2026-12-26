@@ -43,6 +43,14 @@ In Blender's Python console:
     ns["load_signs"]("<repo>/tools/station/signs.json")
     ns["build_station"]("<repo>/assets/models/station", {"counter"})      # leave the names out for all of it
 
+Or without opening a window, everything or only the pieces named:
+
+    blender -b --factory-startup --python tools/blender/build.py -- <repo> counter noodle_bar
+
+`blender/shop.py` is the inside, `blender/yard.py` the outside and the land, `blender/woods.py` what stands in the woods
+and the mess the chores are about. Trails, glades and chore spots are in `station/scene.py`; the chores themselves are in
+`data/chores`, one file each, and a new one with `kind` SPOTS only needs its spots.
+
 Textures and materials need Pillow: `station/surfaces.py` (photographs to tiling textures), `station/signs.py`
 (signs, screens and posters) and `station/materials.py` (`assets/materials`). Each file starts with how to call it.
 

@@ -31,6 +31,9 @@ func _ready() -> void:
 	checkout = Checkout.find(get_tree())
 	quiet()
 	await wait_physics(12)
+	# What the evening shift left on the floor would be counted as made by the test.
+	for spill: Node in get_tree().get_nodes_in_group(Spill.GROUP):
+		spill.queue_free()
 	await run()
 	print("%s  %d checks, %d failed" % [name, checks, fails])
 	get_tree().quit(mini(fails, 1))
@@ -54,6 +57,7 @@ func quiet() -> void:
 	ShiftManager.plan.events.clear()
 	(store.get_node("Atmosphere") as Node).set_process(false)
 	ShiftManager.set_process(false)
+	(store.get_node("Chores/ScenarioDirector") as Node).set_process(false)
 
 
 func wait_physics(frames: int) -> void:

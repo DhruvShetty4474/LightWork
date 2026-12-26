@@ -5,8 +5,9 @@
 - **Art Style:** Retro PS1/PSX low-poly 3D aesthetic (harsh flashlight/fluorescent lighting, dark fog, vertex jitter/dithering shaders, low-res textures).
 - **Target Platform:** PC (Windows/Linux via itch.io demo first, then Steam).
 - **Core Loop (12:00 AM – 6:00 AM Shift):**
-  1. **Customer Service:** Scan items at the register, bag goods, and check for forbidden/anomalous items.
-  2. **Store Chores:** Restock shelves from backroom boxes and mop spills (forces player away from the counter/cameras).
+  1. **Customer Service:** Rare: none to two real customers a night. Scan items at the register, bag goods, and check for forbidden/anomalous items.
+  0. **Tone:** Nothing shows itself. Dread is environmental: voices from the forest, somebody busy in the next room, things slightly out of place (`ScenarioDirector`). One unseen `Pursuer` comes for the clerk a few times a night. No visible monsters walking in: `data/entity_roster.tres` keeps the old ones switched off.
+  2. **To-Do List:** The heart of the night. `SessionGenerator` picks jobs from `data/chores` (dishes, cleaning, restocking, the forecourt, the woods). Each is done at a `ChoreSpot` or counted by `ChoreList`, and takes the player away from the counter, the one safe place.
   3. **CCTV & Anomalies:** Monitor multiple `SubViewport` security cameras for environmental shifts, blind-spot figures, and outside threats, then log/report them.
   4. **Contradictory Rule Notes:** Cross-reference the session's **Rule Book** (in the counter drawer) and the player's **Diary** (`Tab`) against handwritten notes left by previous clerks, some of them out of date.
   5. **Randomized Sessions:** Every night `SessionGenerator` picks a new lineup of abnormalities, ghosts, monsters and aliens, plus the rules, schedule and notes to match.

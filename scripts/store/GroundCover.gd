@@ -44,10 +44,13 @@ func _scatter() -> Array[Transform3D]:
 	var weights: PackedFloat32Array = []
 	for region: AABB in regions:
 		weights.append(pow(region.size.x * region.size.z, 0.7))
+	var forest: Forest = get_tree().get_first_node_in_group(Forest.GROUP) as Forest
 	var spots: Array[Transform3D] = []
 	for i: int in count:
 		var region: AABB = regions[rng.rand_weighted(weights)]
 		var at: Vector3 = region.position + Vector3(rng.randf() * region.size.x, 0.0, rng.randf() * region.size.z)
+		if forest != null and forest.is_open_ground(Vector2(at.x, at.z)):
+			continue
 		var turn: Basis = Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(sizes.x, sizes.y))
 		spots.append(Transform3D(turn, at))
 	return spots

@@ -48,7 +48,9 @@ func get_data() -> EntityData:
 func tick(delta: float) -> void:
 	if outcome != Outcome.NONE:
 		return
-	_age += delta
+	# Nobody can notice anything in the store from out in the woods.
+	if is_noticed or not Forest.is_in_woods(_player.global_position):
+		_age += delta
 	entity.tick(_player, delta, is_dangerous)
 	if entity.gave_up_because != &"":
 		_finish(Outcome.LEFT)
@@ -147,8 +149,10 @@ func _update_danger() -> void:
 				_finish(Outcome.LEFT if data.is_human() else Outcome.ATTACKED)
 		return
 	is_dangerous = _notice_age >= data.danger_delay / planned.intensity or _age >= UNNOTICED_SECONDS
+	# Nothing reaches over the counter. It only runs out of patience.
 	var can_attack: bool = (
 		is_dangerous and _notice_age >= REACTION_SECONDS and not entity.is_repelled
+		and not Responses.is_held(Responses.AT_COUNTER, _player, entity)
 	)
 	if can_attack and entity.behaviour.attacks_on_contact():
 		var offset: Vector3 = _player.global_position - entity.global_position

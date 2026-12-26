@@ -17,3 +17,7 @@ var encounters: Array[PlannedEncounter] = []
 var house_rules: Array[HouseRule] = []
 var rules: Array[RuleData] = []
 var notes: Array[RuleNoteData] = []
+## Minutes at which something comes out of the woods for the clerk.
+var hunts: Array[int] = []
+## Tonight's to-do list.
+var chores: Array[ChoreData] = []

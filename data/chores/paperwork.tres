@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ChoreData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/ChoreData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"paperwork"
+title = "Do the delivery paperwork"
+hint = "On the desk in the office."
+pay = 7
+weight = 0.8

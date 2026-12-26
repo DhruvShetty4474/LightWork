@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ChoreData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/ChoreData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dishes"
+title = "Wash the dishes"
+hint = "The sink behind the counter."
+pay = 10
+always = true

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SoundData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/SoundData.gd" id="data"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/room_murmur_1.wav" id="s0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/room_murmur_2.wav" id="s1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/room_murmur_3.wav" id="s2"]
+
+[resource]
+script = ExtResource("data")
+id = &"room_murmur"
+streams = Array[AudioStream]([ExtResource("s0"), ExtResource("s1"), ExtResource("s2")])
+bus = &"Horror"
+volume_db = -2.0
+max_distance = 30.0
+unit_size = 4
+is_occluded = true
+max_instances = 2
+cooldown = 5

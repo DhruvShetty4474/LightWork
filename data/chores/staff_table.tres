@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ChoreData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/ChoreData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"staff_table"
+title = "Clear the staff room table"
+hint = "Nobody is on shift but you."
+pay = 6
+weight = 0.8

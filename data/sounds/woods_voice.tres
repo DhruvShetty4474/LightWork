@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="SoundData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/SoundData.gd" id="data"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/woods_voice_1.wav" id="s0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/woods_voice_2.wav" id="s1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/woods_voice_3.wav" id="s2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/woods_voice_4.wav" id="s3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/woods_voice_5.wav" id="s4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/woods_voice_6.wav" id="s5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/woods_voice_7.wav" id="s6"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/woods_voice_8.wav" id="s7"]
+
+[resource]
+script = ExtResource("data")
+id = &"woods_voice"
+streams = Array[AudioStream]([ExtResource("s0"), ExtResource("s1"), ExtResource("s2"), ExtResource("s3"), ExtResource("s4"), ExtResource("s5"), ExtResource("s6"), ExtResource("s7")])
+bus = &"Horror"
+volume_db = -1.0
+max_distance = 80.0
+unit_size = 11
+is_occluded = true
+max_instances = 2
+cooldown = 5

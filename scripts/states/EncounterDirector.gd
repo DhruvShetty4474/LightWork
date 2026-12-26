@@ -44,6 +44,10 @@ func start_encounter(planned: PlannedEncounter) -> Encounter:
 ## Customers can't clash with each other: only the one at the till is being dealt with.
 func _can_start(planned: PlannedEncounter) -> bool:
 	var is_customer: bool = planned.entity.is_customer()
+	# They haunt the station. The woods have their own ways.
+	var player: Node3D = get_tree().get_first_node_in_group(&"player") as Node3D
+	if not is_customer and Forest.is_in_woods(player.global_position):
+		return false
 	var alike: int = 0
 	for encounter: Encounter in active:
 		if encounter.get_data().is_customer() == is_customer:

@@ -4,8 +4,6 @@ extends HouseRule
 
 @export var zone_group: StringName = &"storage_zone"
 @export var duration_minutes: int = 30
-## Who is using it.
-@export var occupant: EntityData
 
 var _hour: int = 3
 var _is_occupied: bool = false

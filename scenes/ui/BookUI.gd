@@ -94,7 +94,19 @@ func _on_diary_opened() -> void:
 	var pages: Array[String] = [
 		"\n\n[center][font_size=56]My diary[/font_size]\n\nNight %d\n\nIf I write it down,\nit happened.[/center]" % Diary.night
 	]
+	pages.append(_write_chores())
 	pages.append_array(Diary.get_pages())
-	if pages.size() == 1:
+	if pages.size() == 2:
 		pages.append("\n\n[center]Nothing yet.\n\nMaybe nothing will.[/center]")
 	_open(pages, DIARY_FONT, 23, Color(0.1, 0.13, 0.2), 0.35)
+
+
+func _write_chores() -> String:
+	var list: ChoreList = ChoreList.find(get_tree())
+	var lines: PackedStringArray = ["[font_size=40]To do tonight[/font_size]", ""]
+	for chore: ChoreData in list.chores:
+		if list.is_done(chore.id):
+			lines.append("[s]%s[/s]" % chore.title)
+		else:
+			lines.append("%s  %d/%d\n[color=#5a5148]%s[/color]" % [chore.title, list.get_done(chore.id), list.get_needed(chore.id), chore.hint])
+	return "\n".join(lines)

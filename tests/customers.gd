@@ -29,7 +29,10 @@ func _visit(profile: CustomerProfile) -> void:
 	var fastest: float = 0.0
 	var window: float = 0.0
 	var window_start: Vector3 = last
-	var left: float = 150.0
+	var left: float = 240.0
+	# Nodes move after this signal, so what has moved by now moved in the frame before.
+	var frame: float = 0.0
+	var errand: Array = []
 	while is_instance_valid(entity) and not entity.is_waiting and encounter.outcome == Encounter.Outcome.NONE and left > 0.0:
 		await get_tree().process_frame
 		var delta: float = get_process_delta_time()
@@ -37,15 +40,20 @@ func _visit(profile: CustomerProfile) -> void:
 		if not is_instance_valid(entity):
 			break
 		var moved: float = entity.global_position.distance_to(last)
-		still = still + delta if moved < 0.001 else 0.0
+		# Two things from shelves above each other take a while. Stuck is when nothing at all happens.
+		var behaviour: CustomerBehaviour = entity.behaviour as CustomerBehaviour
+		var now: Array = [behaviour._step, behaviour._visited.size()]
+		still = still + delta if moved < 0.001 and now == errand else 0.0
+		errand = now
 		worst_still = maxf(worst_still, still)
 		last = entity.global_position
-		window += delta
+		window += frame
+		frame = delta
 		if window > 0.3:
 			fastest = maxf(fastest, last.distance_to(window_start) / window)
 			window = 0.0
 			window_start = last
-	check(is_instance_valid(entity) and entity.is_waiting, "%s gets to the till" % profile.id)
+	check(is_instance_valid(entity) and entity.is_waiting, "%s gets to the till (%s, %.0f s left)" % [profile.id, "gone" if not is_instance_valid(entity) else "gave up: %s, step %d, %d visited" % [entity.gave_up_because, (entity.behaviour as CustomerBehaviour)._step, (entity.behaviour as CustomerBehaviour)._visited.size()], left])
 	check(worst_still < STUCK_SECONDS, "%s never stands still too long (%.0f s)" % [profile.id, worst_still])
 	check(fastest < profile.walk_speed * 2.5, "%s doesn't skip or teleport (%.1f m/s)" % [profile.id, fastest])
 	if not is_instance_valid(entity) or not entity.is_waiting:

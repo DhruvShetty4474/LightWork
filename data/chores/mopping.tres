@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChoreData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/ChoreData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mopping"
+title = "Mop up the spills"
+hint = "The mop is by the cold store door."
+kind = 2
+amount = 3
+pay = 10
+weight = 1.2

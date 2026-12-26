@@ -284,3 +284,7 @@ CC0 1.0: commercial use allowed, no attribution required. Downloaded December 20
 | Asset packs: skins, hats, shirts, shoes, suits, trousers, dresses, eyelashes | https://files.makehumancommunity.org/asset_packs | the same |
 
 The faces are nobody in particular. Reference photographs only suggested haircuts, clothes, skin tones and face shapes.
+
+## Made from the recordings above
+`tools/audio/make_unease.sh` slows, filters and echoes recordings credited above, under the same licences:
+sfx/woods_voice, sfx/room_murmur and sfx/near_whisper from `voices/`, sfx/twig from sfx/step_wood.

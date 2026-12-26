@@ -85,6 +85,18 @@ offset_bottom = 78.0
 theme_override_font_sizes/font_size = 16
 text = "LIGHT 100%"
 
+[node name="Chores" type="RichTextLabel" parent="Root"]
+offset_left = 24.0
+offset_top = 84.0
+offset_right = 400.0
+offset_bottom = 520.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 15
+bbcode_enabled = true
+scroll_active = false
+
 [node name="Held" type="Label" parent="Root"]
 anchor_top = 1.0
 anchor_right = 1.0
@@ -196,6 +208,13 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.5, 0, 0, 0)
+
+[node name="Black" type="ColorRect" parent="Root"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
 [node name="Ending" type="Label" parent="Root" unique_id=2042800282]
 visible = false

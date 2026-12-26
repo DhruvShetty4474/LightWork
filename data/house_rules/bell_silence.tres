@@ -7,7 +7,7 @@
 script = ExtResource("1")
 action = &"ring_bell"
 id = &"bell_silence"
-text = "Do not ring the counter bell unless another rule tells you to. We dock you for every ring."
+text = "Do not ring the counter bell. It carries. We dock you for every ring."
 broken_message = "Nothing needed the bell. It comes out of your pay."
 disturbance = &"lights"
 disturbance_seconds = 5.0

@@ -4,7 +4,7 @@ extends TestSuite
 
 func run() -> void:
 	speed_up(3.0)
-	await stand(Vector3(-5.75, 0.05, -7.45), Vector3(0.0, 1.0, -3.0))
+	await stand(Vector3(-5.75, 0.05, -9.45), Vector3(0.0, 1.0, -3.0))
 	for resource: Resource in load_folder("res://data/entities"):
 		await _check_entity(resource as EntityData)
 

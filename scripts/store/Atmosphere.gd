@@ -4,21 +4,21 @@ extends Node3D
 ## very little: quiet is part of it.
 
 const EVENTS: Array[StringName] = [
-	&"flicker", &"outage", &"car", &"knock", &"doors", &"fall", &"hush", &"cry"
+	&"flicker", &"outage", &"car", &"car", &"knock", &"fall", &"cry"
 ]
 const WEATHER_FOG: Dictionary[StringName, float] = {
-	&"clear": 0.004, &"fog": 0.03, &"rain": 0.012, &"storm": 0.015
+	&"clear": 0.011, &"fog": 0.04, &"rain": 0.018, &"storm": 0.02
 }
 ## How thick the air is where lamps shine through it.
 const WEATHER_MIST: Dictionary[StringName, float] = {
-	&"clear": 0.012, &"fog": 0.05, &"rain": 0.022, &"storm": 0.026
+	&"clear": 0.02, &"fog": 0.055, &"rain": 0.026, &"storm": 0.03
 }
 ## The ground never quite dries out.
 const WEATHER_WET: Dictionary[StringName, float] = {
 	&"clear": 0.12, &"fog": 0.3, &"rain": 0.8, &"storm": 1.0
 }
 const CLOUD_COVER: Dictionary[StringName, float] = {
-	&"clear": 0.42, &"fog": 0.75, &"rain": 0.95, &"storm": 1.0
+	&"clear": 0.6, &"fog": 0.85, &"rain": 0.95, &"storm": 1.0
 }
 const RAIN_AMOUNT: Dictionary[StringName, float] = {&"rain": 0.6, &"storm": 1.0}
 const ROAD_Z: float = 23.0
@@ -45,7 +45,6 @@ static var is_raining: bool = false
 @export_group("Tuning")
 @export var outage_seconds: Vector2 = Vector2(6.0, 11.0)
 @export var flicker_seconds: Vector2 = Vector2(3.0, 7.0)
-@export var hush_seconds: Vector2 = Vector2(8.0, 14.0)
 @export var thunder_gap: Vector2 = Vector2(22.0, 60.0)
 ## Above this tension the low drone creeps in.
 @export_range(0.0, 1.0) var dread_from: float = 0.4
@@ -146,13 +145,8 @@ func play_event(kind: StringName) -> void:
 			_drive_past()
 		&"knock":
 			_knock()
-		&"doors":
-			for doors: Node in get_tree().get_nodes_in_group(SlidingDoors.GROUP):
-				(doors as SlidingDoors).open_for_nobody(3.5)
 		&"fall":
 			_drop_something()
-		&"hush":
-			_go_quiet(randf_range(hush_seconds.x, hush_seconds.y))
 		&"cry":
 			AudioManager.play_at(&"distant_cry", Vector3([-30.0, 34.0].pick_random() as float, 2.0, randf_range(-30.0, 26.0)))
 
@@ -240,13 +234,6 @@ func _drop_something() -> void:
 	var shelf: ProductShelf = stock.pick_shelf() if stock != null else null
 	if shelf != null:
 		shelf.knock_off(1.0)
-
-
-func _go_quiet(seconds: float) -> void:
-	var tween: Tween = create_tween()
-	tween.tween_property(AudioManager, "hush", 1.0, 1.5)
-	tween.tween_interval(seconds)
-	tween.tween_property(AudioManager, "hush", 0.0, 5.0)
 
 
 ## A car sweeps its headlights over the forecourt and is gone.

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ChoreData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/ChoreData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hot_food"
+title = "Fill the hot food counter"
+hint = "The steamer and the warming case."
+pay = 7
+weight = 0.8

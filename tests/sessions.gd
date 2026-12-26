@@ -63,6 +63,12 @@ func _check_plan(plan: SessionPlan, level: String) -> void:
 		check(encounter.minute >= shift.first_minute and encounter.minute <= shift.last_minute, "%s: %s at %d" % [label, encounter.entity.id, encounter.minute])
 		check(encounter.entity.is_human() or plan.lineup.has(encounter.entity), "%s: %s is in the lineup" % [label, encounter.entity.id])
 		check(not encounter.entity.is_customer() or encounter.profile != null, "%s: %s knows how to shop" % [label, encounter.entity.id])
+	check(plan.encounters.filter(func(visit: PlannedEncounter) -> bool: return visit.entity.is_human()).size() <= 2, "%s has two customers at most" % label)
+	check(plan.hunts.size() >= shift.min_hunts and plan.hunts.size() <= shift.max_hunts and plan.hunts[-1] <= shift.last_minute, "%s has its hunts: %s" % [label, plan.hunts])
+	for area: int in ChoreData.Area.values():
+		check(plan.chores.any(func(chore: ChoreData) -> bool: return chore.area == area), "%s has work in area %d" % [label, area])
+	for chore: ChoreData in plan.chores:
+		check(plan.chores.count(chore) == 1, "%s lists %s once" % [label, chore.id])
 	check(plan.products.size() > 30, "%s sells %d products" % [label, plan.products.size()])
 	check(plan.events.size() >= shift.min_events, "%s has events" % label)
 	for type: StringName in [&"dry", &"candy", &"cold", &"frozen", &"auto"]:

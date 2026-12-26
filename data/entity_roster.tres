@@ -10,7 +10,7 @@ enabled = Dictionary[StringName, bool]({
 &"dead_channel": false,
 &"last_clerk": false,
 &"wet_child": false,
-&"window_woman": true,
+&"window_woman": false,
 &"shelf_crawler": false,
 &"stock_thing": false,
 &"long_arm": false,

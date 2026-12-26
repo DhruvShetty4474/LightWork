@@ -14,7 +14,7 @@ func _start() -> void:
 	for entity: Node in get_tree().get_nodes_in_group(&"entities"):
 		entity.queue_free()
 	var shift: ShiftData = load("res://data/shifts/normal.tres") as ShiftData
-	ShiftManager.start_shift(shift, SessionGenerator.generate(shift, 4))
+	ShiftManager.start_shift(shift, SessionGenerator.generate(shift, 4, null, true))
 	ShiftManager.set_process(false)
 
 

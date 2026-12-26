@@ -5,6 +5,15 @@ const ENTITY_DIR: String = "res://data/entities"
 const HOUSE_RULE_DIR: String = "res://data/house_rules"
 ## Entities from the previous session are less likely to come straight back.
 const REPEAT_WEIGHT: float = 0.3
+const OLD_NOTES: Array[String] = [
+	"I washed six cups.\n\nThere are seven now. I don't mind washing seven.",
+	"People talk out there at night. I thought campers.\n\nI walked up to the fire pit to tell them we close the pumps at two. It was cold.",
+	"You'll hear somebody working in the storage room. Leave them to it.\n\nThey stop if you go and look, and then they have to start over.",
+	"When the crickets stop, stop what you're doing.\n\nI finished mopping first. That was stupid.",
+	"It doesn't like the light on it. It doesn't mind the light either. It just waits.\n\nChange the battery before you go out.",
+	"Somebody keeps lighting the lanterns before I get to them.\n\nI haven't thanked them. I don't think I should.",
+	"The voices are only people. You can tell because they're bored.\n\nIt's the one that says nothing.",
+]
 
 
 ## Only entities switched on in the roster take part, unless everyone is asked for, as the tests do.
@@ -23,6 +32,8 @@ static func generate(
 	_write_notes(plan, rng)
 	_pick_products(plan, shift, rng)
 	_pick_events(plan, shift, rng)
+	_pick_chores(plan, shift, rng)
+	_pick_hunts(plan, shift, rng)
 	return plan
 
 
@@ -72,13 +83,16 @@ static func _schedule(plan: SessionPlan, shift: ShiftData, rng: RandomNumberGene
 	for entity: EntityData in plan.lineup:
 		(aliens if entity.is_customer() else hauntings).append(entity)
 
-	var customer_count: int = rng.randi_range(shift.min_customers, shift.max_customers)
+	var disguised: Array[EntityData] = _roll_encounters(aliens, 0, shift.max_disguises, rng)
+	var customer_count: int = rng.randi_range(shift.min_customers, shift.max_customers) + disguised.size()
 	var customer_times: Array[int] = _random_times(customer_count, shift.customer_gap, shift, rng)
-	_assign(plan, _roll_encounters(aliens, floori(customer_count / 2.0), rng), customer_times, rng)
+	_assign(plan, disguised, customer_times, rng)
 	for minute: int in customer_times:
 		_add(plan, shift.human, shift.human.variants[0], minute, rng)
 
-	var haunting_list: Array[EntityData] = _roll_encounters(hauntings, shift.max_hauntings, rng)
+	var haunting_list: Array[EntityData] = _roll_encounters(
+		hauntings, shift.extra_hauntings, shift.max_hauntings, rng
+	)
 	var haunting_times: Array[int] = _random_times(
 		haunting_list.size(), shift.haunting_gap, shift, rng
 	)
@@ -90,13 +104,16 @@ static func _schedule(plan: SessionPlan, shift: ShiftData, rng: RandomNumberGene
 
 ## Everyone gets one appearance before anyone gets a repeat.
 static func _roll_encounters(
-	entities: Array[EntityData], limit: int, rng: RandomNumberGenerator
+	entities: Array[EntityData], extra: int, limit: int, rng: RandomNumberGenerator
 ) -> Array[EntityData]:
 	var result: Array[EntityData] = entities.duplicate()
 	var repeats: Array[EntityData] = []
 	for entity: EntityData in entities:
 		for i: int in rng.randi_range(entity.min_encounters, entity.max_encounters) - 1:
 			repeats.append(entity)
+	if not entities.is_empty():
+		for i: int in extra:
+			repeats.append(entities[rng.randi() % entities.size()])
 	while not repeats.is_empty():
 		result.append(repeats.pop_at(rng.randi() % repeats.size()))
 	return result.slice(0, limit)
@@ -191,6 +208,35 @@ static func _pick_events(plan: SessionPlan, shift: ShiftData, rng: RandomNumberG
 		plan.events.append({"minute": minute, "kind": Atmosphere.EVENTS[rng.randi() % Atmosphere.EVENTS.size()]})
 
 
+static func _pick_hunts(plan: SessionPlan, shift: ShiftData, rng: RandomNumberGenerator) -> void:
+	var count: int = rng.randi_range(shift.min_hunts, shift.max_hunts)
+	var slack: int = maxi(shift.last_minute - shift.first_hunt - (count - 1) * shift.hunt_gap, 0)
+	var offsets: Array[int] = []
+	for i: int in count:
+		offsets.append(rng.randi_range(0, slack))
+	offsets.sort()
+	for i: int in count:
+		plan.hunts.append(shift.first_hunt + offsets[i] + i * shift.hunt_gap)
+
+
+## Different jobs every night, listed from the counter outwards.
+static func _pick_chores(plan: SessionPlan, shift: ShiftData, rng: RandomNumberGenerator) -> void:
+	var limits: Dictionary[ChoreData.Area, int] = {
+		ChoreData.Area.INSIDE: shift.inside_chores,
+		ChoreData.Area.OUTSIDE: shift.outside_chores,
+		ChoreData.Area.WOODS: shift.woods_chores,
+	}
+	var all: Array[ChoreData] = ChoreData.load_all()
+	for area: ChoreData.Area in limits:
+		var pool: Array[ChoreData] = all.filter(func(chore: ChoreData) -> bool: return chore.area == area and not chore.always)
+		plan.chores.append_array(all.filter(func(chore: ChoreData) -> bool: return chore.area == area and chore.always))
+		for i: int in mini(limits[area], pool.size()):
+			var weights: PackedFloat32Array = []
+			for chore: ChoreData in pool:
+				weights.append(chore.weight)
+			plan.chores.append(pool.pop_at(rng.rand_weighted(weights)) as ChoreData)
+
+
 static func _pick_house_rules(
 	plan: SessionPlan, shift: ShiftData, rng: RandomNumberGenerator
 ) -> void:
@@ -229,6 +275,7 @@ static func _write_rules(plan: SessionPlan, rng: RandomNumberGenerator) -> void:
 ## One honest clue, and one piece of advice from a night when the rules were different.
 static func _write_notes(plan: SessionPlan, rng: RandomNumberGenerator) -> void:
 	if plan.lineup.is_empty():
+		_leave_old_notes(plan, rng)
 		return
 	var honest: EntityData = plan.lineup[rng.randi() % plan.lineup.size()]
 	for fact: EntityFact in honest.facts:
@@ -250,6 +297,13 @@ static func _write_notes(plan: SessionPlan, rng: RandomNumberGenerator) -> void:
 			break
 	if rng.randf() < 0.5:
 		plan.notes.reverse()
+
+
+## What other clerks wrote down. None of them says what it was.
+static func _leave_old_notes(plan: SessionPlan, rng: RandomNumberGenerator) -> void:
+	var texts: Array[String] = OLD_NOTES.duplicate()
+	for i: int in 2:
+		plan.notes.append(_make_note(StringName("note_old_%d" % i), "Left by the last clerk", texts.pop_at(rng.randi() % texts.size()) as String))
 
 
 static func _make_note(id: StringName, title: String, body: String) -> RuleNoteData:

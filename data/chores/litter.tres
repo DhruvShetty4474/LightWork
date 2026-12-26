@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ChoreData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/ChoreData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"litter"
+title = "Pick up rubbish on the trails"
+hint = "Three bags. They weren't there yesterday."
+area = 2
+pay = 16

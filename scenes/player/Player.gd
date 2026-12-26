@@ -221,6 +221,11 @@ func _push_items() -> void:
 			_shove = 0.55
 
 
+## What the clerk could use right now, or null.
+func get_aimed() -> Interactable:
+	return null if _is_reading else _get_target()
+
+
 func is_moving() -> bool:
 	return Vector2(velocity.x, velocity.z).length() > 0.3
 

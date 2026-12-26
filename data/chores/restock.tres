@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChoreData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/ChoreData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"restock"
+title = "Restock the shelves"
+hint = "Cartons are in the storage room. Open one and hold the key at a shelf."
+kind = 1
+amount = 24
+pay = 14
+always = true

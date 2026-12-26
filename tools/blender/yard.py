@@ -174,15 +174,6 @@ def forecourt(b):
     b.box((0, 3.95, 0), (1.9, 4.65, .22), "white_metal", .02); b.sign((0, 3.95, .114), 1.8, "price", "+z", 4.56, "signs_lit"); b.sign((0, 3.95, -.114), 1.8, "price", "-z", 4.56, "signs_lit"); b.at()
     # Planted islands: west edge, by the parking, east driveway
     kerbed(b, rounded(-17.6, 6.6, -16.7, 18.3, .4), .16); kerbed(b, [(3.4, 2.05), (.6, 2.05), (2.2, 5.0), (3.0, 5.6), (3.4, 5.3)][::-1], .16); kerbed(b, rounded(8.3, 16.9, 17.6, 18.4, .6), .16)
-    # Terrace with a parasol, the way they stand outside every shop
-    kerbed(b, rounded(11.0, 12.4, 17.4, 16.6, .5), .12, "pavement", .16)
-    for x, z in ((12.7, 14.5), (15.4, 14.3)):
-        b.at(x, 0, z, 20 if x < 14 else -30); b.lathe((0, .7, 0), [(0, 0), (.42, 0), (.43, .02), (.42, .035), (0, .035)], "white_metal", 24); b.cyl((0, 0, 0), (0, 2.3, 0), .022, "steel", 9); b.lathe((0, 0, 0), [(.26, 0), (.26, .06), (.05, .1)], "black", 16); b.solid((0, .37, 0), (.8, .74, .8), "Outside")
-        for k in range(8):
-            a, c = k * math.tau / 8, (k + 1) * math.tau / 8; p, q = (1.15 * math.cos(a), 1.98, 1.15 * math.sin(a)), (1.15 * math.cos(c), 1.98, 1.15 * math.sin(c)); m = "blue" if k % 2 else "white_metal"; b.face([(0, 2.36, 0), q, p], m); b.face([(0, 2.35, 0), p, q], m); b.face([p, q, (q[0], 1.86, q[2]), (p[0], 1.86, p[2])], m); b.face([q, p, (p[0], 1.86, p[2]), (q[0], 1.86, q[2])], m)
-        for k in range(3): a = k * 2.094 + .5; b.at(x + .85 * math.cos(a), 0, z + .85 * math.sin(a), 90 - math.degrees(a)); b.box((0, .43, 0), (.42, .03, .42), "red", .02); b.box((0, .68, .2), (.4, .42, .025), "red", .02); [b.cyl((px * 1.1, 0, pz * 1.1), (px, .43, pz), .017, "red", 7) for px in (-.17, .17) for pz in (-.17, .17)]; b.solid((0, .35, .05), (.4, .7, .42), "Outside")
-        b.at()
-    b.lathe((12.8, .735, 14.4), [(0, 0), (.045, 0), (.062, .1), (.066, .105), (.058, .105), (.044, .02), (0, .02)], "red", 14); b.lathe((12.55, .735, 14.62), [(.03, 0), (.032, .14), (.012, .2), (.012, .23), (0, .23)], "bottle_green", 12)
     # Recycling on the west edge
     b.box((-16.5, LOW + .05, 4.3), (1.2, .12, 3.6), "kerb", .02); b.box((-16.95, 1.0, 4.3), (.06, 2.0, 3.6), "wood", .01); b.box((-16.45, 2.05, 4.3), (1.3, .06, 3.8), "fascia", .01); [b.box((-15.95, 1.0, z), (.06, 2.1, .06), "fascia", .006) for z in (2.55, 6.05)]; b.solid((-16.5, .9, 4.3), (1.2, 2.1, 3.7), "Outside")
     for k, (n, m) in enumerate((("r_general", "dark_plastic"), ("r_plastic", "blue"), ("r_cans", "orange"), ("r_paper", "green_metal"))):
@@ -191,15 +182,8 @@ def forecourt(b):
     b.at(15.9, LOW, -8.6); b.box((0, .62, 0), (1.36, 1.05, 2.1), "green_metal", .03); [b.box((0, .62, z), (1.42, 1.0, .07), "green_metal", .01) for z in (-.9, -.3, .3, .9)]; b.box((-.02, 1.18, 0), (1.44, .08, 2.2), "green_metal", .015)
     for z in (-.55, .55): b.box((-.02, 1.245, z), (1.46, .05, 1.06), "rubber", .015)
     b.at(); [b.lathe((14.7 - (i % 2) * .4, LOW, -7.6 - i * .35), [(.0, 0), (.2, .02), (.27, .16), (.2, .32), (.06, .4), (.09, .47), (0, .45)], "bin_bag", 12) for i in range(3)]
-    # Charger for electric cars
-    b.at(17.35, LOW, 4.4, -90); b.box((0, .08, 0), (.8, .16, .6), "kerb", .02); b.box((0, 1.0, 0), (.6, 1.7, .36), "white_metal", .05); b.box((0, 1.25, .182), (.44, .7, .01), "black", .02); b.sign((0, 1.32, .19), .34, "ev", mat="signs_lit"); b.pipe([(.31, 1.1, .05), (.42, .9, .12), (.4, .3, .16), (.36, .22, .1), (.34, .6, .06), (.33, .9, .05)], .02, "rubber", 8); b.box((.33, 1.0, .06), (.06, .2, .07), "black", .01); b.box((0, 1.88, 0), (.56, .03, .32), "teal_lit", 0); b.solid((0, .9, 0), (.7, 1.9, .5), "Outside"); b.at()
     # A lamp for the car park
     b.cyl((17.35, LOW, 1.5), (17.35, 5.6, 1.5), .06, "fascia", 10, .045); b.cyl((17.35, LOW, 1.5), (17.35, LOW + .3, 1.5), .13, "kerb", 12); b.pipe([(17.35, 5.5, 1.5), (16.9, 5.75, 1.9), (16.1, 5.8, 2.6)], .03, "fascia", 8); b.at(15.9, 5.76, 2.8, 48); b.box((0, 0, 0), (.7, .07, .26), "fascia", .02); b.box((0, -.04, 0), (.5, .015, .18), "tube", 0); b.at(); b.solid((17.35, 2.5, 1.5), (.18, 5.4, .18), "Outside")
-    # Chain-link fence behind the yard
-    for x0, z0, x1, z1 in ((-17.4, -14.7, 17.4, -14.7), (17.5, -14.7, 17.5, 1.0), (-17.5, -14.7, -17.5, 2.0)):
-        n = int(max(abs(x1 - x0), abs(z1 - z0)) / 2.4)
-        for k in range(n + 1): t = k / n; b.cyl((x0 + (x1 - x0) * t, LOW - .1, z0 + (z1 - z0) * t), (x0 + (x1 - x0) * t, 1.7, z0 + (z1 - z0) * t), .025, "steel", 6)
-        for y in (.05, .85, 1.66): b.cyl((x0, y, z0), (x1, y, z1), .014, "steel", 5)
 
 
 @static
@@ -223,7 +207,7 @@ def roadside(b):
         for z, h in ((27.7, 9.09), (28.4, 9.09), (29.5, 9.09), (28.0, 8.26), (29.2, 8.26)):
             pts = [(x0 + (x1 - x0) * t / 8, h - 3.2 * (t / 8) * (1 - t / 8), z) for t in range(9)]
             for p, q in zip(pts, pts[1:]): b.cyl(p, q, .016, "black", 3, caps=False)
-    for x in (-24, 9.6, 44):  # street lamps on this side
+    for x in (9.6,):  # the only street lamp for miles
         b.cyl((x, LOW - .2, 18.75), (x, 6.6, 18.75), .075, "fascia", 10, .05); b.pipe([(x, 6.55, 18.75), (x, 7.0, 19.1), (x, 7.15, 20.0)], .04, "fascia", 8); b.box((x, 7.14, 20.35), (.26, .07, .8), "fascia", .02); b.box((x, 7.1, 20.4), (.18, .015, .55), "warm_lit", 0)
     b.solid((9.6, 3, 18.75), (.2, 6.4, .2), "Outside")
     b.at(-26, LOW, 18.6); [b.cyl((x, 0, 0), (x, 3.4, 0), .04, "steel", 8) for x in (-.8, .8)]; b.box((0, 2.7, .05), (2.3, 1.6, .03), "steel", .01); b.sign((0, 2.7, .07), 2.24, "route"); b.sign((0, 2.7, .03), 2.24, "route", "-z"); b.at()
@@ -231,7 +215,7 @@ def roadside(b):
 
 def height(x, z):
     """How high the land lies beyond the road and the yard."""
-    d = max(abs(x) - 84, z - 64, -z - 24, 0)
+    d = max(abs(x) - 84, z - 64, -z - 80, 0)
     if d <= 0: return 0
     from mathutils import noise
     n = noise.fractal(Vector((x * .011, z * .011, 3.1)), 1.0, 2.1, 4)
@@ -240,35 +224,25 @@ def height(x, z):
 
 @static
 def terrain(b):
-    """Grass, paddies across the road, and mountains all round, as almost everywhere in Korea."""
+    """Forest floor on every side, and mountains all round. There is nobody else out here."""
     y = LOW - .06
     for x0, x1, z0, z1, m in ((-17.6, -10.05, -14.8, 1.8, "leaf_ground"), (-10.05, 11.3, -14.8, -12.0, "leaf_ground"), (10.0, 11.35, -12.0, -9.6, "leaf_ground"), (-17.6, -16.9, 1.8, 6.7, "grass")): b.face([(x0, LOW - .01, z1), (x1, LOW - .01, z1), (x1, LOW - .01, z0), (x0, LOW - .01, z0)], m)
-    for x0, x1, z0, z1 in ((-90, -17.4, -30, 18.5), (17.4, 90, -30, 18.5), (-17.4, 17.4, -30, -14.7), (-90, 90, 26.5, 32)): b.face([(x0, y + .05, z1), (x1, y + .05, z1), (x1, y + .05, z0), (x0, y + .05, z0)], "grass" if z0 > 0 or abs(x0 + x1) > 40 else "leaf_ground")
-    # Flooded fields with low banks between them
-    b.face([(-90, y - .3, 70), (90, y - .3, 70), (90, y - .3, 31), (-90, y - .3, 31)], "field")
-    for i in range(7):
-        for j in range(3):
-            x0, z0 = -88 + i * 25.4, 33 + j * 12.2; wet = (i * 5 + j * 3) % 4 != 1
-            if wet: b.face([(x0, y - .16, z0 + 11), (x0 + 24, y - .16, z0 + 11), (x0 + 24, y - .16, z0), (x0, y - .16, z0)], "paddy")
-            for c, s in (((x0 + 12, y - .1, z0 - .5), (25.4, .36, .7)), ((x0 - .6, y - .1, z0 + 5.6), (.7, .36, 12.2))): b.box(c, s, "grass", .1)
+    for x0, x1, z0, z1 in ((-90, -17.4, -90, 18.5), (17.4, 90, -90, 18.5), (-17.4, 17.4, -90, -14.7), (-90, 90, 26.5, 90)): b.face([(x0, y + .05, z1), (x1, y + .05, z1), (x1, y + .05, z0), (x0, y + .05, z0)], "leaf_ground")
     # Mountains: a coarse grid, then a ragged tree line along the crest
     step = 9; N0 = 26
     P = lambda i, j: (i * step, height(i * step, j * step + 14) + y - .1, j * step + 14)
     for i in range(-N0, N0):
         for j in range(-N0, N0):
             x, z = (i + .5) * step, (j + .5) * step + 14; r = math.hypot(x, z - 14)
-            if r > step * (N0 + .5) or (abs(x) < 82 and -20 < z < 60): continue
+            if r > step * (N0 + .5) or (abs(x) < 82 and -78 < z < 60): continue
             q = [P(i, j + 1), P(i + 1, j + 1), P(i + 1, j), P(i, j)]; b.face(q, "hill", None, True)
     rng = random.Random(5)
     for ring, (rad, size) in enumerate(((96, 4.5), (128, 5.5), (165, 7), (205, 8))):
         for k in range(int(rad * 1.9)):
             a = k / int(rad * 1.9) * math.tau + rng.uniform(-.01, .01); r = rad + rng.uniform(-9, 9); x, z = r * math.cos(a), r * math.sin(a) + 14
-            if abs(x) < 90 and -28 < z < 68: continue
+            if abs(x) < 90 and -84 < z < 68: continue
             h = height(x, z) + y; s = size * rng.uniform(.6, 1.3); u, v = -math.sin(a) * s * .33, math.cos(a) * s * .33
             for t in (0, .33, .62): w = 1 - t; b.face([(x - u * w, h + s * t, z - v * w), (x + u * w, h + s * t, z + v * w), (x, h + s * (t + .52), z)], "hill"); b.face([(x + u * w, h + s * t, z + v * w), (x - u * w, h + s * t, z - v * w), (x, h + s * (t + .52), z)], "hill")
-    # Somebody else is awake, far away
-    for k in range(26): a = rng.uniform(.35, 2.6); r = rng.uniform(74, 92); x, z = r * math.cos(a) * 1.25, r * math.sin(a) + 14; h = height(x, z) + y + rng.uniform(1.5, 4); b.box((x, h, z), (.35, .3, .35), "far_light", 0)
-    for k in range(5): x, z = -46 + k * 22, 74 + (k % 2) * 5; h = height(x, z) + y; b.box((x, h + 1.6, z), (7, 3.4, 5), "plaster_far", 0); b.ext([(-4, h + 3.2), (4, h + 3.2), (0, h + 5.2)], "z", z - 3, z + 3, "roof") if k == 9 else b.box((x, h + 3.6, z), (7.8, .5, 5.8), "roof", .2); b.box((x - 1.5, h + 1.7, z - 2.52), (.9, .8, .06), "far_light", 0) if k in (1, 4) else None
 
 
 @part

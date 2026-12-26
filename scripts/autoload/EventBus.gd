@@ -12,6 +12,12 @@ signal hour_changed(hour: int)
 
 # Gameplay
 signal chore_completed(chore_id: StringName, pay: int)
+## Part of a chore was done, or came undone when units is negative.
+signal chore_progressed(chore_id: StringName, units: int)
+## The to-do list looks different now.
+signal chores_changed
+## A line on the list that nobody wrote.
+signal chore_whispered(text: String)
 signal rule_violated(rule_id: StringName)
 signal strikes_changed(strikes: int, max_strikes: int)
 signal money_changed(paycheck: int, debt: int)
@@ -22,12 +28,16 @@ signal player_action(action: StringName, target: Node)
 ## The action achieved nothing: no entity was asking for it.
 signal action_wasted(action: StringName)
 signal player_hurt
+## Something got hold of the clerk. The screen stays black for this long.
+signal caught(seconds: float)
 signal house_rule_broken(rule: HouseRule)
 signal zone_occupied(rule: ForbiddenZoneRule, is_occupied: bool)
 signal disturbance_changed(kind: StringName, is_active: bool)
 
 # Products and stock
 signal shelf_changed(shelf: ProductShelf)
+## The clerk put goods from a carton on a shelf.
+signal shelf_restocked(units: int)
 signal box_changed(box: StockBox)
 signal product_used(product: ProductData)
 signal product_broken(product: ProductData)

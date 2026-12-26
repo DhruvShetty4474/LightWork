@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EntityRoster" format=3]
+
+[ext_resource type="Script" path="res://data/schema/EntityRoster.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+enabled = Dictionary[StringName, bool]({
+&"the_hum": false,
+&"mannequin": false,
+&"dead_channel": false,
+&"last_clerk": false,
+&"wet_child": false,
+&"window_woman": true,
+&"shelf_crawler": false,
+&"stock_thing": false,
+&"long_arm": false,
+&"mirror_eyes": false,
+&"no_signal": false,
+&"long_sleeve": false,
+&"the_echo": false
+})

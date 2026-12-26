@@ -7,13 +7,16 @@ const HOUSE_RULE_DIR: String = "res://data/house_rules"
 const REPEAT_WEIGHT: float = 0.3
 
 
-static func generate(shift: ShiftData, seed_value: int, previous: SessionPlan = null) -> SessionPlan:
+## Only entities switched on in the roster take part, unless everyone is asked for, as the tests do.
+static func generate(
+	shift: ShiftData, seed_value: int, previous: SessionPlan = null, everyone: bool = false
+) -> SessionPlan:
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = seed_value
 	var plan: SessionPlan = SessionPlan.new()
 	plan.seed_value = seed_value
 	plan.shift = shift
-	_pick_lineup(plan, shift, rng, previous)
+	_pick_lineup(plan, shift, rng, previous, load_entities() if everyone else load_enabled_entities())
 	_schedule(plan, shift, rng)
 	_pick_house_rules(plan, shift, rng)
 	_write_rules(plan, rng)
@@ -32,10 +35,18 @@ static func load_entities() -> Array[EntityData]:
 	return found
 
 
+static func load_enabled_entities() -> Array[EntityData]:
+	var roster: EntityRoster = load(EntityRoster.PATH) as EntityRoster
+	return load_entities().filter(roster.allows)
+
+
 static func _pick_lineup(
-	plan: SessionPlan, shift: ShiftData, rng: RandomNumberGenerator, previous: SessionPlan
+	plan: SessionPlan,
+	shift: ShiftData,
+	rng: RandomNumberGenerator,
+	previous: SessionPlan,
+	pool: Array[EntityData]
 ) -> void:
-	var pool: Array[EntityData] = load_entities()
 	# Rolling a bias per category is what makes one night ghostly and another alien.
 	var bias: Dictionary[int, float] = {}
 	for category: int in EntityData.Category.values():
@@ -122,6 +133,11 @@ static func _assign(
 				return minute >= entity.earliest_hour * 60 and minute < entity.latest_hour * 60
 		)
 		if allowed.is_empty():
+			# Every slot fell outside its hours. It still has to come once.
+			if not plan.encounters.any(func(planned: PlannedEncounter) -> bool: return planned.entity == entity):
+				var last: int = mini(entity.latest_hour * 60 - 1, plan.shift.last_minute)
+				var first: int = maxi(entity.earliest_hour * 60, plan.shift.first_minute)
+				_add(plan, entity, plan.variants[entity.id], rng.randi_range(first, last), rng)
 			continue
 		var minute: int = allowed[rng.randi() % allowed.size()]
 		times.erase(minute)
@@ -212,6 +228,8 @@ static func _write_rules(plan: SessionPlan, rng: RandomNumberGenerator) -> void:
 
 ## One honest clue, and one piece of advice from a night when the rules were different.
 static func _write_notes(plan: SessionPlan, rng: RandomNumberGenerator) -> void:
+	if plan.lineup.is_empty():
+		return
 	var honest: EntityData = plan.lineup[rng.randi() % plan.lineup.size()]
 	for fact: EntityFact in honest.facts:
 		if fact.field == EntityFact.Field.SIGN:

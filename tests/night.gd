@@ -20,7 +20,7 @@ func run() -> void:
 	EventBus.encounter_ended.connect(func(encounter: Encounter) -> void: _count("%s %s" % [encounter.get_data().id, Encounter.Outcome.keys()[encounter.outcome]]))
 	EventBus.sale_completed.connect(func(_total: int) -> void: _count("sales"))
 	EventBus.entity_meddled.connect(func(_entity: EntityData, _what: String, _product: ProductData) -> void: _count("tricks"))
-	ShiftManager.start_shift(shift, SessionGenerator.generate(shift, night_seed))
+	ShiftManager.start_shift(shift, SessionGenerator.generate(shift, night_seed, null, true))
 	var began: int = Time.get_ticks_msec()
 	var planned: int = ShiftManager.plan.encounters.size()
 	while ShiftManager.is_running and Time.get_ticks_msec() - began < REAL_SECONDS * 1000.0:

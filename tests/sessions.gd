@@ -13,17 +13,30 @@ func run() -> void:
 		var shift: ShiftData = load("res://data/shifts/%s.tres" % level) as ShiftData
 		var previous: SessionPlan = null
 		for seed_value: int in SEEDS:
-			var plan: SessionPlan = SessionGenerator.generate(shift, seed_value, previous)
+			var plan: SessionPlan = SessionGenerator.generate(shift, seed_value, previous, true)
 			_check_plan(plan, level)
 			lineups[_describe(plan)] = true
 			rule_counts[plan.rules.size()] = true
 			weathers[plan.weather] = true
 			if seed_value < 10:
-				check(_describe(plan) == _describe(SessionGenerator.generate(shift, seed_value, previous)), "%s night %d can be repeated" % [level, seed_value])
+				check(_describe(plan) == _describe(SessionGenerator.generate(shift, seed_value, previous, true)), "%s night %d can be repeated" % [level, seed_value])
 			previous = plan
+			_check_roster(SessionGenerator.generate(shift, seed_value), "%s night %d" % [level, seed_value])
 	check(lineups.size() > SEEDS * SHIFTS.size() * 0.97, "hardly any two nights alike: %d of %d" % [lineups.size(), SEEDS * SHIFTS.size()])
 	check(rule_counts.size() >= 5, "rule books of many lengths: %s" % [rule_counts.keys()])
 	check(weathers.size() >= 4, "every kind of weather: %s" % [weathers.keys()])
+
+
+## What the game itself plays: only those switched on, and each of them at least once in its hours.
+func _check_roster(plan: SessionPlan, label: String) -> void:
+	var roster: EntityRoster = load(EntityRoster.PATH) as EntityRoster
+	for entity: EntityData in plan.lineup:
+		check(roster.allows(entity), "%s: %s is switched on" % [label, entity.id])
+		if not entity.is_customer():
+			var visits: Array[PlannedEncounter] = plan.encounters.filter(func(planned: PlannedEncounter) -> bool: return planned.entity == entity)
+			check(not visits.is_empty(), "%s: %s comes" % [label, entity.id])
+			for visit: PlannedEncounter in visits:
+				check(visit.minute >= entity.earliest_hour * 60 and visit.minute < entity.latest_hour * 60, "%s: %s keeps its hours" % [label, entity.id])
 
 
 func _describe(plan: SessionPlan) -> String:

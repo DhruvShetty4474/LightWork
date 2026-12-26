@@ -112,6 +112,10 @@ func _add_game_rows() -> void:
 	subtitles.button_pressed = Settings.show_subtitles
 	subtitles.toggled.connect(func(is_on: bool) -> void: Settings.show_subtitles = is_on)
 	_add_row(game_rows, "Subtitles", subtitles)
+	var hourly: CheckButton = CheckButton.new()
+	hourly.button_pressed = Settings.hourly_ghost
+	hourly.toggled.connect(func(is_on: bool) -> void: Settings.hourly_ghost = is_on)
+	_add_row(game_rows, "Ghost every hour", hourly)
 
 
 func _add_choice(rows: Control, title: String, choices: Array, selected: int) -> OptionButton:

@@ -41,6 +41,8 @@ const DIFFICULTIES: Array[String] = ["Easy", "Normal", "Hard"]
 var sensitivity: float = 1.0
 var difficulty: int = 1
 var show_subtitles: bool = false
+## A ghost comes at the start of every hour, instead of at random times.
+var hourly_ghost: bool = false
 ## Share of the window's resolution the world is drawn at.
 var render_scale: float = 0.85
 var field_of_view: float = 72.0
@@ -70,6 +72,7 @@ func load_from(path: String) -> void:
 		sensitivity = file.get_value("game", "sensitivity", sensitivity) as float
 		difficulty = file.get_value("game", "difficulty", difficulty) as int
 		show_subtitles = file.get_value("game", "subtitles", show_subtitles) as bool
+		hourly_ghost = file.get_value("game", "hourly_ghost", hourly_ghost) as bool
 		_load_graphics(file)
 		for bus: StringName in VOLUMES:
 			_volumes[bus] = file.get_value("volume", String(bus), 1.0) as float
@@ -88,6 +91,7 @@ func save() -> void:
 	file.set_value("game", "sensitivity", sensitivity)
 	file.set_value("game", "difficulty", difficulty)
 	file.set_value("game", "subtitles", show_subtitles)
+	file.set_value("game", "hourly_ghost", hourly_ghost)
 	file.set_value("graphics", "preset", preset)
 	file.set_value("graphics", "measured", is_calibrated)
 	file.set_value("graphics", "render_scale", render_scale)

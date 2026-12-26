@@ -9,6 +9,8 @@ var variant: EntityVariant
 var intensity: float = 1.0
 ## How it shops, when it does.
 var profile: CustomerProfile
+## Comes because the clock struck, not because the plan said so.
+var is_hourly: bool = false
 
 
 func _init(p_entity: EntityData, p_variant: EntityVariant, p_minute: int = 0) -> void:

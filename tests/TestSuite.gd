@@ -19,6 +19,7 @@ func _ready() -> void:
 	# Not the player's own.
 	Diary.load_from("user://test_diary.json")
 	Diary.entries.clear()
+	Settings.hourly_ghost = false
 	store = STORE.instantiate() as Node3D
 	# Whatever is dropped goes to the current scene, which has to be the store.
 	get_tree().root.add_child.call_deferred(store)

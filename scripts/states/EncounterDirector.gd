@@ -16,6 +16,7 @@ func _ready() -> void:
 	EventBus.shift_started.connect(_on_shift_started)
 	EventBus.shift_ended.connect(_on_shift_ended)
 	EventBus.clock_changed.connect(_on_clock_changed)
+	EventBus.hour_changed.connect(_on_hour_changed)
 	EventBus.player_action.connect(_on_player_action)
 
 
@@ -77,9 +78,41 @@ func _on_clock_changed(hour: int, minute: int) -> void:
 	for planned: PlannedEncounter in _pending.duplicate():
 		if planned.minute > now:
 			break
+		if Settings.hourly_ghost and not planned.is_hourly and planned.entity.category == EntityData.Category.GHOST:
+			_pending.erase(planned)
+			continue
 		if _can_start(planned):
 			_pending.erase(planned)
 			start_encounter(planned)
+
+
+## The clock moves right after this, and starts it as soon as nothing else is in the way.
+func _on_hour_changed(hour: int) -> void:
+	if not Settings.hourly_ghost or not ShiftManager.is_running or hour >= ShiftManager.shift.end_hour:
+		return
+	if _pending.any(func(planned: PlannedEncounter) -> bool: return planned.is_hourly):
+		return
+	var ghost: EntityData = _pick_hourly_ghost(hour)
+	if ghost == null:
+		return
+	var plan: SessionPlan = ShiftManager.plan
+	var planned: PlannedEncounter = PlannedEncounter.new(ghost, plan.variants[ghost.id], hour * ShiftManager.MINUTES_PER_HOUR)
+	planned.intensity = randf_range(plan.shift.min_intensity, plan.shift.max_intensity)
+	planned.is_hourly = true
+	_pending.push_front(planned)
+
+
+## Only ghosts in tonight's Rule Book, and those that keep these hours before the rest.
+func _pick_hourly_ghost(hour: int) -> EntityData:
+	var ghosts: Array[EntityData] = ShiftManager.plan.lineup.filter(
+		func(entity: EntityData) -> bool: return entity.category == EntityData.Category.GHOST
+	)
+	var on_time: Array[EntityData] = ghosts.filter(
+		func(entity: EntityData) -> bool: return hour >= entity.earliest_hour and hour < entity.latest_hour
+	)
+	if not on_time.is_empty():
+		ghosts = on_time
+	return null if ghosts.is_empty() else ghosts.pick_random() as EntityData
 
 
 func _on_player_action(action: StringName, target: Node) -> void:

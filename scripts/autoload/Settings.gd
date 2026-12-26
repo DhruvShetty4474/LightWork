@@ -32,6 +32,7 @@ const ACTIONS: Dictionary[StringName, String] = {
 	&"use_item": "Use held item",
 	&"throw_item": "Throw held item",
 	&"rotate_item": "Turn held item",
+	&"stow_item": "Into or out of the basket",
 	&"flashlight": "Flashlight",
 	&"diary": "Diary",
 }
@@ -73,6 +74,9 @@ func load_from(path: String) -> void:
 		for bus: StringName in VOLUMES:
 			_volumes[bus] = file.get_value("volume", String(bus), 1.0) as float
 		for action: StringName in ACTIONS:
+			# Added to the game after these settings were saved.
+			if not file.has_section_key("keys", String(action)):
+				continue
 			var event: InputEvent = file.get_value("keys", String(action), null) as InputEvent
 			if event != null:
 				_bind(action, event)

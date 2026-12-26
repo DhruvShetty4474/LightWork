@@ -187,8 +187,7 @@ node("RackNorth", "Node3D", "Storage", place(I, 2.48, 0, -11.42), "script = " + 
 node("RackCold", "Node3D", "Storage", place(I, -1.3, 0, -11.42), "script = " + racks, "columns = 8", "tiers = PackedFloat32Array(0.158, 0.708, 1.258)", 'spot_group = &"cold_box_spots"')
 node("Stock", "Node3D", "Storage", "script = " + S("scripts/store/StoreStock.gd"))
 node("MopBucket", None, "Storage", place(I, -4.3, 0, -9.35), inst=MODEL("mop_bucket")); node("Mop", None, "Storage", place(I, -4.02, .01, -9.12), inst=P("scenes/items/Mop.tscn"))
-node("BasketStack", "Node3D", "Storage", place(I, -3.5, .01, -.4))
-for i in range(4): node(f"Basket{i + 1}", None, "Storage/BasketStack", place(I, 0, i * .06, 0), inst=MODEL("basket"))
+node("BasketStack", None, "Storage", place(I, -3.5, .01, -.4), inst=P("scenes/interactables/BasketStack.tscn"))
 node("Bins", "Node3D", ".")
 bins = [("ShopBin", (-2.65, .39, -.35), (.38, .78, .38)), ("Skip", (15.9, .51, -8.6), (1.46, 1.26, 2.24)), ("Recycling", (-16.4, .5, 4.3), (.7, 1.2, 3.5))] + [(f"PumpBin{i + 1}", (x + 1.0, LOW + .6, z), (.46, .92, .46)) for i, (x, z) in enumerate(((-7.5, 8.2), (-7.5, 12.8), (-.5, 8.2), (-.5, 12.8)))]
 for n, c, s in bins: node(n, "StaticBody3D", "Bins", place(I, *c), "collision_layer = 5", "collision_mask = 0", "script = " + S("scenes/interactables/Bin.gd")); node("CollisionShape3D", "CollisionShape3D", "Bins/" + n, "shape = " + box(s)); node("Interactable", "Node", "Bins/" + n, "script = " + S("scripts/components/Interactable.gd"), 'prompt_text = ""')

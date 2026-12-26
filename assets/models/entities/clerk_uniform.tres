@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/body.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/entities/clerk_uniform_c.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/entities/clerk_uniform_n.webp" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/entities/clerk_uniform_r.webp" id="4"]
+
+[resource]
+resource_name = "uniform"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/albedo_map = ExtResource("2")
+shader_parameter/normal_map = ExtResource("3")
+shader_parameter/surface_map = ExtResource("4")

@@ -75,6 +75,11 @@ func _on_interacted(player: Node3D) -> void:
 		super(player)
 
 
+## Goes to the mouth when used.
+func is_eaten() -> bool:
+	return data.use in [ProductData.Use.EAT, ProductData.Use.ENERGY, ProductData.Use.CALM] and data.category != &"auto"
+
+
 ## Nobody puts a half-eaten sandwich back on the shelf.
 func is_intact() -> bool:
 	return uses_left == data.uses

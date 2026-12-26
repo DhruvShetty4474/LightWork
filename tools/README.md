@@ -13,6 +13,15 @@ Python packages is a folder with numpy, scipy and opencv for Blender's Python ve
 arms with a joint too many; build the plain one first. `SIZE=1024` in the environment makes quick drafts.
 `field.py` and `flesh.py` are the start of the same treatment for the monsters. They have not been used yet.
 
+## The clerk (the player)
+`blender/clerk.py` dresses the hooded customer's body in the uniform and gives it the clerk's face (`bodies/portrait.py`).
+In Blender, with its console or Blender MCP; `"MASKED": True` adds the white mask:
+
+    ns = {"REPO": "<repo>"}
+    exec(open("<repo>/tools/blender/clerk.py", encoding="utf8").read(), ns); ns["make"]()
+
+then `python tools/bodies/uniform.py <repo>` paints it. `clerk.glb` is what cameras see, `clerk_eyes.glb` the same without a head for first person.
+
 ## Monsters and other entities
 `blender/entities.py` describes every body, `sculpt.py` turns the descriptions into low-poly meshes and `rig.py`
 joins each one into a single skinned mesh with a skeleton and exports it. `entities.blend` holds the unrigged bodies.

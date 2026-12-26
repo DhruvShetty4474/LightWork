@@ -72,6 +72,11 @@ func get_size() -> Vector3:
 	return Vector3.ONE * 0.1
 
 
+## Where hands go, from its base: the right one first, then the left if it takes two.
+func get_grips() -> Array[Vector3]:
+	return [Vector3(get_size().x * 0.5 + 0.012, get_size().y * 0.5, 0.0)]
+
+
 ## What the use button does, or "" for nothing.
 func get_use_prompt() -> String:
 	return ""

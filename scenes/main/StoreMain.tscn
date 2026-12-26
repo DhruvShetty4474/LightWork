@@ -28,7 +28,7 @@
 [ext_resource type="Script" path="res://scripts/store/StoreStock.gd" id="e26"]
 [ext_resource type="PackedScene" path="res://assets/models/station/mop_bucket.glb" id="e27"]
 [ext_resource type="PackedScene" path="res://scenes/items/Mop.tscn" id="e28"]
-[ext_resource type="PackedScene" path="res://assets/models/station/basket.glb" id="e29"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/BasketStack.tscn" id="e29"]
 [ext_resource type="Script" path="res://scenes/interactables/Bin.gd" id="e30"]
 [ext_resource type="Script" path="res://scripts/components/Interactable.gd" id="e31"]
 [ext_resource type="PackedScene" path="res://scenes/props/FuelPump.tscn" id="e32"]
@@ -2483,20 +2483,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 0, -9.35)
 [node name="Mop" parent="Storage" instance=ExtResource("e28")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.02, 0.01, -9.12)
 
-[node name="BasketStack" type="Node3D" parent="Storage"]
+[node name="BasketStack" parent="Storage" instance=ExtResource("e29")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.01, -0.4)
-
-[node name="Basket1" parent="Storage/BasketStack" instance=ExtResource("e29")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-
-[node name="Basket2" parent="Storage/BasketStack" instance=ExtResource("e29")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-
-[node name="Basket3" parent="Storage/BasketStack" instance=ExtResource("e29")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
-
-[node name="Basket4" parent="Storage/BasketStack" instance=ExtResource("e29")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
 
 [node name="Bins" type="Node3D" parent="."]
 

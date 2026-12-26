@@ -89,6 +89,10 @@ func get_size() -> Vector3:
 	return SIZE
 
 
+func get_grips() -> Array[Vector3]:
+	return [Vector3(SIZE.x * 0.5 + 0.01, 0.1, 0.0), Vector3(-SIZE.x * 0.5 - 0.01, 0.1, 0.0)]
+
+
 func get_sound() -> StringName:
 	return &"carton"
 

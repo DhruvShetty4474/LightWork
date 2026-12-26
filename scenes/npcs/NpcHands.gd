@@ -4,9 +4,7 @@ extends Node3D
 
 const BASKET: PackedScene = preload("res://assets/models/station/basket.glb")
 const BAG: PackedScene = preload("res://assets/models/station/paper_bag.glb")
-## From the elbow to the palm, in the arm's own space.
-const PALM: Vector3 = Vector3(0.015, -0.31, -0.07)
-const BASKET_DROP: float = 0.32
+const BASKET_SCALE: float = 1.2
 const BAG_DROP: float = 0.36
 
 var held: Product
@@ -16,7 +14,8 @@ var _right: BoneAttachment3D
 var _left: BoneAttachment3D
 var _item_holder: Node3D = Node3D.new()
 var _load_holder: Node3D = Node3D.new()
-var _load_drop: float = BASKET_DROP
+var _load_drop: float = ShoppingBasket.HANDLE
+var _packed: Array[AABB] = []
 
 
 func setup(visual: EntityVisual) -> void:
@@ -57,14 +56,21 @@ func put_in_basket() -> void:
 	if held == null:
 		return
 	if goods.is_empty():
-		_load_holder.add_child(BASKET.instantiate())
-		_load_drop = BASKET_DROP
+		var basket: Node3D = BASKET.instantiate() as Node3D
+		basket.scale = Vector3.ONE * BASKET_SCALE
+		_load_holder.add_child(basket)
+		_load_drop = ShoppingBasket.HANDLE
+		_packed.clear()
 	var item: Product = let_go()
 	goods.append(item)
 	item.hold(_load_holder)
-	var index: int = goods.size() - 1
-	item.position = Vector3(-0.07 + 0.07 * (index % 3), 0.01 + 0.02 * floori(index / 3.0), 0.0)
-	item.rotation = Vector3(0.12 * (index % 2), 0.4 * index, 0.1)
+	var spot: Array = ShoppingBasket.pack(item.get_size(), _packed)
+	if spot.is_empty():
+		# Too big for a basket, or one thing too many: it sticks out at the top.
+		item.transform = Transform3D(Basis(Vector3.UP, 0.4 * goods.size()), Vector3.UP * ShoppingBasket.FLOOR)
+	else:
+		item.transform = spot[0] as Transform3D
+		_packed.append(spot[1] as AABB)
 	_set_layers(_load_holder)
 
 
@@ -102,7 +108,8 @@ func _clear_load(keep: Array[Product]) -> void:
 func _palm(arm: BoneAttachment3D, side: float) -> Vector3:
 	if arm == null:
 		return global_position + global_basis * Vector3(0.25 * side, 0.95, -0.25)
-	return arm.global_transform * Vector3(PALM.x * side, PALM.y, PALM.z)
+	var skeleton: Skeleton3D = arm.get_parent() as Skeleton3D
+	return skeleton.global_transform * ClerkBody.palm_of(skeleton, arm.bone_idx, side)
 
 
 ## Something the cameras can't see doesn't carry floating shopping either.

@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/items/ShoppingBasket.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/components/Interactable.gd" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/station/basket.glb" id="3"]
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(0.41, 0.21, 0.29)
+
+[sub_resource type="PhysicsMaterial" id="grip"]
+friction = 0.9
+
+[node name="ShoppingBasket" type="RigidBody3D"]
+physics_material_override = SubResource("grip")
+script = ExtResource("1")
+hold_offset = Vector3(-0.34, -0.2, -0.46)
+hold_yaw = 90.0
+
+[node name="Model" parent="." instance=ExtResource("3")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0.006, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, 0)
+shape = SubResource("shape")
+
+[node name="Interactable" type="Node" parent="."]
+script = ExtResource("2")

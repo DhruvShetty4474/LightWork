@@ -7,7 +7,11 @@ extends CharacterBody3D
 @export var speed: float = 3.2
 @export var sprint_speed: float = 5.2
 @export var crouch_speed: float = 1.6
-@export var acceleration: float = 12.0
+## Metres per second gained each second, and lost when stopping or turning back.
+@export var acceleration: float = 20.0
+@export var braking: float = 28.0
+## Steering while off the ground.
+@export var air_control: float = 4.0
 @export var jump_velocity: float = 3.6
 @export var crouch_height: float = 1.05
 @export var stand_height: float = 1.75
@@ -22,20 +26,35 @@ extends CharacterBody3D
 
 @export_group("View")
 @export var mouse_sensitivity: float = 0.0022
-@export var bob_frequency: float = 2.4
-@export var bob_amplitude: float = 0.04
+@export var bob_amplitude: float = 0.022
 ## What the security cameras see.
 @export var body_look: EntityAppearance
+## What the clerk sees when looking down: the same body without a head.
+@export var own_look: EntityAppearance
 
 @export_group("Feet")
 @export var step_length: float = 0.78
 
 const SLIP_CONTROL: float = 0.2
+## Jumping still works this long after stepping off, or before landing.
+const JUMP_GRACE: float = 0.12
+const ITEMS_MASK: int = 32
+## Loose things heavier than this slow the clerk down when shoved.
+const HEAVY: float = 2.5
+## The neck is behind the eyes.
+const NECK_BACK: float = 0.13
+## Things this close to where the clerk looks count as looked at, in metres.
+const AIM_SLACK: float = 0.09
 
-var _bob_time: float = 0.0
+## Steps taken; every whole number is a foot landing.
+var _steps: float = 0.0
+var _landing: float = 0.0
+var _since_floor: float = 0.0
+var _since_jump: float = 1.0
+var _shove: float = 1.0
+var _view_height: float = 0.0
 var _is_reading: bool = false
 var _speed_scale: float = 1.0
-var _walked: float = 0.0
 var _prompt: String = ""
 var _stamina: float = 1.0
 var _exhausted: bool = false
@@ -52,7 +71,8 @@ var _ended_at: int = 0
 @onready var ray: RayCast3D = $Head/Camera3D/InteractRay
 @onready var hands: Hands = $Head/Camera3D/Hands
 @onready var nerves: Nerves = $Nerves
-@onready var body: EntityVisual = $Body
+@onready var body: ClerkBody = $Body
+@onready var own_body: ClerkBody = $OwnBody
 @onready var _shape: CapsuleShape3D = ($CollisionShape3D as CollisionShape3D).shape as CapsuleShape3D
 @onready var _collision: CollisionShape3D = $CollisionShape3D
 @onready var _eye_drop: float = stand_height - head.position.y
@@ -65,7 +85,14 @@ func _ready() -> void:
 	body.build(body_look)
 	body.set_visibility(false, true)
 	body.set_casts_shadow(false)
+	own_body.build(own_look)
+	own_body.set_visibility(true, false)
+	own_body.set_casts_shadow(false)
+	# Bodies are placed by hand in _process, a little behind the eyes and exactly as tall.
+	for each: ClerkBody in [body, own_body]:
+		each.scale = Vector3.ONE * head.position.y / each.get_rest_height(&"Eyes")
 	_last_position = global_position
+	_view_height = global_position.y
 	Settings.changed.connect(func() -> void: camera.fov = Settings.field_of_view)
 	camera.fov = Settings.field_of_view
 	EventBus.note_opened.connect(func(_note: RuleNoteData) -> void: _is_reading = true)
@@ -99,6 +126,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		hands.throw()
 	elif event.is_action_pressed("rotate_item"):
 		hands.turn_item()
+	elif event.is_action_pressed("stow_item"):
+		hands.swap_with_basket()
 
 
 # Movement happens in physics steps. The view glides between them, or it would judder.
@@ -107,10 +136,19 @@ func _process(delta: float) -> void:
 	# A jump this big was a teleport.
 	if behind.distance_squared_to(global_position) > 1.0:
 		behind = global_position
+		_view_height = behind.y
 	var height: float = (crouch_height if _is_crouching else stand_height) - _eye_drop
 	_head_height = lerpf(_head_height, height, minf(delta * 10.0, 1.0))
-	head.global_position = behind + Vector3.UP * _head_height
+	# Kerbs are climbed in an instant. The eyes take a little longer.
+	_view_height = lerpf(_view_height, behind.y, 1.0 - exp(-delta * 16.0)) if is_on_floor() else behind.y
+	head.global_position = Vector3(behind.x, _view_height + _head_height, behind.z)
 	_update_headbob(delta)
+	for each: ClerkBody in [body, own_body]:
+		each.global_position = Vector3(behind.x, _view_height, behind.z)
+		each.crouch = stand_height - _eye_drop - _head_height
+	own_body.global_position += global_basis.z * NECK_BACK
+	own_body.is_walking = is_moving()
+	own_body.walk_speed = Vector2(velocity.x, velocity.z).length()
 	body.is_walking = is_moving()
 	body.walk_speed = Vector2(velocity.x, velocity.z).length()
 	_boost = maxf(_boost - delta, 0.0)
@@ -122,23 +160,65 @@ func _physics_process(delta: float) -> void:
 	if not _is_reading:
 		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	_update_crouch()
-	var current_speed: float = _update_sprint(input, delta) * _speed_scale * hands.get_speed_scale()
+	var current_speed: float = _update_sprint(input, delta) * _speed_scale * hands.get_speed_scale() * _shove
 	var target: Vector3 = global_basis * Vector3(input.x, 0.0, input.y) * current_speed
-	var grip: float = acceleration * (SLIP_CONTROL if _is_on_spill() else 1.0)
-	velocity.x = move_toward(velocity.x, target.x, grip * delta)
-	velocity.z = move_toward(velocity.z, target.z, grip * delta)
+	_walk_towards(Vector2(target.x, target.z), delta)
+	_since_floor = 0.0 if is_on_floor() else _since_floor + delta
+	_since_jump = 0.0 if Input.is_action_just_pressed("jump") and not _is_reading else _since_jump + delta
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		_fall_speed = -velocity.y
-	elif Input.is_action_just_pressed("jump") and not _is_reading and not _is_crouching:
+	if _since_jump < JUMP_GRACE and _since_floor < JUMP_GRACE and velocity.y <= 0.1 and not _is_crouching:
 		velocity.y = jump_velocity
+		_since_jump = JUMP_GRACE
+		_since_floor = JUMP_GRACE
 	move_and_slide()
+	_push_items()
 	_update_steps(delta)
 	var aimed: Interactable = null if _is_reading else _get_target()
 	hands.update_spot(aimed)
 	if Input.is_action_pressed("interact") and not _is_reading:
 		hands.hold_interact(aimed, delta)
+	else:
+		hands.release_key()
 	_update_prompt(aimed)
+
+
+## Speeds up and stops as one movement, so that a change of direction doesn't drift sideways.
+func _walk_towards(target: Vector2, delta: float) -> void:
+	var now: Vector2 = Vector2(velocity.x, velocity.z)
+	var rate: float = air_control
+	if is_on_floor():
+		rate = braking if target.dot(now) <= 0.0 or target.length() < now.length() - 0.1 else acceleration
+		if _is_on_spill():
+			rate = acceleration * 0.6 * SLIP_CONTROL
+	elif target == Vector2.ZERO:
+		rate = 0.0
+	now = now.move_toward(target, rate * delta)
+	velocity.x = now.x
+	velocity.z = now.y
+
+
+## Loose goods and cartons underfoot are kicked aside, instead of being walked through.
+func _push_items() -> void:
+	_shove = 1.0
+	var pace: Vector3 = Vector3(velocity.x, 0.0, velocity.z)
+	if pace.length() < 0.2:
+		return
+	var query: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
+	query.shape = _shape
+	query.transform = _collision.global_transform
+	query.collision_mask = ITEMS_MASK
+	for hit: Dictionary in get_world_3d().direct_space_state.intersect_shape(query, 8):
+		var item: Carryable = hit["collider"] as Carryable
+		if item == null or item.is_held or item.freeze:
+			continue
+		var away: Vector3 = item.global_position - global_position
+		away.y = 0.0
+		var push: Vector3 = (away.normalized() + pace.normalized()).normalized() * pace.length() * 1.15
+		item.linear_velocity = Vector3(push.x, item.linear_velocity.y, push.z)
+		if item.get_weight() > HEAVY:
+			_shove = 0.55
 
 
 func is_moving() -> bool:
@@ -210,6 +290,7 @@ func charge(product: ProductData, what: String) -> void:
 func _update_sprint(input: Vector2, delta: float) -> float:
 	var sprinting: bool = (
 		Input.is_action_pressed("sprint") and input.y < 0.0 and not _exhausted and not _is_crouching
+		and is_moving()
 	)
 	var before: float = _stamina
 	if sprinting:
@@ -248,14 +329,15 @@ func _is_on_spill() -> bool:
 func _update_steps(delta: float) -> void:
 	if is_on_floor() and not _was_on_floor and _fall_speed > 1.5:
 		Footsteps.play(self, global_position, 1.0, 4.0, &"Movement")
+		_landing = clampf(_fall_speed * 0.018, 0.0, 0.12)
 	_was_on_floor = is_on_floor()
 	var pace: float = Vector2(velocity.x, velocity.z).length()
 	if not is_on_floor() or pace < 0.3:
 		return
-	_walked += pace * delta
+	var before: int = floori(_steps)
 	# Longer strides at a run, short careful ones when crouched.
-	if _walked >= step_length * lerpf(0.75, 1.45, clampf((pace - 1.0) / 4.0, 0.0, 1.0)):
-		_walked = 0.0
+	_steps += pace * delta / (step_length * lerpf(0.75, 1.45, clampf((pace - 1.0) / 4.0, 0.0, 1.0)))
+	if floori(_steps) > before:
 		var loudness: float = -16.0 if _is_crouching else lerpf(-8.0, 1.0, clampf((pace - 2.0) / 3.5, 0.0, 1.0))
 		Footsteps.play(self, global_position, 1.0, loudness, &"Movement")
 
@@ -271,22 +353,46 @@ func _update_headbob(delta: float) -> void:
 	var ground_speed: float = Vector2(velocity.x, velocity.z).length()
 	var target: Vector3 = Vector3.ZERO
 	if is_on_floor() and ground_speed > 0.1:
-		_bob_time += delta * ground_speed
-		target.y = sin(_bob_time * bob_frequency) * bob_amplitude
-		target.x = cos(_bob_time * bob_frequency * 0.5) * bob_amplitude * 0.5
+		# Lowest as each foot lands, leaning over the one that carries the weight.
+		var swing: float = bob_amplitude * clampf(ground_speed / speed, 0.4, 1.4)
+		target.y = -cos(_steps * TAU) * swing
+		target.x = sin(_steps * PI) * swing * 0.6
+	target.y -= _landing
+	_landing = move_toward(_landing, 0.0, delta * 0.5)
 	# Frightened hands and head are never quite still.
-	target += Vector3(sin(_bob_time * 31.0), sin(Time.get_ticks_msec() * 0.021), 0.0) * 0.003 * nerves.fear
+	target += Vector3(sin(Time.get_ticks_msec() * 0.031), sin(Time.get_ticks_msec() * 0.021), 0.0) * 0.003 * nerves.fear
 	camera.position = camera.position.lerp(target, minf(delta * 12.0, 1.0))
 
 
 func _get_target() -> Interactable:
-	if not ray.is_colliding():
-		return null
-	var target: Interactable = Interactable.find_on(ray.get_collider())
-	if target == null:
+	var target: Interactable = Interactable.find_on(ray.get_collider()) if ray.is_colliding() else null
+	if target == null and ray.is_colliding():
 		var shelf: ProductShelf = ProductShelf.find_at(get_tree(), ray.get_collision_point())
 		target = shelf.get_interactable() if shelf != null else null
-	return target if target != null and target.can_interact else null
+	if target != null and target.can_interact:
+		return target
+	return _find_near_aim()
+
+
+## Small things lying about needn't be hit exactly.
+func _find_near_aim() -> Interactable:
+	var eye: Vector3 = camera.global_position
+	var ahead: Vector3 = -camera.global_basis.z
+	var best: Interactable = null
+	var closest: float = AIM_SLACK
+	for node: Node in get_tree().get_nodes_in_group(Carryable.GROUP):
+		var item: Carryable = node as Carryable
+		if item.is_held or not item.interactable.can_interact:
+			continue
+		var middle: Vector3 = item.global_transform * (Vector3.UP * item.get_size().y * 0.5)
+		var along: float = (middle - eye).dot(ahead)
+		if along < 0.1 or along > -ray.target_position.z:
+			continue
+		var miss: float = middle.distance_to(eye + ahead * along)
+		if miss < closest and has_clear_line(eye, middle):
+			closest = miss
+			best = item.interactable
+	return best
 
 
 func _try_interact() -> void:

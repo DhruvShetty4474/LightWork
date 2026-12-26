@@ -491,7 +491,7 @@ func _dress(source: ShaderMaterial, choices: Dictionary[StringName, Color]) -> S
 	if source.resource_name == "body":
 		skin.set_shader_parameter("static_amount", _look.static_amount)
 		skin.set_shader_parameter("fade_height", minf(FADE_HEIGHT, _look.height * 0.26) if _look.alpha < 1.0 else 0.0)
-	else:
+	elif source.resource_name == "hair":
 		_strands = skin
 	_skins.append(skin)
 	return skin
